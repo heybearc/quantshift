@@ -1,7 +1,7 @@
 # QuantShift Production Roadmap
 
-**Last Updated:** 2026-11-27
-**Current Status:** Phase 1.5.9 paper validation. Clock runs 2026-11-06 through about 2026-12-04. Dashboard LIVE is v1.21.0 on green (`24ff50d`). STANDBY is blue on the same commit. Both bot containers are stopped on prox2. No live money. Kraken stays in simulation.
+**Last Updated:** 2026-11-30
+**Current Status:** Phase 1.5.9 paper validation. Clock runs 2026-11-06 through about 2026-12-04. Dashboard LIVE is v1.21.0 on green (`24ff50d`). STANDBY is blue on the same commit. CT100 is running on prox2 with `onboot` on. CT101 stays stopped with `onboot` off. No live money. Kraken stays in simulation. At 2026-11-30 19:52 UTC: equity $113,001 with five longs and about −$165 unrealized; crypto $10,044 flat; Kraken $5,002 flat; Kraken Sprint $4,897 flat. No fills since the 2026-11-27 restart.
 
 ---
 
@@ -514,7 +514,7 @@ Build a fully adaptive, multi-strategy trading system with regime detection, adv
 - [ ] **Success criteria**
   - If any must-pass item fails, fix it and restart the 4-week clock
   - Live money (1.5.10) starts only after 4 consecutive clean weeks
-  - **Current status:** day 1 of the window that started 2026-10-13
+  - **Current status:** window started 2026-11-06 and runs through about 2026-12-04. CT100 has been up since 2026-11-27 16:17 UTC. No fills since that restart.
 
 #### 1.5.10 Gradual Live Deployment (6-8 weeks) - AFTER PAPER VALIDATION
 - [ ] **Week 1-2: $200 live** ($100 equity, $100 crypto)
@@ -1098,7 +1098,7 @@ Only items that are still open. Completed phases above stay as history. Duplicat
 - [x] Learning loop: contest code is on CT100 (`2b66857`). It journals the seven older strategies plus the washout and the volatility break and scores real closes. Shadows do not send orders. Risk caps stay. The paper clock stays on 2026-11-06. Loaded 2026-11-24.
 - [ ] Watch whether Coinbase opens a washout or a volatility-break trade. The missing hourly or daily frame was fixed in v1.18.6. None has filled since. Score Kraken's band snap on its own.
 - [x] Standby can start Kraken. Failover runs only when equity, Coinbase, and Kraken are all quiet (v1.18.7).
-- [ ] Leave the Kraken paper book alone. Equity is below the $5,000 start and the gap was not diagnosed
+- [ ] Leave the Kraken paper book alone. Cash was $5,002 on 2026-11-30. Kraken Sprint was $4,897 after about −$103 of closed trades. The sprint gap was not diagnosed.
 - [ ] Score that window before any Phase 1.5.10 live capital
 
 ### Open later — before live capital
@@ -1120,7 +1120,7 @@ Only items that are still open. Completed phases above stay as history. Duplicat
 - Coinbase long only, cap 12. Kraken may short, cap 8, no leverage
 - Regime detection, sentiment scoring, and trailing stops
 - Portfolio heat, correlation and sector limits, daily loss limit, and the drawdown breaker
-- Public site v1.18.5 on green. Blue standby matches. No saved custom dashboard.
+- Public site v1.21.0 (`24ff50d`) on green. Blue standby matches. CT100 on prox2 is the only bot host, and it starts on boot. CT101 stays stopped.
 
 ## 🐛 Known Bugs
 
