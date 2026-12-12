@@ -37,6 +37,9 @@ strategies:
       stand_down_on_expansion: true
 
 orchestrator:
+  # Model book. It journals decisions and does not send orders.
+  # This book may short. It chooses how many 15-minute bars to trade.
+  shadow_book: true
   capital_allocation:
     TradeConfidentSetup: 0.27
     VolatilityBreakoutSetup: 0.40

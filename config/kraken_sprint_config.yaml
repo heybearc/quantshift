@@ -29,6 +29,9 @@ strategies:
       stop_buffer: 0.001
 
 orchestrator:
+  # Model book. It journals decisions and does not send orders.
+  # This book may short. It chooses how many 15-minute bars to trade.
+  shadow_book: true
   capital_allocation:
     SprintBreakSetup: 1.0
   use_regime_detection: false

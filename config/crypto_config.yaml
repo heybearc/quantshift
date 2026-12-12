@@ -29,6 +29,9 @@ strategies:
 
 # Strategy orchestrator configuration
 orchestrator:
+  # Model book. It journals decisions and does not send orders.
+  # Crypto chooses how many 15-minute bars to trade.
+  shadow_book: true
   capital_allocation:
     TradeConfidentSetup: 0.40
     VolatilityBreakoutSetup: 0.60

@@ -1164,6 +1164,7 @@ Only items that are still open. Completed phases above stay as history. Duplicat
 
 ### Now — through the paper window
 - [ ] Score the 2026-12-15 paper window. Live capital waits on that score.
+- [ ] The model shadow book journals beside the live setups. It does not send orders. Equity is capped at two new names a day. Crypto chooses its own pace on the 15-minute bar.
 - [ ] Equity new buys stay blocked while leverage is above the cash cap.
 
 ### After four clean weeks

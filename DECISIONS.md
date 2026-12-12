@@ -363,6 +363,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 - **When:** 2026-11-19. Shipped in v1.20.0 (`c49f8e0`). LIVE is green. STANDBY is blue. The same vault key is on both nodes.
 - **Do not:** Commit the vault key. Do not store a key for a broker that has no adapter. Do not run a community strategy on CT100.
 
+## D-QS-031: A model shadow book journals beside the live setups
+- **Decision:** Each house book runs a shadow ledger. Equity decides once on a finished daily bar and may open at most two names that day. Coinbase, Kraken, and the sprint book decide on each finished 15-minute bar and choose how many of those bars to use. Shorts stay off unless that book already allows them. Size, position count, and cash still bind. The shadow does not send an order. The live setups are unchanged.
+- **Why:** The washout and the squeeze stayed quiet, and the older equity rules traded too often. A second book can be scored on the same window without touching the broker.
+- **When:** 2026-12-12.
+- **Do not:** Let the shadow place a live or paper broker order. Do not raise the equity pace above two new names a day. Do not give Coinbase shorts.
+
 ## D-QS-030: The failed window is closed, and the next clock starts 2026-12-15
 - **Decision:** Supersedes the "do not flatten" and "do not restart the clock" lines in D-QS-027. The 2026-11-06 window failed its win-rate gate and is not reused. The five equity longs left by the older strategies are sold at the next open. Kraken open rows with no live position are void, not scored. A sprint stop cannot enter again on the same 15-minute bar. The new clock runs 2026-12-15 through about 2027-01-12. The gate is unchanged: 10 closes across equity, Coinbase, and Kraken, win rate at least 45%, drawdown under 20%.
 - **Why:** Those five longs had no exit under the washout and the volatility break. The Kraken journal still showed open trades on a flat cash book. The November sprint book re-entered a stop every minute.

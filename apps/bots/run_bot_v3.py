@@ -245,6 +245,18 @@ class QuantShiftUnifiedBot:
         if self.strategy.risk_manager is not None and risk_limits.get("max_position_correlation") is not None:
             self.strategy.risk_manager.max_position_correlation = float(risk_limits["max_position_correlation"])
 
+        risk_limits_for_shadow = self.config.get("risk_management") or {}
+        style = "equity" if "equity" in (self.bot_name or "") else "crypto"
+        self.strategy.shadow_limits = {
+            "enabled": orchestrator_config.get("shadow_book", True),
+            "style": style,
+            "max_positions": int(risk_limits_for_shadow.get("max_positions", 10)),
+            "max_weight": float(risk_limits_for_shadow.get("max_position_size", 0.05)),
+            "max_new_entries": 2 if style == "equity" else None,
+            "shorts": any(strategy.shorts_enabled() for strategy in self.strategies),
+            "starting_equity": self.config.get("executor", {}).get("simulated_capital"),
+        }
+
         if orchestrator_config.get("use_strategy_contest"):
             from quantshift_core.strategy_catalog import shadow_strategies
             long_only = not any(strategy.shorts_enabled() for strategy in self.strategies)

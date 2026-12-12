@@ -679,6 +679,7 @@ class StrategyOrchestrator:
                 rejected_by_risk=rejected_count
             )
             
+            self._start_shadow(market_data, account)
             return validated_signals
         else:
             self.logger.info(
@@ -687,7 +688,16 @@ class StrategyOrchestrator:
                 resolved_signals=len(resolved_signals)
             )
             
+            self._start_shadow(market_data, account)
             return resolved_signals
+
+    def _start_shadow(self, market_data: Dict[str, Any], account: Account) -> None:
+        """Journal the model book after the live signals are already chosen."""
+        try:
+            from .shadow_book import start_shadow
+            start_shadow(self, market_data, account)
+        except Exception as exc:
+            self.logger.warning("shadow_book_failed", error=str(exc))
     
     def _create_allocated_account(
         self,

@@ -1,0 +1,131 @@
+"""The shadow book journals a model decision and does not size past the rails."""
+
+import os
+import sys
+import types
+from datetime import datetime, timedelta
+
+import pandas as pd
+
+
+class _Unused:
+    pass
+
+
+def _stub(name, **attrs):
+    module = types.ModuleType(name)
+    for key, value in attrs.items():
+        setattr(module, key, value)
+    sys.modules[name] = module
+
+
+try:
+    import sklearn.ensemble  # noqa: F401
+except ImportError:
+    _stub("sklearn")
+    _stub("sklearn.ensemble", RandomForestClassifier=_Unused)
+    _stub("sklearn.model_selection", train_test_split=_Unused, cross_val_score=_Unused)
+    _stub("sklearn.preprocessing", StandardScaler=_Unused)
+    _stub("sklearn.metrics", classification_report=_Unused, accuracy_score=_Unused)
+
+from quantshift_core.candles import AttachedFrame
+from quantshift_core.shadow_book import (
+    apply_fills,
+    apply_rails,
+    ask_model,
+    build_sheet,
+    opening_ledger,
+)
+
+
+def _limits(style="equity", shorts=False, positions=4, weight=0.05, new=2):
+    return {
+        "style": style,
+        "max_positions": positions,
+        "max_weight": weight,
+        "max_new_entries": new,
+        "shorts": shorts,
+    }
+
+
+def _order(symbol, action, weight=0.05):
+    return {"symbol": symbol, "action": action, "weight": weight, "reason": "test"}
+
+
+def test_equity_stops_after_two_new_names():
+    ledger = opening_ledger(100000, 100000)
+    raw = [_order("AAA", "buy"), _order("BBB", "buy"), _order("CCC", "buy")]
+    accepted, rejected = apply_rails(raw, ledger, _limits())
+    assert [item["symbol"] for item in accepted] == ["AAA", "BBB"]
+    assert rejected[0]["reason"] == "equity keeps the day small"
+
+
+def test_crypto_can_open_more_than_two_names():
+    ledger = opening_ledger(10000, 10000)
+    raw = [_order(symbol, "buy", 0.1) for symbol in ("AAA", "BBB", "CCC", "DDD")]
+    accepted, rejected = apply_rails(raw, ledger, _limits("crypto", positions=6, weight=0.2, new=None))
+    assert len(accepted) == 4
+    assert rejected == []
+
+
+def test_a_flat_sell_is_refused_when_shorts_are_off():
+    _, rejected = apply_rails([_order("AAA", "sell")], opening_ledger(1000, 1000), _limits())
+    assert rejected[0]["reason"] == "shorts are off"
+
+
+def test_a_short_book_can_open_a_short_and_cover_it():
+    limits = _limits("crypto", shorts=True, positions=4, weight=0.2, new=None)
+    ledger = opening_ledger(5000, 5000)
+    accepted, rejected = apply_rails([_order("XBTUSD", "sell", 0.1)], ledger, limits)
+    assert rejected == []
+    filled = apply_fills(ledger, accepted, {"XBTUSD": 100})
+    assert filled["positions"][0]["side"] == "short"
+    cover, _ = apply_rails([_order("XBTUSD", "buy")], filled, limits)
+    covered = apply_fills(filled, cover, {"XBTUSD": 90})
+    assert covered["positions"] == []
+    assert covered["cash"] > filled["cash"]
+
+
+def test_a_long_sell_returns_cash():
+    ledger = {
+        "cash": 500,
+        "equity": 1500,
+        "positions": [{"symbol": "SPY", "side": "long", "qty": 2, "entry": 500}],
+    }
+    accepted, rejected = apply_rails([_order("SPY", "sell")], ledger, _limits())
+    assert rejected == []
+    filled = apply_fills(ledger, accepted, {"SPY": 480})
+    assert filled["positions"] == []
+    assert filled["cash"] == 500 + 960
+
+
+def test_weight_is_clamped_to_the_book_cap():
+    accepted, _ = apply_rails(
+        [_order("AAA", "buy", 0.5)],
+        opening_ledger(100000, 100000),
+        _limits(weight=0.05),
+    )
+    assert accepted[0]["weight"] == 0.05
+
+
+def test_crypto_sheet_uses_the_fifteen_minute_bar():
+    start = datetime(2026, 12, 1)
+    daily = pd.DataFrame([
+        {"close": 100, "high": 101, "low": 99},
+        {"close": 101, "high": 102, "low": 100},
+    ], index=[start, start + timedelta(days=1)])
+    noise = pd.DataFrame([
+        {"close": 100, "high": 101, "low": 99},
+        {"close": 110, "high": 111, "low": 109},
+    ], index=[start, start + timedelta(minutes=15)])
+    daily.attrs["noise"] = AttachedFrame(noise)
+    sheet = build_sheet({"XBTUSD": daily}, opening_ledger(5000, 5000), _limits("crypto", new=None))
+    assert sheet["bar"] == str(noise.index[-1])
+    assert sheet["names"][0]["last"] == 110
+
+
+def test_a_missing_model_key_holds():
+    os.environ.pop("SHADOW_MODEL_API_KEY", None)
+    reply = ask_model({"style": "equity", "shorts": False, "max_weight": 0.05})
+    assert reply["decisions"] == []
+    assert reply["note"] == "model key is not set"
