@@ -1,7 +1,7 @@
 # QuantShift Production Roadmap
 
-**Last Updated:** 2026-11-30
-**Current Status:** Phase 1.5.9 paper validation. Clock runs 2026-11-06 through about 2026-12-04. Dashboard LIVE is v1.21.0 on green (`24ff50d`). STANDBY is blue on the same commit. CT100 is running on prox2 with `onboot` on. CT101 stays stopped with `onboot` off. No live money. Kraken stays in simulation. At 2026-11-30 19:52 UTC: equity $113,001 with five longs and about −$165 unrealized; crypto $10,044 flat; Kraken $5,002 flat; Kraken Sprint $4,897 flat. No fills since the 2026-11-27 restart.
+**Last Updated:** 2026-12-12
+**Current Status:** Phase 1.5.9 paper window calendar ended about 2026-12-04. Score it before any live capital. Clock stays 2026-11-06. Dashboard LIVE is v1.21.0 on green (`24ff50d`). STANDBY is blue on the same commit. CT100 is up. CT101 stays stopped. No live money. Kraken stays in simulation. At 2026-12-12 12:40 UTC: equity $111,613 with the same five longs and about −$1,553 unrealized; crypto $10,032 flat after one close on 2026-12-08 (about −$12); Kraken $5,002 flat; Kraken Sprint $4,897 flat. No equity close since the 2026-11-27 restart.
 
 ---
 
@@ -514,7 +514,7 @@ Build a fully adaptive, multi-strategy trading system with regime detection, adv
 - [ ] **Success criteria**
   - If any must-pass item fails, fix it and restart the 4-week clock
   - Live money (1.5.10) starts only after 4 consecutive clean weeks
-  - **Current status:** window started 2026-11-06 and runs through about 2026-12-04. CT100 has been up since 2026-11-27 16:17 UTC. No fills since that restart.
+  - **Current status:** calendar window from 2026-11-06 ended about 2026-12-04. Score it before live capital. CT100 is up. Crypto closed one trade on 2026-12-08. Equity has no close since the 2026-11-27 restart.
 
 #### 1.5.10 Gradual Live Deployment (6-8 weeks) - AFTER PAPER VALIDATION
 - [ ] **Week 1-2: $200 live** ($100 equity, $100 crypto)
@@ -1094,7 +1094,7 @@ Build a fully adaptive, multi-strategy trading system with regime detection, adv
 Only items that are still open. Completed phases above stay as history. Duplicate lists that described multi-strategy, regime detection, and the Coinbase bot as unbuilt were removed on 2026-10-10.
 
 ### Open now — paper window
-- [ ] Finish Phase 1.5.9: 4 clean weeks from 2026-11-06 (about 2026-12-04). The 2026-10-19 window was discarded. Closes now land on the trade row for equity, Coinbase, and Kraken.
+- [ ] Score Phase 1.5.9. The calendar window from 2026-11-06 ended about 2026-12-04. Do not start live capital until that score is written. Closes land on the trade row for equity, Coinbase, and Kraken.
 - [x] Learning loop: contest code is on CT100 (`2b66857`). It journals the seven older strategies plus the washout and the volatility break and scores real closes. Shadows do not send orders. Risk caps stay. The paper clock stays on 2026-11-06. Loaded 2026-11-24.
 - [ ] Watch whether Coinbase opens a washout or a volatility-break trade. The missing hourly or daily frame was fixed in v1.18.6. None has filled since. Score Kraken's band snap on its own.
 - [x] Standby can start Kraken. Failover runs only when equity, Coinbase, and Kraken are all quiet (v1.18.7).
@@ -1163,7 +1163,7 @@ Only items that are still open. Completed phases above stay as history. Duplicat
 ## 🗺️ Roadmap (Strategic)
 
 ### Now — through the paper window
-- [ ] Phase 1.5.9 daily monitoring. Clock stays on 2026-11-06.
+- [ ] Score the 2026-11-06 paper window. Clock stays on 2026-11-06. Live capital waits on that score.
 - [ ] Equity new buys stay blocked while leverage is above the cash cap.
 
 ### After four clean weeks
