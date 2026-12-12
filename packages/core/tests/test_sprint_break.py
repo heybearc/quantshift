@@ -97,6 +97,23 @@ def test_short_break_with_room_is_taken():
     assert signals[0].take_profit < signals[0].price
 
 
+def test_a_stop_cannot_reenter_on_the_same_bar():
+    rows = _rows(9)
+    rows[-1]["close"] = 101.5
+    rows[-1]["high"] = 101.6
+    rows[-1]["low"] = 100.0
+    setup = SprintBreakSetup({"enable_shorts": True, "min_reward_pct": 0.01})
+    host = _host(rows)
+    setup.note_stop("XBTUSD", rows[-1]["timestamp"])
+    assert setup.generate_signals(host, _account(), []) == []
+    later = _rows(9)
+    later[-1]["timestamp"] = later[-1]["timestamp"] + timedelta(minutes=15)
+    later[-1]["close"] = 101.5
+    later[-1]["high"] = 101.6
+    later[-1]["low"] = 100.0
+    assert len(setup.generate_signals(_host(later), _account(), [])) == 1
+
+
 def test_shorts_stay_off_when_disabled():
     rows = _rows(9)
     rows[-1]["close"] = 98.5

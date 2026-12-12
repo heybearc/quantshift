@@ -363,6 +363,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 - **When:** 2026-11-19. Shipped in v1.20.0 (`c49f8e0`). LIVE is green. STANDBY is blue. The same vault key is on both nodes.
 - **Do not:** Commit the vault key. Do not store a key for a broker that has no adapter. Do not run a community strategy on CT100.
 
+## D-QS-030: The failed window is closed, and the next clock starts 2026-12-15
+- **Decision:** Supersedes the "do not flatten" and "do not restart the clock" lines in D-QS-027. The 2026-11-06 window failed its win-rate gate and is not reused. The five equity longs left by the older strategies are sold at the next open. Kraken open rows with no live position are void, not scored. A sprint stop cannot enter again on the same 15-minute bar. The new clock runs 2026-12-15 through about 2027-01-12. The gate is unchanged: 10 closes across equity, Coinbase, and Kraken, win rate at least 45%, drawdown under 20%.
+- **Why:** Those five longs had no exit under the washout and the volatility break. The Kraken journal still showed open trades on a flat cash book. The November sprint book re-entered a stop every minute.
+- **When:** 2026-12-12.
+- **Do not:** Start live capital. Do not loosen the washout or squeeze gates in this window. Do not count the Monday equity sells, the voided Kraken rows, or the November Bollinger closes toward the new gate.
+
 ## D-QS-027: Equity paper uses the washout and the volatility break
 - **Decision:** The equity paper book leaves the seven older strategies. It runs the washout and the volatility break, long only, with no leverage. A name is sized in whole shares, at most 5% of equity. One decision per finished daily bar. The hourly bar used for the setup is the last finished hour. Open positions stay open. The band snap and the sprint stay off this book. The paper clock stays on 2026-11-06.
 - **Why:** Coinbase and Kraken already use these setups. Equity was the only book still sending broker orders from the older seven.

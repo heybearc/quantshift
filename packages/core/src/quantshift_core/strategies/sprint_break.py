@@ -3,7 +3,8 @@
 A finished 15-minute bar must close beyond the high or low of the prior
 lookback bars. The stop sits just outside that bar. The target is twice the
 stop distance, and the order is skipped when that target is under the minimum
-reward. A position still open after the hold limit is closed. Shorts follow
+reward. A position still open after the hold limit is closed. A stop on a
+15-minute bar cannot be re-entered on that same bar. Shorts follow
 enable_shorts. A name already held is left alone.
 """
 
@@ -41,6 +42,15 @@ def _opened(value) -> Optional[datetime]:
     return parsed
 
 
+def remember_sprint_stop(owner, symbol: str, bar: str) -> None:
+    """Block another sprint entry on the 15-minute bar that just stopped."""
+    setups = getattr(owner, "strategies", None) or [owner]
+    for setup in setups:
+        note = getattr(setup, "note_stop", None)
+        if callable(note) and setup.__class__.__name__ == "SprintBreakSetup":
+            note(symbol, bar)
+
+
 class SprintBreakSetup(BaseStrategy):
     """Take a 15-minute close through the prior range when the target clears cost."""
 
@@ -60,6 +70,8 @@ class SprintBreakSetup(BaseStrategy):
         lookback = int(self.config.get("lookback", 8))
         if noise is None or len(noise) < lookback + 1:
             return []
+        if self._cooling(symbol, noise.index[-1]):
+            return []
         prior = noise.iloc[-(lookback + 1):-1]
         bar = noise.iloc[-1]
         price = float(bar["close"])
@@ -72,6 +84,20 @@ class SprintBreakSetup(BaseStrategy):
         if self.shorts_enabled() and price < prior_low:
             return self._entry(symbol, SignalType.SELL, price, float(bar["high"]), account, "short")
         return []
+
+    def note_stop(self, symbol: str, bar: str) -> None:
+        """Hold this symbol out for the 15-minute bar that stopped."""
+        self._stop_book()[symbol] = str(bar)
+
+    def _stop_book(self) -> dict:
+        book = getattr(self, "_sprint_stops", None)
+        if book is None:
+            self._sprint_stops = {}
+            book = self._sprint_stops
+        return book
+
+    def _cooling(self, symbol: str, bar) -> bool:
+        return self._stop_book().get(symbol) == str(bar)
 
     def calculate_position_size(self, signal: Signal, account: Account, atr: Optional[float] = None) -> float:
         if signal.stop_loss is None or signal.price <= 0:

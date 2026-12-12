@@ -1,7 +1,7 @@
 # QuantShift Production Roadmap
 
 **Last Updated:** 2026-12-12
-**Current Status:** Phase 1.5.9 paper window calendar ended about 2026-12-04. Score it before any live capital. Clock stays 2026-11-06. Dashboard LIVE is v1.21.0 on green (`24ff50d`). STANDBY is blue on the same commit. CT100 is up. CT101 stays stopped. No live money. Kraken stays in simulation. At 2026-12-12 12:40 UTC: equity $111,613 with the same five longs and about −$1,553 unrealized; crypto $10,032 flat after one close on 2026-12-08 (about −$12); Kraken $5,002 flat; Kraken Sprint $4,897 flat. No equity close since the 2026-11-27 restart.
+**Current Status:** The 2026-11-06 paper window failed (42.5% win rate). A new clock starts 2026-12-15. The five equity longs are queued to sell at the Monday open and are not part of this window. Dashboard LIVE is v1.21.0 on green (`24ff50d`). STANDBY is blue on the same commit until this reset deploys. CT100 is up. CT101 stays stopped. No live money. Kraken stays in simulation.
 
 ---
 
@@ -514,7 +514,7 @@ Build a fully adaptive, multi-strategy trading system with regime detection, adv
 - [ ] **Success criteria**
   - If any must-pass item fails, fix it and restart the 4-week clock
   - Live money (1.5.10) starts only after 4 consecutive clean weeks
-  - **Current status:** calendar window from 2026-11-06 ended about 2026-12-04. Score it before live capital. CT100 is up. Crypto closed one trade on 2026-12-08. Equity has no close since the 2026-11-27 restart.
+  - **Current status:** the 2026-11-06 window failed the 45% win-rate gate. The next clock is 2026-12-15 through about 2027-01-12. Only closes from the washout, the volatility break, and Kraken's band snap count. The Monday equity sells are the reset.
 
 #### 1.5.10 Gradual Live Deployment (6-8 weeks) - AFTER PAPER VALIDATION
 - [ ] **Week 1-2: $200 live** ($100 equity, $100 crypto)
@@ -1094,7 +1094,7 @@ Build a fully adaptive, multi-strategy trading system with regime detection, adv
 Only items that are still open. Completed phases above stay as history. Duplicate lists that described multi-strategy, regime detection, and the Coinbase bot as unbuilt were removed on 2026-10-10.
 
 ### Open now — paper window
-- [ ] Score Phase 1.5.9. The calendar window from 2026-11-06 ended about 2026-12-04. Do not start live capital until that score is written. Closes land on the trade row for equity, Coinbase, and Kraken.
+- [ ] Score the 2026-12-15 paper window. The 2026-11-06 window failed. Do not start live capital until this one passes. Closes land on the trade row for equity, Coinbase, and Kraken.
 - [x] Learning loop: contest code is on CT100 (`2b66857`). It journals the seven older strategies plus the washout and the volatility break and scores real closes. Shadows do not send orders. Risk caps stay. The paper clock stays on 2026-11-06. Loaded 2026-11-24.
 - [ ] Watch whether Coinbase opens a washout or a volatility-break trade. The missing hourly or daily frame was fixed in v1.18.6. None has filled since. Score Kraken's band snap on its own.
 - [x] Standby can start Kraken. Failover runs only when equity, Coinbase, and Kraken are all quiet (v1.18.7).
@@ -1163,7 +1163,7 @@ Only items that are still open. Completed phases above stay as history. Duplicat
 ## 🗺️ Roadmap (Strategic)
 
 ### Now — through the paper window
-- [ ] Score the 2026-11-06 paper window. Clock stays on 2026-11-06. Live capital waits on that score.
+- [ ] Score the 2026-12-15 paper window. Live capital waits on that score.
 - [ ] Equity new buys stay blocked while leverage is above the cash cap.
 
 ### After four clean weeks
@@ -1182,7 +1182,7 @@ Only items that are still open. Completed phases above stay as history. Duplicat
 Phase 1.5.10 does not start until the paper window passes.
 
 ### Still required
-- [ ] 4 clean weeks from 2026-11-06, including at least 10 closed trades across equity, Coinbase, and Kraken, win rate at least 45%, drawdown under 20%, and no critical bug in that window
+- [ ] 4 clean weeks from 2026-12-15, including at least 10 closed trades across equity, Coinbase, and Kraken from the washout, the volatility break, and the band snap, win rate at least 45%, drawdown under 20%, and no critical bug in that window. The 2026-11-06 window failed at 42.5%.
 - [ ] Emergency kill switch tested on purpose
 - [ ] Alpaca live credentials configured and tested
 - [ ] Circuit-breaker email in place

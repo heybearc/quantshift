@@ -20,6 +20,8 @@ sys.path.insert(0, '/opt/quantshift/packages/core/src')
 from quantshift_core.candles import AttachedFrame, attached_frame, drop_forming_candle
 from quantshift_core.order_identity import kraken_userref
 from quantshift_core.strategies import BaseStrategy, Signal, SignalType, Account, Position
+from quantshift_core.strategies.band_snap import remember_band_stop
+from quantshift_core.strategies.sprint_break import remember_sprint_stop
 from quantshift_core.risk import PositionLimits
 from quantshift_core.executors.kraken_public import kraken_public, kraken_result_value
 
@@ -624,6 +626,12 @@ class SimulatedKrakenExecutor:
                 continue
             if reason == "paper stop" and pos.get("strategy") == "BandSnapSetup":
                 remember_band_stop(self.strategy, symbol, pos.get("side") or "long")
+            if reason == "paper stop" and pos.get("strategy") == "SprintBreakSetup":
+                noise = attached_frame(frame, "noise")
+                bar = ""
+                if noise is not None and len(noise):
+                    bar = str(noise.index[-1])
+                remember_sprint_stop(self.strategy, symbol, bar)
             order = self._reduce_position(symbol, float(pos["quantity"]), price, "SELL" if pos.get("side") == "long" else "BUY", reason)
             if order:
                 closed.append(order)
@@ -852,17 +860,53 @@ class SimulatedKrakenExecutor:
         )
         self._cash_restored = True
         self._recovered_broker_count = len(self._positions)
+        ghosts = self._void_ghost_trades(db_session, bot_name)
         logger.info(
-            "[SIMULATED] recovered %s positions, cash=%.2f",
+            "[SIMULATED] recovered %s positions, cash=%.2f, ghost_trades_voided=%s",
             len(self._positions),
             self._cash,
+            ghosts,
         )
         return {
             "broker_positions": len(self._positions),
             "db_positions": len(db_positions),
             "orphaned_added": 0,
-            "ghosts_removed": 0,
+            "ghosts_removed": ghosts,
         }
+
+    def _void_ghost_trades(self, db_session, bot_name: str) -> int:
+        """Drop open journal rows for symbols this book is not actually holding.
+
+        A restart used to keep the cash file and leave the old open rows behind.
+        """
+        if db_session is None or not bot_name:
+            return 0
+        held = list(self._positions.keys())
+        try:
+            cursor = db_session.cursor()
+            cursor.execute(
+                """
+                UPDATE trades
+                SET status = 'void',
+                    exit_reason = 'journal repair: no live position',
+                    exited_at = NOW(),
+                    updated_at = NOW()
+                WHERE bot_name = %s
+                  AND upper(status) = 'OPEN'
+                  AND NOT (symbol = ANY(%s))
+                """,
+                (bot_name, held),
+            )
+            count = cursor.rowcount or 0
+            db_session.commit()
+            return int(count)
+        except Exception as exc:
+            logger.warning("[SIMULATED] ghost trade repair failed: %s", exc)
+            try:
+                db_session.rollback()
+            except Exception:
+                pass
+            return 0
 
     def _closed_bar_key(self, frame) -> Optional[str]:
         if frame is None or len(frame) == 0:
