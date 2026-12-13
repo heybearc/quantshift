@@ -363,6 +363,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 - **When:** 2026-11-19. Shipped in v1.20.0 (`c49f8e0`). LIVE is green. STANDBY is blue. The same vault key is on both nodes.
 - **Do not:** Commit the vault key. Do not store a key for a broker that has no adapter. Do not run a community strategy on CT100.
 
+## D-QS-032: The shadow book uses the Cursor plan and reads the daily trend
+- **Decision:** The shadow book calls Cursor with `CURSOR_API_KEY` and `composer-2.5`, unless `SHADOW_MODEL_NAME` names another model that account can run. The agent has no tools. Equity still decides once a day, and crypto still decides on the 15-minute bar. Each name also carries the 5, 20, and 60 day move and where price sits in the 20-day range.
+- **Why:** The quote builder already bills this key. A 15-minute bar alone hides a trend that is obvious on the daily chart.
+- **When:** 2026-12-13.
+- **Do not:** Commit the key. Do not give the agent tools. Do not send the shadow decision to a broker.
+
 ## D-QS-031: A model shadow book journals beside the live setups
 - **Decision:** Each house book runs a shadow ledger. Equity decides once on a finished daily bar and may open at most two names that day. Coinbase, Kraken, and the sprint book decide on each finished 15-minute bar and choose how many of those bars to use. Shorts stay off unless that book already allows them. Size, position count, and cash still bind. The shadow does not send an order. The live setups are unchanged.
 - **Why:** The washout and the squeeze stayed quiet, and the older equity rules traded too often. A second book can be scored on the same window without touching the broker.

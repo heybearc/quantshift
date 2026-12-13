@@ -109,11 +109,12 @@ def test_weight_is_clamped_to_the_book_cap():
 
 
 def test_crypto_sheet_uses_the_fifteen_minute_bar():
-    start = datetime(2026, 12, 1)
-    daily = pd.DataFrame([
-        {"close": 100, "high": 101, "low": 99},
-        {"close": 101, "high": 102, "low": 100},
-    ], index=[start, start + timedelta(days=1)])
+    start = datetime(2026, 11, 1)
+    daily_rows = []
+    for index in range(25):
+        price = 100 + index
+        daily_rows.append({"close": price, "high": price + 1, "low": price - 1})
+    daily = pd.DataFrame(daily_rows, index=[start + timedelta(days=index) for index in range(25)])
     noise = pd.DataFrame([
         {"close": 100, "high": 101, "low": 99},
         {"close": 110, "high": 111, "low": 109},
@@ -122,6 +123,8 @@ def test_crypto_sheet_uses_the_fifteen_minute_bar():
     sheet = build_sheet({"XBTUSD": daily}, opening_ledger(5000, 5000), _limits("crypto", new=None))
     assert sheet["bar"] == str(noise.index[-1])
     assert sheet["names"][0]["last"] == 110
+    assert sheet["names"][0]["change_20"] > 0
+    assert "range_pos" in sheet["names"][0]
 
 
 def test_a_missing_model_key_holds():

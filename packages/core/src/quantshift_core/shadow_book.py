@@ -8,9 +8,8 @@ who trades a few names and then waits. Crypto decides on each finished
 import json
 import logging
 import os
+import tempfile
 import threading
-import urllib.error
-import urllib.request
 import uuid
 from typing import Any, Dict, List, Optional
 
@@ -44,13 +43,16 @@ def build_sheet(market_data: Dict[str, Any], ledger: Dict[str, Any], limits: Dic
         previous = _close(frame.iloc[:-1])
         change = ((close - previous) / previous * 100) if previous else 0.0
         window = frame.iloc[-20:]
-        rows.append({
+        row = {
             "symbol": str(symbol),
             "last": round(close, 6),
             "change_pct": round(change, 2),
             "high_20": round(float(window["high"].astype(float).max()), 6),
             "low_20": round(float(window["low"].astype(float).min()), 6),
-        })
+        }
+        trend = _trend(_context_frame(host, frame))
+        row.update(trend)
+        rows.append(row)
     if not rows or not bar:
         return None
     held = {item["symbol"] for item in ledger.get("positions") or []}
@@ -81,34 +83,35 @@ def opening_ledger(account_equity: float, starting_equity: Optional[float]) -> d
 
 
 def ask_model(sheet: dict) -> dict:
-    """Call the configured model. A missing key or a bad reply holds the book."""
-    key = os.environ.get("SHADOW_MODEL_API_KEY", "").strip()
+    """Ask Cursor for one shadow decision. A missing key or a bad reply holds the book."""
+    key = os.environ.get("CURSOR_API_KEY", "").strip() or os.environ.get("SHADOW_MODEL_API_KEY", "").strip()
     if not key:
         return {"decisions": [], "note": "model key is not set", "model": None}
-    model = os.environ.get("SHADOW_MODEL_NAME", "grok-4").strip() or "grok-4"
-    base = os.environ.get("SHADOW_MODEL_BASE_URL", "https://api.x.ai/v1").strip()
-    body = json.dumps({
-        "model": model,
-        "temperature": 0.2,
-        "messages": [
-            {"role": "system", "content": _instructions(sheet)},
-            {"role": "user", "content": json.dumps(_public_sheet(sheet))},
-        ],
-    }).encode()
-    request = urllib.request.Request(
-        base.rstrip("/") + "/chat/completions",
-        data=body,
-        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
-        method="POST",
-    )
+    model = os.environ.get("SHADOW_MODEL_NAME", "composer-2.5").strip() or "composer-2.5"
     try:
-        with urllib.request.urlopen(request, timeout=25) as response:
-            payload = json.loads(response.read().decode())
-        content = payload["choices"][0]["message"]["content"]
-    except (urllib.error.URLError, KeyError, TimeoutError, json.JSONDecodeError, ValueError) as exc:
+        from cursor_sdk import Agent, AgentOptions, LocalAgentOptions
+    except ImportError:
+        return {"decisions": [], "note": "cursor sdk is not installed", "model": model}
+    prompt = _instructions(sheet) + "\n\n" + json.dumps(_public_sheet(sheet))
+    try:
+        result = Agent.prompt(
+            prompt,
+            AgentOptions(
+                api_key=key,
+                model=model,
+                tools=[],
+                local=LocalAgentOptions(
+                    cwd=tempfile.mkdtemp(prefix="shadow-book-"),
+                    setting_sources=[],
+                ),
+            ),
+        )
+    except Exception as exc:
         logger.warning("shadow model call failed: %s", exc)
         return {"decisions": [], "note": "model did not answer", "model": model}
-    parsed = _parse_decisions(content)
+    if getattr(result, "status", None) != "finished":
+        return {"decisions": [], "note": "model did not answer", "model": model}
+    parsed = _parse_decisions(getattr(result, "result", None) or "")
     if parsed is None:
         return {"decisions": [], "note": "model reply was not json", "model": model}
     return {"decisions": parsed, "note": None, "model": model}
@@ -220,9 +223,15 @@ def start_shadow(owner, market_data: Dict[str, Any], account) -> None:
         owner._shadow_ledger = ledger
     sheet = build_sheet(market_data, ledger, limits)
     if sheet is None:
+        log = getattr(owner, "logger", None)
+        if log is not None:
+            log.info("shadow_book_skipped", reason="no finished bar")
+        return
+    if getattr(owner, "_shadow_running", False):
         return
     if getattr(owner, "_shadow_bar", None) == sheet["bar"]:
         return
+    owner._shadow_running = True
     owner._shadow_bar = sheet["bar"]
     threading.Thread(
         target=_decide,
@@ -233,6 +242,13 @@ def start_shadow(owner, market_data: Dict[str, Any], account) -> None:
 
 
 def _decide(owner, sheet: dict, limits: dict) -> None:
+    try:
+        _decide_once(owner, sheet, limits)
+    finally:
+        owner._shadow_running = False
+
+
+def _decide_once(owner, sheet: dict, limits: dict) -> None:
     ledger = getattr(owner, "_shadow_ledger", None) or opening_ledger(sheet["equity"], None)
     reply = ask_model(sheet)
     accepted, rejected = apply_rails(reply.get("decisions") or [], ledger, limits)
@@ -384,12 +400,18 @@ def _instructions(sheet: dict) -> str:
         pace = (
             "You decide once a day, the way a person does after the close. "
             "Most days you change nothing. Two new names in a day is a busy day. "
-            "You hold for more than a day. You do not scalp."
+            "You hold for more than a day. You do not scalp. "
+            "change_20 and change_60 are the larger move, in percent. "
+            "change_pct is only the latest day. range_pos is where the last price sits "
+            "between the 20-day low and high, from 0 to 1."
         )
     else:
         pace = (
             "You choose how often to trade. You may enter and exit several names "
-            "on this bar, or you may stay flat for days. No chart pattern is required."
+            "on this bar, or you may stay flat for days. No chart pattern is required. "
+            "change_5 and change_20 are the daily trend, in percent. "
+            "change_pct is only the latest 15-minute bar. range_pos is where the last "
+            "price sits between the 20-day low and high, from 0 to 1."
         )
     shorts = "Shorts are allowed." if sheet["shorts"] else "Shorts are off. A sell only closes a long."
     return (
@@ -434,6 +456,44 @@ def _decision_frame(host, style: str):
 
 def _bar_id(frame) -> str:
     return str(frame.index[-1])
+
+
+def _context_frame(host, decision):
+    """Daily bars behind a faster decision, so the model can see the trend."""
+    daily = attached_frame(host, "daily")
+    if daily is not None and len(daily) >= 2:
+        return daily.rename(columns={column: str(column).lower() for column in daily.columns})
+    if host is not decision and hasattr(host, "columns") and len(host) >= 2:
+        return host.rename(columns={column: str(column).lower() for column in host.columns})
+    return decision
+
+
+def _trend(frame) -> dict:
+    if frame is None or "close" not in getattr(frame, "columns", []):
+        return {}
+    trend = {}
+    for label, bars in (("change_5", 5), ("change_20", 20), ("change_60", 60)):
+        move = _move(frame, bars)
+        if move is not None:
+            trend[label] = move
+    if len(frame) >= 2 and "high" in frame.columns and "low" in frame.columns:
+        window = frame.iloc[-20:]
+        low = float(window["low"].astype(float).min())
+        high = float(window["high"].astype(float).max())
+        last = _close(frame)
+        if last is not None and high > low:
+            trend["range_pos"] = round((last - low) / (high - low), 2)
+    return trend
+
+
+def _move(frame, bars: int) -> Optional[float]:
+    if len(frame) <= bars:
+        return None
+    now = _close(frame)
+    then = float(frame["close"].astype(float).iloc[-(bars + 1)])
+    if now is None or then <= 0:
+        return None
+    return round((now - then) / then * 100, 2)
 
 
 def _close(frame) -> Optional[float]:
