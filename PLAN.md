@@ -1,7 +1,7 @@
 # QuantShift Production Roadmap
 
-**Last Updated:** 2026-12-12
-**Current Status:** The 2026-11-06 paper window failed (42.5% win rate). A new clock starts 2026-12-15. The five equity longs are queued to sell at the Monday open and are not part of this window. Dashboard LIVE is v1.21.0 on green (`24ff50d`). STANDBY is blue on the same commit until this reset deploys. CT100 is up. CT101 stays stopped. No live money. Kraken stays in simulation.
+**Last Updated:** 2026-12-13
+**Current Status:** The 2026-11-06 paper window failed (42.5% win rate). A new clock starts 2026-12-15. The five equity longs are queued to sell at the Monday open and are not part of this window. `2a01166` is on STANDBY (blue) and on CT100. `ca60923` (Cursor shadow book) is on GitHub and not on STANDBY: SSH to 10.92 timed out. CT101 stays stopped. No live money. Kraken stays in simulation.
 
 ---
 

@@ -1,24 +1,25 @@
 ---
-date: 2026-12-12
+date: 2026-12-13
 purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 ---
 
 ## Today
 
 ### Focus
-- Score the 2026-11-06 paper window before any live capital
+- Get `ca60923` onto STANDBY and the four bots, with the Cursor key on CT100
 
 ### Discoveries / Notes
-- At 2026-12-12 12:40 UTC the four books were primary. Equity $111,613, five longs, about −$1,553 unrealized. Crypto $10,032. Kraken $5,002. Kraken Sprint $4,897.
-- Crypto closed one trade on 2026-12-08 for about −$12. Equity has no close since the 2026-11-27 restart. The five longs are still DIA, IWM, MSFT, NVDA, and SPY.
-- The calendar window ended about 2026-12-04. The clock stays 2026-11-06.
+- The quote-builder key is `CURSOR_API_KEY`. This account can run 57 model ids, including `composer-2.5` and `grok-4.7`. An unknown id is rejected.
+- Shadow book default is `composer-2.5`, tools off, temp cwd. `SHADOW_MODEL_NAME` switches the id.
+- Each name now carries `change_5`, `change_20`, `change_60`, and `range_pos` from the daily bars. Equity still decides once a day. Crypto still decides on the 15-minute bar.
+- Eight shadow tests passed. `ca60923` is on GitHub. Standby deploy did not start.
 
 ### Decisions to Promote
-- None.
+- None. D-QS-032 already records the Cursor plan and the daily trend.
 
 ### Blockers / Risks
-- Live capital stays off until the window is scored.
-- ssh to prox2 (10.92.0.6) has no route from this Mac. qs-primary still answers.
+- SSH to `10.92.3.30` and `qs-primary` (`10.92.3.27`) timed out. The key is not on the bots. `cursor-sdk` is not installed there. Last running code is `2a01166`.
+- The only shadow row so far is the sprint hold "model key is not set". Coinbase and Kraken main wrote no row after the 2026-12-12 restart.
 
 ### Links / Commands
-- `ssh -o BatchMode=yes -o ConnectTimeout=12 qs-primary 'systemctl is-active quantshift-equity quantshift-crypto quantshift-kraken quantshift-kraken-sprint'` 
+- `ssh -o BatchMode=yes -o ConnectTimeout=12 qs-primary 'echo up'`
