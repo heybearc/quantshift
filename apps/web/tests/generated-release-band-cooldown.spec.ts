@@ -13,6 +13,9 @@ const REASONS = new Set([
   'paper stop',
   'paper take profit',
   'band snap time stop',
+  'journal repair: no live position',
+  'paper window reset 2026-11-06',
+  'duplicate open during reset',
 ]);
 
 test('snap stops stay on the crypto books', async ({ page }) => {
