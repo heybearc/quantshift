@@ -6,19 +6,21 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 ## Today
 
 ### Focus
-- Get `ca60923` onto STANDBY and the four bots, with the Cursor key on CT100
+- Get the shadow book running on CT100. The dashboard is already on v1.22.0.
 
 ### Discoveries / Notes
 - The quote-builder key is `CURSOR_API_KEY`. This account can run 57 model ids, including `composer-2.5` and `grok-4.7`. An unknown id is rejected.
 - Shadow book default is `composer-2.5`, tools off, temp cwd. `SHADOW_MODEL_NAME` switches the id.
 - Each name now carries `change_5`, `change_20`, `change_60`, and `range_pos` from the daily bars. Equity still decides once a day. Crypto still decides on the 15-minute bar.
-- Eight shadow tests passed. `ca60923` is on GitHub. Standby deploy did not start.
+- v1.22.0 (`3cf388f`) is LIVE on blue and STANDBY on green. Trading gate 48/48 plus the shadow-book check passed. Composer stays the trial model. Grok 4.7 is the fallback after there is a journal to score (D-QS-033).
+- Three crypto books on every 15-minute bar is about 2,000 agent runs a week on the same key as the quote builder.
+- Playwright reports under `apps/web/` were still tracked and blocked the qa-01 gate. They are gitignored now.
 
 ### Decisions to Promote
-- None. D-QS-032 already records the Cursor plan and the daily trend.
+- D-QS-033 recorded: try `composer-2.5`, switch to `grok-4.7` only if the journal or the weekly pool is weak.
 
 ### Blockers / Risks
-- SSH to `10.92.3.30` and `qs-primary` (`10.92.3.27`) timed out. The key is not on the bots. `cursor-sdk` is not installed there. Last running code is `2a01166`.
+- The key is not on the bots. `cursor-sdk` is not installed there. The dashboard ship does not restart CT100.
 - The only shadow row so far is the sprint hold "model key is not set". Coinbase and Kraken main wrote no row after the 2026-12-12 restart.
 
 ### Links / Commands

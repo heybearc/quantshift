@@ -23,7 +23,7 @@ v1.22.0 (`3cf388f`) is LIVE on blue (`10.92.3.29`) and STANDBY on green (`10.92.
 - ✅ 2026-12-12: window scored and failed. OPG sells queued. Kraken ghost OPEN rows voided. Sprint cannot re-enter the same 15-minute bar after a stop. Clock moved to 2026-12-15 (`4bf9eab`).
 
 ### Next steps
-1. On CT100: install `cursor-sdk==1.6.0` in `/opt/quantshift/venv`, put `CURSOR_API_KEY` in a root-only env file for the four units (do not commit it), pull `3cf388f`, restart the four bots, and confirm a `shadow_decisions` row whose model is `composer-2.5`.
+1. On CT100: install `cursor-sdk==1.6.0` in `/opt/quantshift/venv`, put `CURSOR_API_KEY` in a root-only env file for the four units (do not commit it), pull `3cf388f`, restart the four bots, and confirm a `shadow_decisions` row whose model is `composer-2.5`. Stay on Composer until that journal exists. `grok-4.7` is the fallback (D-QS-033).
 2. Monday open: confirm the five OPG sells filled and the five equity OPEN rows closed. They are outside the scored window.
 3. If Coinbase or Kraken main still write no shadow row after the restart, find where `generate_signals` returns before the sheet is stored.
 

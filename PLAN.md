@@ -1164,7 +1164,7 @@ Only items that are still open. Completed phases above stay as history. Duplicat
 
 ### Now — through the paper window
 - [ ] Score the 2026-12-15 paper window. Live capital waits on that score.
-- [ ] The model shadow book journals beside the live setups. It does not send orders. Equity is capped at two new names a day. Crypto chooses its own pace on the 15-minute bar. Each name also carries the daily trend. The call uses the Cursor plan (`composer-2.5` unless `SHADOW_MODEL_NAME` is set).
+- [ ] The model shadow book journals beside the live setups. It does not send orders. Equity is capped at two new names a day. Crypto chooses its own pace on the 15-minute bar. Each name also carries the daily trend. The call uses the Cursor plan (`composer-2.5` unless `SHADOW_MODEL_NAME` is set). Dashboard code is in v1.22.0. The bots still need the key and a restart. The fallback after a scored journal is `grok-4.7` (D-QS-033).
 - [ ] Equity new buys stay blocked while leverage is above the cash cap.
 
 ### After four clean weeks

@@ -363,6 +363,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 - **When:** 2026-11-19. Shipped in v1.20.0 (`c49f8e0`). LIVE is green. STANDBY is blue. The same vault key is on both nodes.
 - **Do not:** Commit the vault key. Do not store a key for a broker that has no adapter. Do not run a community strategy on CT100.
 
+## D-QS-033: Try Composer first, then Grok if the journal or the pool is weak
+- **Decision:** The first shadow-book trial stays on `composer-2.5`. Score `shadow_decisions` for a JSON reply whose model is `composer-2.5`, and watch the weekly pool on the quote-builder key. If the journal is weak or that pool drops too fast, set `SHADOW_MODEL_NAME=grok-4.7` and restart the bots. Leave Composer Fast off.
+- **Why:** Composer is the low-cost model in the weekly pool. The Fast variant bills about six times as much. Grok draws the same pool faster.
+- **When:** 2026-12-13. Dashboard shipped in v1.22.0 (`3cf388f`). The bots are not restarted yet.
+- **Do not:** Switch before there is a journal to score. Do not commit the key. Do not give the agent tools.
+
 ## D-QS-032: The shadow book uses the Cursor plan and reads the daily trend
 - **Decision:** The shadow book calls Cursor with `CURSOR_API_KEY` and `composer-2.5`, unless `SHADOW_MODEL_NAME` names another model that account can run. The agent has no tools. Equity still decides once a day, and crypto still decides on the 15-minute bar. Each name also carries the 5, 20, and 60 day move and where price sits in the 20-day range.
 - **Why:** The quote builder already bills this key. A 15-minute bar alone hides a trend that is obvious on the daily chart.
