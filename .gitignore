@@ -40,6 +40,9 @@ logs/
 # Ignore generated test artifacts
 /test-results/
 /playwright-report/
+apps/web/test-results/
+apps/web/playwright-report/
+/package-lock.json
 
 # Workflow symlinks (repo-local, created by setup script)
 .windsurf/workflows/*.md
