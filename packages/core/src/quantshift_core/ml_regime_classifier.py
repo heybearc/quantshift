@@ -21,6 +21,18 @@ from sklearn.metrics import classification_report, accuracy_score
 logger = logging.getLogger(__name__)
 
 
+def probability_for_label(probabilities, classes, label) -> Optional[float]:
+    """Read the probability for a class label. The label is not a column index."""
+    labels = [int(item) for item in classes]
+    label = int(label)
+    if label not in labels:
+        return None
+    position = labels.index(label)
+    if position >= len(probabilities):
+        return None
+    return float(probabilities[position])
+
+
 class MLRegimeClassifier:
     """
     Machine learning-based market regime classifier.
@@ -207,12 +219,19 @@ class MLRegimeClassifier:
             logger.error(f"Failed to convert features to numeric: {e}")
             return self._rule_based_fallback(market_data)
         
-        # Predict
-        regime_idx = self.model.predict(features_scaled)[0]
+        # Predict. classes_ may skip a regime, so the label is not the column.
+        regime_idx = int(self.model.predict(features_scaled)[0])
         probabilities = self.model.predict_proba(features_scaled)[0]
-        confidence = probabilities[regime_idx]
-        
-        regime_name = self.REGIMES[regime_idx]
+        classes = getattr(self.model, "classes_", range(len(probabilities)))
+        confidence = probability_for_label(probabilities, classes, regime_idx)
+        regime_name = self.REGIMES.get(regime_idx)
+        if confidence is None or regime_name is None:
+            logger.warning(
+                "regime label %s is missing from a %s-class model",
+                regime_idx,
+                len(probabilities),
+            )
+            return self._rule_based_fallback(market_data)
         
         logger.debug(f"Predicted regime: {regime_name} (confidence: {confidence:.2%})")
         

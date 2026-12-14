@@ -20,8 +20,9 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - D-QS-033 recorded: try `composer-2.5`, switch to `grok-4.7` only if the journal or the weekly pool is weak.
 
 ### Blockers / Risks
-- The key is not on the bots. `cursor-sdk` is not installed there. The dashboard ship does not restart CT100.
-- The only shadow row so far is the sprint hold "model key is not set". Coinbase and Kraken main wrote no row after the 2026-12-12 restart.
+- [2026-12-14] The key is on CT100 in `/etc/quantshift/shadow.env` (mode 600). `cursor-sdk==1.6.0` is in the venv. Kraken main journaled `composer-2.5`.
+- Equity and Coinbase need a 10-minute watchdog. FinBERT loads longer than 90 seconds, and the first heartbeat is after that load.
+- Coinbase `generate_signals` threw `IndexError` in `predict_regime` (`index 3` on a 3-class model) and the executor returned before the shadow sheet. The label is not the probability column.
 
 ### Links / Commands
 - `ssh -o BatchMode=yes -o ConnectTimeout=12 qs-primary 'echo up'`

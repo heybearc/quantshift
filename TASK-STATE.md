@@ -1,6 +1,6 @@
 # QuantShift Task State
 
-**Last updated:** 2026-12-13
+**Last updated:** 2026-12-14
 **Current branch:** main
 **Working on:** Phase 1.5.9 paper validation — shadow book on the Cursor plan, new clock 2026-12-15
 
@@ -14,7 +14,7 @@ The five equity longs (NVDA, MSFT, DIA, SPY, IWM) have Monday 2026-12-14 OPG sel
 `ca60923` asks the shadow book through the Cursor plan (`composer-2.5`, no tools) and adds the daily trend (5, 20, and 60 day move, plus range position) beside the decision bar. Equity still decides once a day, two new names max. Crypto still decides on the finished 15-minute bar. The shadow book never sends a broker order.
 
 ### What I'm doing right now
-v1.22.0 (`3cf388f`) is LIVE on blue (`10.92.3.29`) and STANDBY on green (`10.92.3.30`). The shadow book stays on `composer-2.5`. The dashboard ship does not start the bots. `CURSOR_API_KEY` is still not on CT100, and `cursor-sdk` is still not installed there.
+CT100 has the quote-builder key in root-only `/etc/quantshift/shadow.env`, `cursor-sdk==1.6.0`, and the four bots loaded that key. Kraken main wrote a `shadow_decisions` row for `composer-2.5` at 11:49 UTC (LTCUSD buy, empty note). Equity and Coinbase were dying at 90 seconds while FinBERT loaded, so their watchdog is 10 minutes. Coinbase then threw in `predict_regime` before the shadow sheet was stored. The class label was used as a probability column.
 
 ### Recent completions
 - ✅ 2026-12-13: shipped v1.22.0. Trading gate 48/48 and the shadow-book release test passed on blue. Traffic switched to blue. Green synced to `3cf388f`.
@@ -23,18 +23,17 @@ v1.22.0 (`3cf388f`) is LIVE on blue (`10.92.3.29`) and STANDBY on green (`10.92.
 - ✅ 2026-12-12: window scored and failed. OPG sells queued. Kraken ghost OPEN rows voided. Sprint cannot re-enter the same 15-minute bar after a stop. Clock moved to 2026-12-15 (`4bf9eab`).
 
 ### Next steps
-1. On CT100: install `cursor-sdk==1.6.0` in `/opt/quantshift/venv`, put `CURSOR_API_KEY` in a root-only env file for the four units (do not commit it), pull `3cf388f`, restart the four bots, and confirm a `shadow_decisions` row whose model is `composer-2.5`. Stay on Composer until that journal exists. `grok-4.7` is the fallback (D-QS-033).
-2. Monday open: confirm the five OPG sells filled and the five equity OPEN rows closed. They are outside the scored window.
-3. If Coinbase or Kraken main still write no shadow row after the restart, find where `generate_signals` returns before the sheet is stored.
+1. Pull this regime fix on CT100 and restart equity and Coinbase. Confirm a Coinbase `shadow_decisions` row whose model is `composer-2.5`.
+2. Monday open: confirm the five OPG sells filled and the five equity OPEN rows closed. They are outside the scored window. Equity will not journal until a daily bar is finished.
 
 ## Known Issues
-- Dashboard v1.22.0 is on both colors. The shadow book still is not running on CT100 until the key, `cursor-sdk`, pull, and bot restart.
+- Dashboard v1.22.0 is on both colors. Kraken main is journaling on `composer-2.5`. Coinbase was not, until the regime-label fix is on CT100.
 - A quiet hour still produces no order until the hour is finished, the bar is in a squeeze, and price breaks a pivot. That gate stays as it is for this window.
 - Equity pets the watchdog while it loads bars. A start that never reaches that loop can still be killed at 90 seconds. Coinbase startup can still exceed the watchdog.
 - Live Kraken has order identity and no strategy cycle. Both Kraken books stay `simulation_mode: true`.
 - CT101 is not a spare that can take the books. Code is `ab7c61e`, the sprint unit is missing, Redis is a read-only replica, and the bot units are disabled. The monitor only logs.
 - prox1 is on Proxmox 9.3.1 and kernel `7.0.14-30-pve`. The NVIDIA driver is not loaded, so Jellyfin stays stopped and Plex has no GPU.
-- `ssh` to prox2 (`10.92.0.6`) has no route from this Mac. On 2026-12-13 `qs-primary` also timed out.
+- `ssh` to prox2 (`10.92.0.6`) has no route from this Mac. `qs-primary` answered on 2026-12-14.
 
 ## Exact Next Command
 ```bash
