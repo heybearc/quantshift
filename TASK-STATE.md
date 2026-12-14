@@ -14,9 +14,10 @@ The five equity longs (NVDA, MSFT, DIA, SPY, IWM) were sold on 2026-12-14 after 
 `ca60923` asks the shadow book through the Cursor plan (`composer-2.5`, no tools) and adds the daily trend (5, 20, and 60 day move, plus range position) beside the decision bar. Equity still decides once a day, two new names max. Crypto still decides on the finished 15-minute bar. The shadow book never sends a broker order.
 
 ### What I'm doing right now
-CT100 is on `c5cc9ba`. The equity bot was restarted there and will replace an expired opening sell with a regular-session market close. Kraken, sprint, and Coinbase are journaling `composer-2.5`. LIVE is green on v1.22.1. STANDBY is blue with My book Close (`c5cc9ba`). The next dashboard release is `/ship`, then `/sync`, so Close reaches LIVE.
+v1.22.2 is LIVE on blue (`2e9540d`). Green is syncing to that same commit. CT100 is on `c5cc9ba` for the equity retry; later commits are the dashboard, tests, and release notes. Kraken, sprint, and Coinbase are journaling `composer-2.5`. CT101 stays stopped.
 
 ### Recent completions
+- ✅ 2026-12-14: shipped v1.22.2 (`2e9540d`). Full suite 119/119 and the Close test passed on blue. Traffic switched to blue.
 - ✅ 2026-12-14: shipped v1.22.1 (`20eb244`). Trading gate 49/49 plus the regime-confidence test passed on green. Traffic switched to green. Blue synced to `20eb244`.
 - ✅ 2026-12-14: the five equity opening sells had expired unfilled. Sold at the market and closed the journal rows: NVDA −$433.12, MSFT −$611.90, DIA −$190.38, SPY −$118.43, IWM −$75.23.
 - ✅ 2026-12-14: My book Close sells only the held size while the session is open (`c5cc9ba`, D-QS-034). Deployed to STANDBY blue. Equity bot restarted on CT100.
@@ -27,11 +28,10 @@ CT100 is on `c5cc9ba`. The equity bot was restarted there and will replace an ex
 - ✅ 2026-12-12: window scored and failed. OPG sells queued. Kraken ghost OPEN rows voided. Sprint cannot re-enter the same 15-minute bar after a stop. Clock moved to 2026-12-15 (`4bf9eab`).
 
 ### Next steps
-1. `/ship` then `/sync` so My book Close reaches LIVE. Until then it is only on STANDBY blue.
-2. Tomorrow's finished daily bar is the first equity journal of the 2026-12-15 window. Do not count the five Monday closes.
+1. Tomorrow's finished daily bar is the first equity journal of the 2026-12-15 window. Do not count the five Monday closes.
 
 ## Known Issues
-- LIVE is green on v1.22.1. My book Close is on STANDBY blue at `c5cc9ba` and is not on the public site until `/ship`.
+- LIVE is blue on v1.22.2. Green is the standby node until `/sync` finishes.
 - A quiet hour still produces no order until the hour is finished, the bar is in a squeeze, and price breaks a pivot. That gate stays as it is for this window.
 - Equity and Coinbase load FinBERT before the first heartbeat. Their CT100 watchdog is 10 minutes. A start that never reaches the loop can still be killed.
 - Live Kraken has order identity and no strategy cycle. Both Kraken books stay `simulation_mode: true`.
@@ -41,7 +41,7 @@ CT100 is on `c5cc9ba`. The equity bot was restarted there and will replace an ex
 
 ## Exact Next Command
 ```bash
-# /ship then /sync so My book Close leaves STANDBY blue and reaches LIVE.
+# v1.22.2 is LIVE on blue. Wait for the 2026-12-15 equity bar. Do not count the five Monday closes.
 ```
 
 ## Feedback

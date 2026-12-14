@@ -1,7 +1,7 @@
 # QuantShift Production Roadmap
 
 **Last Updated:** 2026-12-14
-**Current Status:** The 2026-11-06 paper window failed (42.5% win rate). The next clock is 2026-12-15. The five equity longs were sold on 2026-12-14 after the opening orders expired, and those closes stay outside the window. CT100 is on `c5cc9ba`. Kraken, sprint, and Coinbase are journaling `composer-2.5`. LIVE is green on v1.22.1. STANDBY blue has the My book Close control. CT101 stays stopped. No live money. Kraken stays in simulation.
+**Current Status:** The 2026-11-06 paper window failed (42.5% win rate). The next clock is 2026-12-15. The five equity longs were sold on 2026-12-14 after the opening orders expired, and those closes stay outside the window. CT100 is on `c5cc9ba`. Kraken, sprint, and Coinbase are journaling `composer-2.5`. LIVE is blue on v1.22.2. CT101 stays stopped. No live money. Kraken stays in simulation.
 
 ---
 
