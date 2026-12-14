@@ -5,7 +5,7 @@ A market sell larger than the long, or a sell while flat, opens a short.
 These helpers keep an exit inside the shares already held.
 """
 
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Iterable, Optional
 
 
 def _label(value: Any) -> str:
@@ -63,6 +63,34 @@ def stop_for_position(book: Dict[str, Dict[str, float]], symbol: str, position_s
         return slot.get("sell")
     if position_side == "short":
         return slot.get("buy")
+    return None
+
+
+_EXPIRED = {"expired", "canceled", "cancelled", "rejected", "done_for_day"}
+
+
+def session_retry_qty(orders: Iterable[Dict[str, Any]], symbol: str, held_qty: float) -> Optional[float]:
+    """Shares to sell in the regular session after an opening sell expires unfilled.
+
+    Orders are newest first. A working order blocks another sell. Any other
+    latest order means this position is no longer waiting on the opening auction.
+    """
+    held = abs(float(held_qty or 0))
+    if held <= 0 or not symbol:
+        return None
+    name = str(symbol).upper()
+    for order in orders or []:
+        if str(order.get("symbol") or "").upper() != name:
+            continue
+        if order_is_working(order.get("status")):
+            return None
+        side = _label(order.get("side"))
+        auction = _label(order.get("time_in_force"))
+        status = _label(order.get("status"))
+        filled = abs(float(order.get("filled_qty") or 0))
+        if side == "sell" and auction == "opg" and status in _EXPIRED and filled == 0:
+            return held
+        return None
     return None
 
 

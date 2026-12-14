@@ -166,15 +166,16 @@ export default function MyBookPage() {
     await loadDesk();
   };
 
-  const sendOrder = async (connection: Connection) => {
+  const sendOrder = async (connection: Connection, ticket?: { symbol: string; side: string; quantity: string; close?: boolean }) => {
     setMessage("");
     const response = await fetch(`/api/me/brokers/connections/${connection.id}/orders`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        symbol,
-        side,
-        quantity,
+        symbol: ticket?.symbol ?? symbol,
+        side: ticket?.side ?? side,
+        quantity: ticket?.quantity ?? quantity,
+        close: ticket?.close === true,
         confirmLive: connection.environment === "live" ? confirmLive : false,
       }),
     });
@@ -187,6 +188,7 @@ export default function MyBookPage() {
     setQuantity("");
     setConfirmLive(false);
     setMessage(`${data.order.side} ${data.order.quantity} ${data.order.symbol} accepted${data.order.brokerOrderId ? ` (${data.order.brokerOrderId})` : ""}.`);
+    await refresh(connection.id);
   };
 
   const submitRequest = async (preset?: string) => {
@@ -310,12 +312,22 @@ export default function MyBookPage() {
                             </div>
                           )}
                           {connection.snapshot?.holdings && connection.snapshot.holdings.length > 0 && (
-                            <ul className="text-sm text-slate-400">
+                            <ul className="text-sm text-slate-300 space-y-2">
                               {connection.snapshot.holdings.slice(0, 8).map((holding) => (
-                                <li key={holding.symbol}>{holding.symbol} {holding.quantity}{holding.value ? ` · ${holding.value}` : ""}</li>
+                                <li key={holding.symbol} className="flex items-center justify-between gap-3">
+                                  <span>{holding.symbol} {holding.quantity}{holding.value ? ` · ${holding.value}` : ""}</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => sendOrder(connection, { symbol: holding.symbol, side: "sell", quantity: holding.quantity, close: true })}
+                                    className="px-3 py-1 rounded-lg bg-slate-700 text-white"
+                                  >
+                                    Close
+                                  </button>
+                                </li>
                               ))}
                             </ul>
                           )}
+                          <p className="text-xs text-slate-500">Close sells the whole position at the market while that session is open. A sell cannot be larger than the position.</p>
                           <form
                             className="flex flex-wrap gap-2 items-center"
                             onSubmit={(event) => {

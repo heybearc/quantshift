@@ -42,6 +42,7 @@ from quantshift_core.equity_exits import (
     exit_instruction,
     order_is_working,
     qty_text,
+    session_retry_qty,
     signed_quantity,
     stop_for_position,
 )
@@ -923,6 +924,10 @@ class AlpacaExecutor:
             if covers:
                 results['orders_executed'].extend(covers)
                 positions = self.get_positions()
+            retried = self._retry_expired_opening_sells(positions)
+            if retried:
+                results['orders_executed'].extend(retried)
+                positions = self.get_positions()
             account.positions_count = len(positions)
             
             # Ensure symbols are loaded (lazy loading)
@@ -1128,6 +1133,47 @@ class AlpacaExecutor:
                 order['entry_reason'] = order.get('entry_reason') or order.get('reason')
                 orders.append(order)
         return orders
+
+    def _retry_expired_opening_sells(self, positions: List[Position]) -> List[Dict[str, Any]]:
+        """Replace an expired opening sell with a regular-session market close."""
+        held = [pos for pos in positions or [] if broker_side(float(pos.quantity or 0), pos.side) == "long"]
+        if not held:
+            return []
+        orders: List[Dict[str, Any]] = []
+        try:
+            raw = self.alpaca_client.get_orders(filter=GetOrdersRequest(
+                status=QueryOrderStatus.ALL,
+                symbols=[pos.symbol for pos in held],
+                nested=True,
+                limit=500,
+            )) or []
+        except Exception as exc:
+            logger.warning("Could not read opening sells: %s", exc)
+            return []
+        for order in raw:
+            submitted = getattr(order, "submitted_at", None)
+            orders.append({
+                "symbol": getattr(order, "symbol", ""),
+                "side": getattr(getattr(order, "side", None), "value", getattr(order, "side", None)),
+                "time_in_force": getattr(getattr(order, "time_in_force", None), "value", getattr(order, "time_in_force", None)),
+                "status": getattr(getattr(order, "status", None), "value", getattr(order, "status", None)),
+                "filled_qty": getattr(order, "filled_qty", 0),
+                "submitted_at": submitted.isoformat() if hasattr(submitted, "isoformat") else str(submitted or ""),
+            })
+        orders.sort(key=lambda item: item["submitted_at"], reverse=True)
+        sent = []
+        for pos in held:
+            qty = session_retry_qty(orders, pos.symbol, float(pos.quantity or 0))
+            if not qty:
+                continue
+            closed = self.close_position(
+                pos.symbol,
+                qty,
+                reason="opening sell expired; regular-session market close",
+            )
+            if closed:
+                sent.append(closed)
+        return sent
 
     def close_position(self, symbol: str, quantity: float, reason: str = "Position closure") -> Optional[Dict[str, Any]]:
         """

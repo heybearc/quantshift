@@ -53,6 +53,36 @@ export function parseCredentials(value: unknown): BrokerCredentials {
   return { apiKey, apiSecret };
 }
 
+export function quantityText(value: string): string {
+  const amount = Number(value);
+  if (!Number.isFinite(amount) || amount <= 0) return "";
+  const text = amount.toFixed(8).replace(/\.?0+$/, "");
+  return QTY.test(text) ? text : "";
+}
+
+export function boundSell(order: OrderTicket, holdings: Holding[], sessionOpen: boolean, closing: boolean): OrderTicket {
+  if (order.side !== "sell") {
+    if (closing) throw new BrokerError("Close sells the position you already hold.");
+    return order;
+  }
+  if (!sessionOpen) {
+    throw new BrokerError("That market is closed. A close waits for the regular session.");
+  }
+  const held = holdings.find((item) => item.symbol.toUpperCase() === order.symbol);
+  const heldText = quantityText(held?.quantity || "");
+  const heldQty = Number(heldText);
+  if (!(heldQty > 0)) {
+    throw new BrokerError("There is no open position in that symbol to sell.");
+  }
+  if (closing) {
+    return { ...order, side: "sell", quantity: heldText };
+  }
+  if (Number(order.quantity) > heldQty) {
+    throw new BrokerError("That sell is larger than the position. Close sells only what you hold.");
+  }
+  return order;
+}
+
 export function parseOrder(value: unknown, environment: BrokerEnvironment): OrderTicket {
   const body = value && typeof value === "object" ? (value as Record<string, unknown>) : {};
   const symbol = typeof body.symbol === "string" ? body.symbol.trim().toUpperCase() : "";
@@ -153,6 +183,24 @@ export async function readAccount(
   if (venue === "kraken") return readKraken(credentials, fetchImpl);
   if (venue === "coinbase") return readCoinbase(credentials, fetchImpl);
   throw new BrokerError("That broker cannot accept a connection yet.");
+}
+
+export async function alpacaSessionOpen(
+  environment: BrokerEnvironment,
+  credentials: BrokerCredentials,
+  fetchImpl: FetchLike = fetch
+): Promise<boolean> {
+  const response = await brokerFetch(fetchImpl, `${alpacaBase(environment)}/v2/clock`, {
+    headers: {
+      "APCA-API-KEY-ID": credentials.apiKey,
+      "APCA-API-SECRET-KEY": credentials.apiSecret,
+    },
+  });
+  const payload = await readBody(response);
+  if (!response.ok) {
+    throw new BrokerError(redactSecrets(brokerMessage(payload, "The market session could not be read."), [credentials.apiKey, credentials.apiSecret]), 502);
+  }
+  return Boolean((payload as { is_open?: boolean }).is_open);
 }
 
 export async function sendOrder(

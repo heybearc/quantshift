@@ -6,6 +6,7 @@ from quantshift_core.equity_exits import (
     broker_side,
     exit_instruction,
     order_is_working,
+    session_retry_qty,
     signed_quantity,
     stop_for_position,
 )
@@ -44,6 +45,28 @@ def test_drawdown_uses_account_capital_instead_of_the_profit_peak():
     assert drawdown_percent(8, -11, 10000) < 1
     assert round(drawdown_percent(8, -11, 10000), 2) == 0.19
     assert drawdown_percent(18.71, 18.71, 10000) == 0
+
+
+def test_an_expired_opening_sell_retries_the_shares_still_held():
+    orders = [
+        {"symbol": "NVDA", "side": "sell", "time_in_force": "opg", "status": "expired", "filled_qty": 0},
+    ]
+    assert session_retry_qty(orders, "NVDA", 16) == 16
+
+
+def test_a_working_order_blocks_the_opening_sell_retry():
+    orders = [
+        {"symbol": "NVDA", "side": "sell", "time_in_force": "day", "status": "new", "filled_qty": 0},
+        {"symbol": "NVDA", "side": "sell", "time_in_force": "opg", "status": "expired", "filled_qty": 0},
+    ]
+    assert session_retry_qty(orders, "NVDA", 16) is None
+
+
+def test_a_filled_opening_sell_does_not_sell_again():
+    orders = [
+        {"symbol": "SPY", "side": "sell", "time_in_force": "opg", "status": "filled", "filled_qty": 6},
+    ]
+    assert session_retry_qty(orders, "SPY", 6) is None
 
 
 def test_protective_stop_matches_the_position_side():

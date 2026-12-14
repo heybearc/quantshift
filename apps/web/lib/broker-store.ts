@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { catalogBroker, publicCatalog, type BrokerEnvironment } from "./broker-catalog";
-import { BrokerError, keyHint, parseCredentials, parseOrder, readAccount, sendOrder, type AccountSnapshot, type BrokerCredentials } from "./broker-gateway";
+import { BrokerError, alpacaSessionOpen, boundSell, keyHint, parseCredentials, parseOrder, readAccount, sendOrder, type AccountSnapshot, type BrokerCredentials } from "./broker-gateway";
 import { openCredentials, redactSecrets, sealCredentials } from "./credential-vault";
 import { cleanText, describeBot, venueSlug } from "./user-desk";
 
@@ -214,9 +214,14 @@ export async function removeConnection(userId: string, id: string) {
 export async function placeConnectionOrder(userId: string, id: string, body: unknown) {
   const row = await ownedConnection(userId, id);
   const environment = row.environment as BrokerEnvironment;
-  const order = parseOrder(body, environment);
+  const requested = parseOrder(body, environment);
+  const closing = Boolean(body && typeof body === "object" && (body as { close?: boolean }).close === true);
   const credentials = storedCredentials(row.ciphertext);
+  let order = requested;
   try {
+    const snapshot = await readAccount(row.venue, environment, credentials);
+    const sessionOpen = row.venue === "alpaca" ? await alpacaSessionOpen(environment, credentials) : true;
+    order = boundSell(requested, snapshot.holdings, sessionOpen, closing);
     const placed = await sendOrder(row.venue, environment, credentials, order);
     const saved = await prisma.brokerOrder.create({
       data: {

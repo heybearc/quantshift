@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createVerify, generateKeyPairSync } from "node:crypto";
-import { coinbaseJwt, krakenSignature, parseOrder, readAccount } from "../lib/broker-gateway";
+import { boundSell, coinbaseJwt, krakenSignature, parseOrder, readAccount } from "../lib/broker-gateway";
 import { openCredentials, redactSecrets, sealCredentials } from "../lib/credential-vault";
 
 async function main() {
@@ -14,6 +14,13 @@ async function main() {
   const paper = parseOrder({ symbol: "aapl", side: "buy", quantity: "1" }, "paper");
   assert.equal(paper.symbol, "AAPL");
   assert.throws(() => parseOrder({ symbol: "AAPL", side: "buy", quantity: "0" }, "paper"), /quantity/);
+  const held = [{ symbol: "AAPL", quantity: "5", value: "100" }];
+  const sell = parseOrder({ symbol: "AAPL", side: "sell", quantity: "9" }, "paper");
+  assert.throws(() => boundSell(sell, held, true, false), /larger than the position/);
+  assert.equal(boundSell(sell, held, true, true).quantity, "5");
+  assert.throws(() => boundSell(sell, held, false, true), /market is closed/);
+  const buy = parseOrder({ symbol: "AAPL", side: "buy", quantity: "1" }, "paper");
+  assert.equal(boundSell(buy, held, false, false).side, "buy");
 
   const secret = Buffer.from("kraken-secret").toString("base64");
   const signature = krakenSignature("/0/private/Balance", "1", "nonce=1", secret);
