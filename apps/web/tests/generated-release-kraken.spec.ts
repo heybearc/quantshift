@@ -36,8 +36,12 @@ test.describe('Kraken position side and take profit', () => {
     }
 
     await page.goto('/positions');
-    await expect(page.getByRole('columnheader', { name: 'Side' })).toBeVisible();
-    await expect(page.getByRole('columnheader', { name: 'Take profit' })).toBeVisible();
+    if (positions.length === 0) {
+      await expect(page.getByRole('heading', { name: 'No Active Positions' })).toBeVisible();
+    } else {
+      await expect(page.getByRole('columnheader', { name: 'Side' })).toBeVisible();
+      await expect(page.getByRole('columnheader', { name: 'Take profit' })).toBeVisible();
+    }
     if (shorts.length > 0) {
       await expect(page.getByText('Short').first()).toBeVisible();
     }

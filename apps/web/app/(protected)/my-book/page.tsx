@@ -143,8 +143,8 @@ export default function MyBookPage() {
     await loadDesk();
   };
 
-  const refresh = async (id: string) => {
-    setMessage("");
+  const refresh = async (id: string, preserveMessage = false) => {
+    if (!preserveMessage) setMessage("");
     const response = await fetch(`/api/me/brokers/connections/${id}/account`);
     const data = await response.json();
     if (!response.ok) {
@@ -188,7 +188,7 @@ export default function MyBookPage() {
     setQuantity("");
     setConfirmLive(false);
     setMessage(`${data.order.side} ${data.order.quantity} ${data.order.symbol} accepted${data.order.brokerOrderId ? ` (${data.order.brokerOrderId})` : ""}.`);
-    await refresh(connection.id);
+    await refresh(connection.id, true);
   };
 
   const submitRequest = async (preset?: string) => {

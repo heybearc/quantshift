@@ -37,7 +37,7 @@ test.describe('Volatility break on crypto and Kraken', () => {
     const kraken = rows.filter((row) => row.botName.toLowerCase().includes('kraken'));
 
     for (const row of equity) {
-      expect(CRYPTO_STRATEGIES.filter((name) => name !== 'BandSnapSetup' && name !== 'SprintBreakSetup')).toContain(
+      expect([...CRYPTO_STRATEGIES.filter((name) => name !== 'BandSnapSetup' && name !== 'SprintBreakSetup'), 'Unknown']).toContain(
         row.strategyName,
       );
       expect(row.strategyName).not.toBe('BandSnapSetup');

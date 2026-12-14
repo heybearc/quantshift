@@ -30,7 +30,7 @@ test('a member watches a library symbol and opens research', async ({ page }) =>
   await expect(page.getByText('This does not place an order.')).toBeVisible();
   if (response.ok()) {
     await expect(page.getByText('Trend', { exact: true })).toBeVisible();
-    await expect(page.getByText(/Rising|Falling|Flat/)).toBeVisible();
+    await expect(page.locator('p').filter({ hasText: /^(Rising|Falling|Flat)$/ })).toBeVisible();
   } else {
     await expect(page.getByText(/could not be loaded|Enter a symbol/)).toBeVisible();
   }
