@@ -53,6 +53,7 @@ type: "major|minor|patch"
 
 ## Version History
 
+- v1.22.1 - Regime confidence follows the predicted class
 - v1.1.0 - Hot-standby infrastructure and governance system
 - v1.0.0 - Initial QuantShift platform launch
 
