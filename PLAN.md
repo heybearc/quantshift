@@ -1,7 +1,7 @@
 # QuantShift Production Roadmap
 
-**Last Updated:** 2026-12-13
-**Current Status:** The 2026-11-06 paper window failed (42.5% win rate). A new clock starts 2026-12-15. The five equity longs are queued to sell at the Monday open and are not part of this window. `2a01166` is on STANDBY (blue) and on CT100. `ca60923` (Cursor shadow book) is on GitHub and not on STANDBY: SSH to 10.92 timed out. CT101 stays stopped. No live money. Kraken stays in simulation.
+**Last Updated:** 2026-12-14
+**Current Status:** The 2026-11-06 paper window failed (42.5% win rate). A new clock starts 2026-12-15. The five equity longs are queued to sell at the Monday open and are not part of this window. CT100 is on `126c5d5` and Kraken, sprint, and Coinbase are journaling `composer-2.5`. LIVE is blue on v1.22.0. Green standby has `126c5d5` from standby deploys only. CT101 stays stopped. No live money. Kraken stays in simulation.
 
 ---
 
@@ -1164,7 +1164,7 @@ Only items that are still open. Completed phases above stay as history. Duplicat
 
 ### Now — through the paper window
 - [ ] Score the 2026-12-15 paper window. Live capital waits on that score.
-- [ ] The model shadow book journals beside the live setups. It does not send orders. Equity is capped at two new names a day. Crypto chooses its own pace on the 15-minute bar. Each name also carries the daily trend. The call uses the Cursor plan (`composer-2.5` unless `SHADOW_MODEL_NAME` is set). Dashboard code is in v1.22.0. The bots still need the key and a restart. The fallback after a scored journal is `grok-4.7` (D-QS-033).
+- [ ] The model shadow book journals beside the live setups. It does not send orders. Equity is capped at two new names a day. Crypto chooses its own pace on the 15-minute bar. Each name also carries the daily trend. The call uses the Cursor plan (`composer-2.5` unless `SHADOW_MODEL_NAME` is set). Kraken, sprint, and Coinbase are journaling. Equity waits for a finished daily bar. The fallback after a scored journal is `grok-4.7` (D-QS-033).
 - [ ] Equity new buys stay blocked while leverage is above the cash cap.
 
 ### After four clean weeks
