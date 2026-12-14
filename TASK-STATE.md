@@ -14,7 +14,7 @@ The five equity longs (NVDA, MSFT, DIA, SPY, IWM) have Monday 2026-12-14 OPG sel
 `ca60923` asks the shadow book through the Cursor plan (`composer-2.5`, no tools) and adds the daily trend (5, 20, and 60 day move, plus range position) beside the decision bar. Equity still decides once a day, two new names max. Crypto still decides on the finished 15-minute bar. The shadow book never sends a broker order.
 
 ### What I'm doing right now
-CT100 has the quote-builder key in root-only `/etc/quantshift/shadow.env`, `cursor-sdk==1.6.0`, and the four bots loaded that key. Kraken main wrote a `shadow_decisions` row for `composer-2.5` at 11:49 UTC (LTCUSD buy, empty note). Equity and Coinbase were dying at 90 seconds while FinBERT loaded, so their watchdog is 10 minutes. Coinbase then threw in `predict_regime` before the shadow sheet was stored. The class label was used as a probability column.
+CT100 is on `01f8c25`. The key is in root-only `/etc/quantshift/shadow.env`, and `cursor-sdk==1.6.0` is installed. Kraken main, Kraken sprint, and Coinbase each have a `composer-2.5` shadow row. Equity and Coinbase use a 10-minute watchdog so FinBERT can finish loading.
 
 ### Recent completions
 - ✅ 2026-12-13: shipped v1.22.0. Trading gate 48/48 and the shadow-book release test passed on blue. Traffic switched to blue. Green synced to `3cf388f`.
@@ -23,13 +23,12 @@ CT100 has the quote-builder key in root-only `/etc/quantshift/shadow.env`, `curs
 - ✅ 2026-12-12: window scored and failed. OPG sells queued. Kraken ghost OPEN rows voided. Sprint cannot re-enter the same 15-minute bar after a stop. Clock moved to 2026-12-15 (`4bf9eab`).
 
 ### Next steps
-1. Pull this regime fix on CT100 and restart equity and Coinbase. Confirm a Coinbase `shadow_decisions` row whose model is `composer-2.5`.
-2. Monday open: confirm the five OPG sells filled and the five equity OPEN rows closed. They are outside the scored window. Equity will not journal until a daily bar is finished.
+1. Monday open: confirm the five OPG sells filled and the five equity OPEN rows closed. They are outside the scored window. Equity will not journal until a daily bar is finished.
 
 ## Known Issues
-- Dashboard v1.22.0 is on both colors. Kraken main is journaling on `composer-2.5`. Coinbase was not, until the regime-label fix is on CT100.
+- Dashboard v1.22.0 is LIVE on blue. STANDBY green has the regime-label fix (`01f8c25`). Kraken, sprint, and Coinbase are journaling `composer-2.5`.
 - A quiet hour still produces no order until the hour is finished, the bar is in a squeeze, and price breaks a pivot. That gate stays as it is for this window.
-- Equity pets the watchdog while it loads bars. A start that never reaches that loop can still be killed at 90 seconds. Coinbase startup can still exceed the watchdog.
+- Equity and Coinbase load FinBERT before the first heartbeat. Their CT100 watchdog is 10 minutes. A start that never reaches the loop can still be killed.
 - Live Kraken has order identity and no strategy cycle. Both Kraken books stay `simulation_mode: true`.
 - CT101 is not a spare that can take the books. Code is `ab7c61e`, the sprint unit is missing, Redis is a read-only replica, and the bot units are disabled. The monitor only logs.
 - prox1 is on Proxmox 9.3.1 and kernel `7.0.14-30-pve`. The NVIDIA driver is not loaded, so Jellyfin stays stopped and Plex has no GPU.
@@ -37,7 +36,7 @@ CT100 has the quote-builder key in root-only `/etc/quantshift/shadow.env`, `curs
 
 ## Exact Next Command
 ```bash
-ssh -o BatchMode=yes -o ConnectTimeout=12 qs-primary 'echo up'
+# Monday open: confirm the five equity OPG sells filled and the OPEN rows closed.
 ```
 
 ## Feedback

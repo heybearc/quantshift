@@ -22,7 +22,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 ### Blockers / Risks
 - [2026-12-14] The key is on CT100 in `/etc/quantshift/shadow.env` (mode 600). `cursor-sdk==1.6.0` is in the venv. Kraken main journaled `composer-2.5`.
 - Equity and Coinbase need a 10-minute watchdog. FinBERT loads longer than 90 seconds, and the first heartbeat is after that load.
-- Coinbase `generate_signals` threw `IndexError` in `predict_regime` (`index 3` on a 3-class model) and the executor returned before the shadow sheet. The label is not the probability column.
+- Coinbase `generate_signals` threw `IndexError` in `predict_regime` (`index 3` on a 3-class model) and the executor returned before the shadow sheet. Fixed in `01f8c25`. Coinbase then journaled `composer-2.5`.
 
 ### Links / Commands
 - `ssh -o BatchMode=yes -o ConnectTimeout=12 qs-primary 'echo up'`
