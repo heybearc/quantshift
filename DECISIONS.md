@@ -363,6 +363,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 - **When:** 2026-11-19. Shipped in v1.20.0 (`c49f8e0`). LIVE is green. STANDBY is blue. The same vault key is on both nodes.
 - **Do not:** Commit the vault key. Do not store a key for a broker that has no adapter. Do not run a community strategy on CT100.
 
+## D-QS-034: A person closes their own holding; the house books stay automated
+- **Decision:** My book Close sells only the size already held, at the market, while that session is open. A live close still needs confirmation. A sell larger than the holding is rejected. The house books do not take a manual order. An expired opening sell is replaced by a regular-session market close on the next equity cycle. Those reset closes stay outside the 2026-12-15 window.
+- **Why:** The Monday opening sells expired with nothing filled. A customer ticket on the house book would change the scored window.
+- **When:** 2026-12-14. Close is on STANDBY blue (`c5cc9ba`). The equity bot on CT100 was restarted at `c5cc9ba`. LIVE stays green on v1.22.1.
+- **Do not:** Add limit, stop, or opening-auction choices to My book. Do not count the five Monday equity closes toward the new gate.
+
 ## D-QS-033: Try Composer first, then Grok if the journal or the pool is weak
 - **Decision:** The first shadow-book trial stays on `composer-2.5`. Score `shadow_decisions` for a JSON reply whose model is `composer-2.5`, and watch the weekly pool on the quote-builder key. If the journal is weak or that pool drops too fast, set `SHADOW_MODEL_NAME=grok-4.7` and restart the bots. Leave Composer Fast off.
 - **Why:** Composer is the low-cost model in the weekly pool. The Fast variant bills about six times as much. Grok draws the same pool faster.

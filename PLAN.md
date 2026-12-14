@@ -1,7 +1,7 @@
 # QuantShift Production Roadmap
 
 **Last Updated:** 2026-12-14
-**Current Status:** The 2026-11-06 paper window failed (42.5% win rate). A new clock starts 2026-12-15. The five equity longs are queued to sell at the Monday open and are not part of this window. CT100 is on `126c5d5` and Kraken, sprint, and Coinbase are journaling `composer-2.5`. LIVE is blue on v1.22.0. Green standby has `126c5d5` from standby deploys only. CT101 stays stopped. No live money. Kraken stays in simulation.
+**Current Status:** The 2026-11-06 paper window failed (42.5% win rate). The next clock is 2026-12-15. The five equity longs were sold on 2026-12-14 after the opening orders expired, and those closes stay outside the window. CT100 is on `c5cc9ba`. Kraken, sprint, and Coinbase are journaling `composer-2.5`. LIVE is green on v1.22.1. STANDBY blue has the My book Close control. CT101 stays stopped. No live money. Kraken stays in simulation.
 
 ---
 
@@ -514,7 +514,7 @@ Build a fully adaptive, multi-strategy trading system with regime detection, adv
 - [ ] **Success criteria**
   - If any must-pass item fails, fix it and restart the 4-week clock
   - Live money (1.5.10) starts only after 4 consecutive clean weeks
-  - **Current status:** the 2026-11-06 window failed the 45% win-rate gate. The next clock is 2026-12-15 through about 2027-01-12. Only closes from the washout, the volatility break, and Kraken's band snap count. The Monday equity sells are the reset.
+  - **Current status:** the 2026-11-06 window failed the 45% win-rate gate. The next clock is 2026-12-15 through about 2027-01-12. Only closes from the washout, the volatility break, and Kraken's band snap count. The five Monday equity closes are the reset and are already filled.
 
 #### 1.5.10 Gradual Live Deployment (6-8 weeks) - AFTER PAPER VALIDATION
 - [ ] **Week 1-2: $200 live** ($100 equity, $100 crypto)
