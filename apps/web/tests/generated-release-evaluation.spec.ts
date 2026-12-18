@@ -20,8 +20,15 @@ test('evaluation scores expectancy after costs and ignores win rate', async ({ p
   expect(body.window.from).toContain('2026-12-18');
   expect(body.costs.note).toContain('estimated fill cost');
 
+  await page.goto('/dashboard');
+  await expect(page.getByText('Expectancy', { exact: true })).toBeVisible();
+  await expect(page.getByText('Per closed trade')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Evaluation' })).toBeVisible();
+
   await page.goto('/evaluation');
   await expect(page.getByRole('heading', { name: 'Evaluation' })).toBeVisible();
   await expect(page.getByText('Win rate is shown and never decides a pass.')).toBeVisible();
   await expect(page.getByText('Diagnostic only')).toBeVisible();
+  await expect(page.getByText('After estimated costs')).toBeVisible();
+  await expect(page.getByText('Live capital stays off.')).toBeVisible();
 });
