@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { estimateFillCost, PAPER_COST_FROM } from '@/lib/fill-cost';
+import { scoreTrades } from '@/lib/honest-evaluation';
 import { prisma } from '@/lib/prisma';
 
 export async function GET() {
@@ -61,11 +62,34 @@ export async function GET() {
       list.push(row);
       grouped.set(row.botName, list);
     }
-    const byBot: Record<string, ReturnType<typeof summarize>> = {};
+    const byBot: Record<string, ReturnType<typeof summarize> & { expectancy?: number | null; profitFactor?: number | null }> = {};
     for (const [botName, rows] of grouped) {
       byBot[botName] = summarize(rows);
     }
     const overall = summarize(strategyRows);
+    const closedForScore = await prisma.trade.findMany({
+      where: { pnl: { not: null }, exitedAt: { not: null } },
+      select: { botName: true, pnl: true, quantity: true, entryPrice: true, exitPrice: true },
+    });
+    const scoreFor = (botName?: string) => {
+      const rows = closedForScore.filter((trade) => trade.pnl != null && (!botName || trade.botName === botName));
+      return scoreTrades(rows.map((trade) => ({
+        botName: trade.botName,
+        pnl: trade.pnl as number,
+        quantity: trade.quantity,
+        entryPrice: trade.entryPrice,
+        exitPrice: trade.exitPrice,
+      })));
+    };
+    const overallScore = scoreFor();
+    for (const botName of Object.keys(byBot)) {
+      const scored = scoreFor(botName);
+      byBot[botName] = {
+        ...byBot[botName],
+        expectancy: scored.expectancy,
+        profitFactor: scored.profitFactor,
+      };
+    }
 
     const openPositions = await prisma.position.groupBy({
       by: ['botName'],
@@ -139,6 +163,8 @@ export async function GET() {
 
     return NextResponse.json({
       ...overall,
+      expectancy: overallScore.expectancy,
+      profitFactor: overallScore.profitFactor,
       openUnrealizedPl: cents(openUnrealizedPl),
       openUnrealizedByBot,
       byBot,

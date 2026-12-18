@@ -1,7 +1,7 @@
 # QuantShift Production Roadmap
 
 **Last Updated:** 2026-12-18
-**Current Status:** The 2026-11-06 paper window failed (42.5% win rate). The new clock opened 2026-12-15. As of 2026-12-17 the house books had no trade in that window. The five Monday equity closes stay outside it. Shadow crypto books were down $229 on $20,000. CT100 is on `c5cc9ba`. LIVE is blue on v1.22.2. CT101 stays stopped. No live money. Kraken stays in simulation.
+**Current Status:** The paper window restarted on 2026-12-18 and is scored on expectancy after costs, profit factor, and drawdown. Win rate is diagnostic. LIVE stays on the previous color until `/release`. CT101 stays stopped. No live money. Kraken stays in simulation.
 
 ---
 
@@ -1440,7 +1440,8 @@ Phase 1.5.10 does not start until the paper window passes.
 ### Performance Targets
 - **Sharpe Ratio:** > 2.0 (industry standard: 1.5-2.0)
 - **Max Drawdown:** < 15% (industry standard: 15-20%)
-- **Win Rate:** > 55% (industry standard: 50-55%)
+- **Expectancy after costs:** > 0 (win rate is diagnostic)
+- **Win Rate:** diagnostic only
 - **Profit Factor:** > 2.0 (industry standard: 1.5-2.0)
 - **Annual Return:** > 30% (industry standard: 15-25%)
 

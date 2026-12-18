@@ -24,6 +24,7 @@ interface StrategyPerformance {
   strategyName: string;
   totalTrades: number;
   winRate: number;
+  expectancy?: number | null;
   totalPnl: number;
   sharpeRatio: number | null;
   profitFactor: number | null;
@@ -312,7 +313,7 @@ export default function MonitoringPage() {
                         <th className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">Strategy</th>
                         <th className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">Bot</th>
                         <th className="px-6 py-3 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">Trades</th>
-                        <th className="px-6 py-3 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">Win Rate</th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">Expectancy</th>
                         <th className="px-6 py-3 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">All Time</th>
                         <th className="px-6 py-3 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">Profit Factor</th>
                         <th className="px-6 py-3 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">Sharpe</th>
@@ -337,7 +338,7 @@ export default function MonitoringPage() {
                             {strategy.totalTrades}
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap text-sm text-right text-white">
-                            {formatWinRate(strategy.winRate)}
+                            {strategy.expectancy == null ? 'N/A' : formatCurrency(strategy.expectancy)}
                           </td>
                           <td className={`px-6 py-4 whitespace-nowrap text-sm text-right ${strategy.totalPnl >= 0 ? 'text-green-400' : 'text-red-400'}`}>
                             {formatCurrency(strategy.totalPnl)}

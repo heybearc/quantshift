@@ -17,6 +17,8 @@ type StrategyStatusRow = {
     win_rate: number;
     sharpe: number | null;
     trades: number;
+    expectancy: number | null;
+    profit_factor: number | null;
   };
 };
 
@@ -42,6 +44,10 @@ export async function GET(request: NextRequest) {
           win_rate: winRate,
           sharpe: row.sharpeRatio,
           trades: row.totalTrades,
+          expectancy: row.avgWin == null && row.avgLoss == null
+            ? null
+            : (winRate * (row.avgWin || 0)) - ((1 - winRate) * (row.avgLoss || 0)),
+          profit_factor: row.profitFactor,
         },
       };
     });

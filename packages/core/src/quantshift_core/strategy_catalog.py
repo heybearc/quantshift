@@ -17,6 +17,7 @@ from .strategies.ma_crossover import MACrossoverStrategy
 from .strategies.rsi_mean_reversion import RSIMeanReversion
 from .strategies.trade_confident import TradeConfidentSetup, VolatilityBreakoutSetup
 from .strategies.vwap_reversion import VWAPReversionStrategy
+from .honest_evaluation import STRATEGY_EDGES
 
 
 class CatalogEntry:
@@ -27,6 +28,7 @@ class CatalogEntry:
         self.role = role
         self.build = build
         self.executable = executable
+        self.edge = STRATEGY_EDGES.get(name, "")
 
 
 def _build(cls, long_only: bool):

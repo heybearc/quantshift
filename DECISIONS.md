@@ -6,6 +6,14 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-035: The paper window is scored on expectancy after costs
+- **Decision:** Win rate is diagnostic. The house paper window passes only after four weeks, at least 10 closes from the washout, the volatility break, and Kraken band snap, positive expectancy after estimated fill cost, profit factor at least 1.3, and drawdown under 15%. A setup stands down after enough closes when expectancy is not positive. The clock restarted on 2026-12-18 and runs through about 2027-01-15. The 2026-12-15 window is closed and is not reused. Live capital stays off. The AI shadow book stays a journal until it beats the house book.
+- **Why:** A 50% win rate can lose money, and a lower win rate can make money when winners are larger than losers. The previous gate treated 45% win rate as success.
+- **When:** 2026-12-18
+- **Do not:** Start live capital. Do not score this window on win rate. Do not let the shadow book send orders. Do not start CT101.
+
+
+
 ## D-QS-001: Container-first development
 - **Decision:** All QuantShift development occurs on containers (qs-dashboard)
 - **Why:** Consistent environment, no local dependency conflicts

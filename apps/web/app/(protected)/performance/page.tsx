@@ -68,6 +68,9 @@ interface StrategyPerformance {
   sharpeRatio?: number;
   profitFactor?: number;
   maxDrawdown?: number;
+  avgWin?: number | null;
+  avgLoss?: number | null;
+  expectancy?: number | null;
 }
 
 export default function PerformancePage() {
@@ -163,7 +166,7 @@ export default function PerformancePage() {
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <h1 className="text-3xl font-bold text-white">Performance</h1>
-                <p className="text-slate-400 mt-1">Strategy results for the full recorded history. The day range applies only to the daily table.</p>
+                <p className="text-slate-400 mt-1">Expectancy and payoff decide the result. Win rate is diagnostic. The day range applies only to the daily table.</p>
               </div>
               <div className="flex items-center gap-3">
                 <select
@@ -216,21 +219,11 @@ export default function PerformancePage() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   <div className="bg-slate-800/50 rounded-xl p-5 border border-slate-700">
                     <div className="flex items-center justify-between mb-2">
-                      <p className="text-slate-400 text-xs font-medium">Total P&L</p>
-                      {summary.totalPnl >= 0 ? <TrendingUp className="h-4 w-4 text-green-400" /> : <TrendingDown className="h-4 w-4 text-red-400" />}
-                    </div>
-                    <p className={`text-2xl font-bold ${summary.totalPnl >= 0 ? 'text-green-400' : 'text-red-400'}`}>{fmt(summary.totalPnl)}</p>
-                    {summary.totalPnlPct != null && (
-                      <p className={`text-xs mt-1 ${summary.totalPnlPct >= 0 ? 'text-green-400' : 'text-red-400'}`}>{fmtPct(summary.totalPnlPct)}</p>
-                    )}
-                  </div>
-                  <div className="bg-slate-800/50 rounded-xl p-5 border border-slate-700">
-                    <div className="flex items-center justify-between mb-2">
-                      <p className="text-slate-400 text-xs font-medium">Win Rate</p>
+                      <p className="text-slate-400 text-xs font-medium">Expectancy</p>
                       <Target className="h-4 w-4 text-blue-400" />
                     </div>
-                    <p className="text-2xl font-bold text-white">{(summary.winRate || 0).toFixed(1)}%</p>
-                    <p className="text-xs text-slate-500 mt-1">{summary.winningTrades}W / {summary.losingTrades}L</p>
+                    <p className="text-2xl font-bold text-white">{summary.expectancy == null ? '—' : fmt(summary.expectancy)}</p>
+                    <p className="text-xs text-slate-500 mt-1">Average result per closed trade</p>
                   </div>
                   <div className="bg-slate-800/50 rounded-xl p-5 border border-slate-700">
                     <div className="flex items-center justify-between mb-2">
@@ -242,18 +235,28 @@ export default function PerformancePage() {
                   </div>
                   <div className="bg-slate-800/50 rounded-xl p-5 border border-slate-700">
                     <div className="flex items-center justify-between mb-2">
-                      <p className="text-slate-400 text-xs font-medium">Sharpe Ratio</p>
+                      <p className="text-slate-400 text-xs font-medium">Total P&L</p>
+                      {summary.totalPnl >= 0 ? <TrendingUp className="h-4 w-4 text-green-400" /> : <TrendingDown className="h-4 w-4 text-red-400" />}
+                    </div>
+                    <p className={`text-2xl font-bold ${summary.totalPnl >= 0 ? 'text-green-400' : 'text-red-400'}`}>{fmt(summary.totalPnl)}</p>
+                    {summary.totalPnlPct != null && (
+                      <p className={`text-xs mt-1 ${summary.totalPnlPct >= 0 ? 'text-green-400' : 'text-red-400'}`}>{fmtPct(summary.totalPnlPct)}</p>
+                    )}
+                  </div>
+                  <div className="bg-slate-800/50 rounded-xl p-5 border border-slate-700">
+                    <div className="flex items-center justify-between mb-2">
+                      <p className="text-slate-400 text-xs font-medium">Payoff</p>
                       <BarChart3 className="h-4 w-4 text-orange-400" />
                     </div>
-                    <p className="text-2xl font-bold text-white">{summary.sharpeRatio == null ? '—' : summary.sharpeRatio.toFixed(2)}</p>
-                    <p className="text-xs text-slate-500 mt-1">Risk-adjusted return</p>
+                    <p className="text-2xl font-bold text-white">{summary.payoff == null ? '—' : summary.payoff.toFixed(2)}</p>
+                    <p className="text-xs text-slate-500 mt-1">Average win divided by average loss</p>
                   </div>
                 </div>
 
                 {performance?.curve && performance.curve.length > 1 && (
                   <div className="bg-slate-800/50 rounded-xl border border-slate-700 p-5">
                     <p className="text-white font-semibold">Closed result over time</p>
-                    <p className="text-slate-400 text-xs mt-1">Each point is the running sum of closed trades. Estimated fill cost is not included.</p>
+                    <p className="text-slate-400 text-xs mt-1">Each point is the running sum of closed trades after estimated fill cost.</p>
                     <div className="mt-4">
                       <Sparkline values={performance.curve.map((point) => point.value)} width={720} height={120} />
                     </div>
@@ -270,14 +273,14 @@ export default function PerformancePage() {
                     <p className="text-2xl font-bold text-red-400">{summary.avgLoss == null ? '—' : fmt(summary.avgLoss)}</p>
                   </div>
                   <div className="bg-slate-800/50 rounded-xl p-5 border border-slate-700">
-                    <p className="text-slate-400 text-xs font-medium mb-2">Expectancy</p>
-                    <p className="text-2xl font-bold text-white">{summary.expectancy == null ? '—' : fmt(summary.expectancy)}</p>
-                    <p className="text-xs text-slate-500 mt-1">Per closed trade</p>
+                    <p className="text-slate-400 text-xs font-medium mb-2">Win rate</p>
+                    <p className="text-2xl font-bold text-white">{(summary.winRate || 0).toFixed(1)}%</p>
+                    <p className="text-xs text-slate-500 mt-1">{summary.winningTrades}W / {summary.losingTrades}L · diagnostic only</p>
                   </div>
                   <div className="bg-slate-800/50 rounded-xl p-5 border border-slate-700">
-                    <p className="text-slate-400 text-xs font-medium mb-2">Payoff</p>
-                    <p className="text-2xl font-bold text-white">{summary.payoff == null ? '—' : summary.payoff.toFixed(2)}</p>
-                    <p className="text-xs text-slate-500 mt-1">Average win divided by average loss</p>
+                    <p className="text-slate-400 text-xs font-medium mb-2">Sharpe Ratio</p>
+                    <p className="text-2xl font-bold text-white">{summary.sharpeRatio == null ? '—' : summary.sharpeRatio.toFixed(2)}</p>
+                    <p className="text-xs text-slate-500 mt-1">Risk-adjusted return</p>
                   </div>
                 </div>
 
@@ -316,7 +319,7 @@ export default function PerformancePage() {
                           <tr>
                             <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">Strategy</th>
                             <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">Trades</th>
-                            <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">Win Rate</th>
+                            <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">Expectancy</th>
                             <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">Total P&L</th>
                             <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">Profit Factor</th>
                             <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">Sharpe</th>
@@ -336,7 +339,7 @@ export default function PerformancePage() {
                                 {strategy.totalTrades}
                                 <span className="block text-xs text-slate-500">{strategy.winningTrades}W / {strategy.losingTrades}L</span>
                               </td>
-                              <td className="px-4 py-3 text-sm text-right text-white">{strategy.winRate.toFixed(1)}%</td>
+                              <td className="px-4 py-3 text-sm text-right text-white">{strategy.expectancy == null ? '—' : fmt(strategy.expectancy)}</td>
                               <td className="px-4 py-3 text-sm text-right">
                                 <span className={`font-medium ${strategy.totalPnl >= 0 ? 'text-green-400' : 'text-red-400'}`}>{fmt(strategy.totalPnl)}</span>
                                 <span className={`block text-xs ${strategy.totalPnlPct >= 0 ? 'text-green-500' : 'text-red-500'}`}>{fmtPct(strategy.totalPnlPct)}</span>

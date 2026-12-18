@@ -12,7 +12,6 @@ from .strategies.base_strategy import Signal, SignalType
 
 
 _REGIME = re.compile(r"regime\s+([a-z0-9_]+)", re.IGNORECASE)
-_STAND_DOWN_HIT_RATE = 0.35
 
 
 def regime_name(value: Any) -> Optional[str]:
@@ -85,13 +84,12 @@ def _trusted(score: Optional[Dict[str, Any]], min_closes: int) -> bool:
 
 
 def _stood_down(score: Dict[str, Any]) -> bool:
-    """Same bar the crypto book already uses: enough closes, weak hit rate, profit factor under 1."""
+    """Stand down when the scored closes lose money. Hit rate is not a gate."""
+    expectancy = score.get("expectancy")
     factor = score.get("profit_factor")
-    return (
-        float(score["hit_rate"]) < _STAND_DOWN_HIT_RATE
-        and factor is not None
-        and float(factor) < 1
-    )
+    if expectancy is not None and float(expectancy) <= 0:
+        return True
+    return factor is not None and float(factor) < 1
 
 
 def _better(score: Dict[str, Any]) -> tuple:

@@ -53,6 +53,11 @@ export async function GET(request: NextRequest) {
         largestLoss: sp.largestLoss,
         sharpeRatio: sp.sharpeRatio,
         profitFactor: sp.profitFactor,
+        expectancy: sp.avgWin == null && sp.avgLoss == null
+          ? null
+          : ((sp.winRate > 1 ? sp.winRate / 100 : sp.winRate) * (sp.avgWin || 0))
+            - ((1 - (sp.winRate > 1 ? sp.winRate / 100 : sp.winRate)) * (sp.avgLoss || 0)),
+        payoff: sp.avgWin != null && sp.avgLoss ? sp.avgWin / sp.avgLoss : null,
         maxDrawdown: sp.maxDrawdown,
         currentDrawdown: sp.currentDrawdown,
         lastTradeAt: sp.lastTradeAt?.toISOString(),

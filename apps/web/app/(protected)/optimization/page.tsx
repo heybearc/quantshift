@@ -36,6 +36,8 @@ interface StrategyStatus {
     win_rate: number;
     sharpe: number | null;
     trades: number;
+    expectancy?: number | null;
+    profit_factor?: number | null;
   };
 }
 
@@ -194,8 +196,8 @@ function OptimizationContent() {
                     </span>
                     {strategy.performance_metrics && (
                       <div className="flex items-center gap-3 mt-2 text-xs text-slate-400">
-                        <span>WR: {(strategy.performance_metrics.win_rate * 100).toFixed(1)}%</span>
-                        <span>Sharpe: {strategy.performance_metrics.sharpe == null ? '—' : strategy.performance_metrics.sharpe.toFixed(2)}</span>
+                        <span>Expectancy: {strategy.performance_metrics.expectancy == null ? '—' : strategy.performance_metrics.expectancy.toFixed(2)}</span>
+                        <span>PF: {strategy.performance_metrics.profit_factor == null ? '—' : strategy.performance_metrics.profit_factor.toFixed(2)}</span>
                         <span>{strategy.performance_metrics.trades} trades</span>
                       </div>
                     )}

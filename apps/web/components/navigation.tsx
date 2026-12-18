@@ -41,6 +41,7 @@ export function Navigation() {
     { name: "Trades", href: "/trades", icon: TrendingUp },
     { name: "Positions", href: "/positions", icon: Activity },
     { name: "Performance", href: "/performance", icon: BarChart3 },
+    { name: "Evaluation", href: "/evaluation", icon: BarChart3 },
     { name: "Regime Analysis", href: "/regime", icon: Brain },
     { name: "Risk Management", href: "/risk", icon: Shield },
     { name: "Optimization", href: "/optimization", icon: Settings },

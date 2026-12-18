@@ -8,7 +8,7 @@ import { useLiveRefresh } from "@/lib/use-live-refresh";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { TrendingUp, TrendingDown, DollarSign, Activity, AlertCircle, Zap, BarChart2, Bitcoin } from "lucide-react";
-import { WinRateCard } from "@/components/dashboard/WinRateCard";
+import { ExpectancyCard } from "@/components/dashboard/ExpectancyCard";
 import { PerformanceBooks, PerformanceBook } from "@/components/dashboard/PerformanceBooks";
 import { QuietHour } from "@/components/dashboard/QuietHour";
 import { Sparkline } from "@/components/dashboard/Sparkline";
@@ -45,6 +45,8 @@ interface BotMetrics {
   totalWins: number;
   totalLosses: number;
   totalTrades: number;
+  expectancy?: number | null;
+  profitFactor?: number | null;
   maxDrawdown: number | null;
   maxDrawdownAmount: number | null;
   avgTradesPerDay: number;
@@ -240,6 +242,8 @@ export default function DashboardPage() {
             totalWins: 0,
             totalLosses: 0,
             totalTrades: 0,
+            expectancy: null,
+            profitFactor: null,
             maxDrawdown: null,
             maxDrawdownAmount: null,
             avgTradesPerDay: 0,
@@ -248,7 +252,7 @@ export default function DashboardPage() {
           };
           return (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <WinRateCard winRate={metrics.winRate} totalWins={metrics.totalWins} totalLosses={metrics.totalLosses} totalTrades={metrics.totalTrades} />
+            <ExpectancyCard expectancy={metrics.expectancy ?? null} profitFactor={metrics.profitFactor ?? null} totalTrades={metrics.totalTrades} formatCurrency={fmt} />
             <MaxDrawdownCard maxDrawdown={metrics.maxDrawdown} maxDrawdownAmount={metrics.maxDrawdownAmount} formatCurrency={fmt} />
             <StrategyCard currentStrategy={metrics.currentStrategy} strategySuccessRate={metrics.strategySuccessRate} avgTradesPerDay={metrics.avgTradesPerDay} />
           </div>
@@ -426,6 +430,7 @@ export default function DashboardPage() {
                 <div className="flex flex-wrap gap-3">
                   <Link href="/trades" className="px-4 py-2 text-sm font-medium text-white bg-slate-700 hover:bg-slate-600 rounded-lg transition-colors">View Trades</Link>
                   <Link href="/performance" className="px-4 py-2 text-sm font-medium text-white bg-slate-700 hover:bg-slate-600 rounded-lg transition-colors">Performance</Link>
+                  <Link href="/evaluation" className="px-4 py-2 text-sm font-medium text-white bg-slate-700 hover:bg-slate-600 rounded-lg transition-colors">Evaluation</Link>
                   <Link href="/settings/notifications" className="px-4 py-2 text-sm font-medium text-white bg-slate-700 hover:bg-slate-600 rounded-lg transition-colors">Email Settings</Link>
                   {isAdmin && <Link href="/users" className="px-4 py-2 text-sm font-medium text-white bg-slate-700 hover:bg-slate-600 rounded-lg transition-colors">User Management</Link>}
                 </div>

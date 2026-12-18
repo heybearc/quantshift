@@ -112,8 +112,9 @@ adaptive_optimization:
   min_trades_for_optimization: 30  # Minimum trades needed to run optimization
   
   # Strategy auto-disable
-  enable_auto_disable: true  # Enable automated strategy disable based on performance
-  min_win_rate: 0.35  # Lower threshold for crypto (more volatile)
+  enable_auto_disable: true  # Disable a setup when expectancy after enough closes is not positive
+  min_expectancy: 0.0  # Average trade must make money. Win rate is diagnostic only.
+  min_profit_factor: 1.0
   min_sharpe: 0.3  # Lower Sharpe threshold for crypto
   performance_lookback_days: 14  # Days to evaluate performance
   reenable_check_days: 3  # Days between re-enable checks

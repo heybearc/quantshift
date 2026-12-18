@@ -35,7 +35,7 @@ test.describe('Closed trades score the paper window', () => {
 
     await page.goto('/performance');
     const empty = page.getByText('Metrics will populate once trades are closed.');
-    const scored = page.getByText('Per closed trade');
+    const scored = page.getByText('Average result per closed trade');
     await expect(empty.or(scored)).toBeVisible();
   });
 

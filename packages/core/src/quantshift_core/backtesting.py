@@ -20,7 +20,7 @@ def run_strategy_backtest(strategy, data: pd.DataFrame, initial_capital: float =
 
     from .strategies.base_strategy import Account, Position, SignalType
 
-    engine = BacktestEngine(initial_capital=initial_capital, commission=0.0, slippage=0.0)
+    engine = BacktestEngine(initial_capital=initial_capital, commission=0.0, slippage=0.001)
     symbol = getattr(data, "symbol", None) or "UNKNOWN"
     closed = 0
 
@@ -101,11 +101,19 @@ def run_strategy_backtest(strategy, data: pd.DataFrame, initial_capital: float =
         if peak > 0:
             max_dd = max(max_dd, (peak - value) / peak)
     total_return = (curve[-1] - curve[0]) / curve[0] if curve[0] else 0.0
+    from .honest_evaluation import score_pnls
+    closed_pnls = [float(trade["pnl"]) for trade in engine.trades if "pnl" in trade]
+    scored = score_pnls(closed_pnls, starting_capital=initial_capital)
     return {
         "sharpe": sharpe,
         "total_return": float(total_return),
         "max_drawdown": float(max_dd),
         "num_trades": closed,
+        "expectancy": scored["expectancy"],
+        "profit_factor": scored["profit_factor"],
+        "payoff": scored["payoff"],
+        "win_rate": scored["win_rate"],
+        "slippage": 0.001,
     }
 
 
@@ -387,10 +395,21 @@ class WalkForwardOptimizer:
             strategy = self.strategy_class(**params)
         result = run_strategy_backtest(strategy, data, 10000)
         if not result:
-            return {"sharpe_ratio": 0.0, "total_return": 0.0, "max_drawdown": 0.0, "num_trades": 0}
+            return {
+                "sharpe_ratio": 0.0,
+                "total_return": 0.0,
+                "max_drawdown": 0.0,
+                "num_trades": 0,
+                "expectancy": None,
+                "profit_factor": None,
+            }
         return {
             "sharpe_ratio": result["sharpe"],
             "total_return": result["total_return"],
             "max_drawdown": result["max_drawdown"],
             "num_trades": result["num_trades"],
+            "expectancy": result.get("expectancy"),
+            "profit_factor": result.get("profit_factor"),
+            "payoff": result.get("payoff"),
+            "win_rate": result.get("win_rate"),
         }

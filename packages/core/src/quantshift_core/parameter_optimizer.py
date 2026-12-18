@@ -271,6 +271,16 @@ class ParameterOptimizer:
         if metrics['max_drawdown'] > 0.30:
             logger.warning(f"Test drawdown too high: {metrics['max_drawdown']:.2%}")
             return False
+
+        expectancy = metrics.get('expectancy')
+        if expectancy is not None and float(expectancy) <= 0:
+            logger.warning(f"Test expectancy too low: {expectancy}")
+            return False
+
+        profit_factor = metrics.get('profit_factor')
+        if profit_factor is not None and float(profit_factor) < 1.3:
+            logger.warning(f"Test profit factor too low: {profit_factor}")
+            return False
         
         return True
 
@@ -284,23 +294,29 @@ class StrategyPerformanceMonitor:
         self,
         min_win_rate: float = 0.40,
         min_sharpe: float = 0.5,
-        lookback_days: int = 30
+        lookback_days: int = 30,
+        min_expectancy: float = 0.0,
+        min_profit_factor: float = 1.0,
     ):
         """
         Initialize performance monitor.
         
         Args:
-            min_win_rate: Minimum acceptable win rate
+            min_win_rate: Kept for older callers. Win rate is diagnostic only.
             min_sharpe: Minimum acceptable Sharpe ratio
             lookback_days: Days to look back for performance calculation
+            min_expectancy: Disable when average trade P&L is at or below this
+            min_profit_factor: Disable when gross wins do not cover gross losses
         """
         self.min_win_rate = min_win_rate
         self.min_sharpe = min_sharpe
         self.lookback_days = lookback_days
+        self.min_expectancy = min_expectancy
+        self.min_profit_factor = min_profit_factor
         
         logger.info(
             f"StrategyPerformanceMonitor initialized: "
-            f"min_wr={min_win_rate:.1%}, min_sharpe={min_sharpe}"
+            f"min_expectancy={min_expectancy}, min_pf={min_profit_factor}, min_sharpe={min_sharpe}"
         )
     
     def evaluate_strategy(
@@ -335,20 +351,22 @@ class StrategyPerformanceMonitor:
                 'reason': f'Insufficient trades ({len(recent_trades)} < 10)'
             }
         
-        # Calculate metrics
-        wins = sum(1 for t in recent_trades if t.get('pnl', 0) > 0)
-        win_rate = wins / len(recent_trades)
-        
+        # Calculate metrics. Win rate is recorded and never disables a strategy.
+        from .honest_evaluation import score_pnls, should_stand_down
+
         returns = [t.get('pnl', 0) for t in recent_trades]
+        score = score_pnls(returns)
+        win_rate = score['win_rate']
         sharpe = self._calculate_sharpe_from_trades(returns)
         
-        # Determine if should disable
         should_disable = False
         reasons = []
-        
-        if win_rate < self.min_win_rate:
+
+        if should_stand_down(score, min_closes=10):
             should_disable = True
-            reasons.append(f'Win rate too low: {win_rate:.1%} < {self.min_win_rate:.1%}')
+            reasons.append(
+                f"Expectancy too low: {score['expectancy']:.2f} with profit factor {score['profit_factor']}"
+            )
         
         if sharpe < self.min_sharpe:
             should_disable = True
@@ -360,6 +378,9 @@ class StrategyPerformanceMonitor:
             'metrics': {
                 'win_rate': win_rate,
                 'sharpe': sharpe,
+                'expectancy': score['expectancy'],
+                'profit_factor': score['profit_factor'],
+                'payoff': score['payoff'],
                 'num_trades': len(recent_trades),
                 'lookback_days': self.lookback_days
             }

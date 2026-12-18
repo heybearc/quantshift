@@ -61,7 +61,8 @@ market_regime:
 adaptive_optimization:
   enable_parameter_optimization: false
   enable_auto_disable: true
-  min_win_rate: 0.35
+  min_expectancy: 0.0
+  min_profit_factor: 1.0
   min_trades_for_optimization: 30
   performance_lookback_days: 14
 

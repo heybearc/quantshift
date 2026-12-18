@@ -1613,18 +1613,17 @@ class QuantShiftUnifiedBot:
         logger.info("closed_market_regime_refreshed")
 
     def _apply_performance_stops(self):
-        """Stop a crypto setup whose closed book is both a low hit rate and a loss.
+        """Stop a setup whose closed book is losing money.
 
-        Win rate in strategy_performance is stored as a percent. A profitable
-        low hit rate, such as the Kraken band snap, stays on.
+        Win rate is ignored. A low hit rate stays on when expectancy is positive.
+        A high hit rate turns off when the average trade loses money.
         """
         settings = self.config.get("adaptive_optimization") or {}
-        if self.config.get("bot_type") != "crypto" or not settings.get("enable_auto_disable", False):
+        if not settings.get("enable_auto_disable", False):
             return
         if self.strategy is None or time.time() - self._performance_stop_at < 900:
             return
         self._performance_stop_at = time.time()
-        floor = float(settings.get("min_win_rate", 0.35))
         minimum = int(settings.get("min_trades_for_optimization", 30))
         try:
             if not self.db_conn or getattr(self.db_conn, "closed", 1):
@@ -1632,7 +1631,8 @@ class QuantShiftUnifiedBot:
             cursor = self.db_conn.cursor()
             cursor.execute(
                 """
-                SELECT strategy_name, total_trades, win_rate, profit_factor, losing_trades
+                SELECT strategy_name, total_trades, win_rate, profit_factor,
+                       avg_win, avg_loss, losing_trades
                 FROM strategy_performance
                 WHERE bot_name = %s
                 """,
@@ -1646,13 +1646,26 @@ class QuantShiftUnifiedBot:
                 self.db_conn.rollback()
             return
         loaded = {strategy.name for strategy in self.strategy.strategies}
-        for name, trades, win_rate, profit_factor, losing in rows:
-            if name not in loaded or int(trades or 0) < minimum or int(losing or 0) <= 0:
+        from quantshift_core.honest_evaluation import should_stand_down
+        for name, trades, win_rate, profit_factor, avg_win, avg_loss, losing in rows:
+            if name not in loaded or int(trades or 0) < minimum:
                 continue
             rate = float(win_rate or 0)
             if rate > 1:
                 rate = rate / 100.0
-            if rate >= floor or profit_factor is None or float(profit_factor) >= 1:
+            wins = rate
+            losses = 1.0 - rate
+            expectancy = None
+            if avg_win is not None or avg_loss is not None:
+                expectancy = (wins * float(avg_win or 0)) - (losses * float(avg_loss or 0))
+            score = {
+                "trades": int(trades or 0),
+                "expectancy": expectancy if expectancy is not None else (
+                    -1.0 if profit_factor is not None and float(profit_factor) < 1 else 1.0
+                ),
+                "profit_factor": None if profit_factor is None else float(profit_factor),
+            }
+            if not should_stand_down(score, min_closes=minimum):
                 continue
             if name in self.strategy.disabled_strategies:
                 continue
@@ -1660,9 +1673,10 @@ class QuantShiftUnifiedBot:
             logger.info(
                 "strategy_disabled_for_performance",
                 strategy=name,
-                win_rate=rate,
-                profit_factor=float(profit_factor),
+                expectancy=score["expectancy"],
+                profit_factor=score["profit_factor"],
                 trades=int(trades),
+                losing_trades=int(losing or 0),
             )
 
     def run(self):

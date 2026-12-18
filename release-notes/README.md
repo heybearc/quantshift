@@ -53,6 +53,7 @@ type: "major|minor|patch"
 
 ## Version History
 
+- v1.23.0 - Paper window scored on expectancy after costs
 - v1.22.2 - Close sells only the position you hold
 - v1.22.1 - Regime confidence follows the predicted class
 - v1.1.0 - Hot-standby infrastructure and governance system

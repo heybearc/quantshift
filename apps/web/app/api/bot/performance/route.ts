@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { afterCostPnl, scorePnls } from '@/lib/honest-evaluation';
 
 function accountDrawdown(pnls: number[], startingCapital: number): number {
   if (startingCapital <= 0) return 0;
@@ -48,28 +49,33 @@ export async function GET(request: NextRequest) {
         ...(botName ? { botName } : {}),
       },
       orderBy: { exitedAt: 'asc' },
-      select: { botName: true, exitedAt: true, pnl: true },
+      select: { botName: true, exitedAt: true, pnl: true, quantity: true, entryPrice: true, exitPrice: true },
+    });
+    const costed = closed.flatMap((trade) => {
+      if (trade.pnl == null) return [];
+      return [{
+        ...trade,
+        pnl: afterCostPnl({
+          botName: trade.botName,
+          pnl: trade.pnl,
+          quantity: trade.quantity,
+          entryPrice: trade.entryPrice,
+          exitPrice: trade.exitPrice,
+        }),
+      }];
     });
     let running = 0;
-    const curve = closed.flatMap((trade) => {
-      if (trade.exitedAt == null || trade.pnl == null) return [];
+    const curve = costed.flatMap((trade) => {
+      if (trade.exitedAt == null) return [];
       running += trade.pnl;
       return [{ date: trade.exitedAt.toISOString(), value: Math.round(running * 100) / 100 }];
     });
-    const wins = closed.map((trade) => trade.pnl).filter((pnl): pnl is number => pnl != null && pnl > 0);
-    const losses = closed.map((trade) => trade.pnl).filter((pnl): pnl is number => pnl != null && pnl < 0);
-    const avgWin = wins.length ? wins.reduce((sum, pnl) => sum + pnl, 0) / wins.length : null;
-    const avgLoss = losses.length ? Math.abs(losses.reduce((sum, pnl) => sum + pnl, 0) / losses.length) : null;
-    const decided = wins.length + losses.length;
-    const grossWin = wins.reduce((sum, pnl) => sum + pnl, 0);
-    const grossLoss = Math.abs(losses.reduce((sum, pnl) => sum + pnl, 0));
-    const expectancy = decided && avgWin != null
-      ? ((wins.length / decided) * avgWin) - ((losses.length / decided) * (avgLoss || 0))
-      : null;
+    const scored = scorePnls(costed.map((trade) => trade.pnl));
+    const wins = costed.filter((trade) => trade.pnl > 0);
+    const losses = costed.filter((trade) => trade.pnl < 0);
     const statuses = await prisma.botStatus.findMany();
     const pnlByBot = new Map<string, number[]>();
-    for (const trade of closed) {
-      if (trade.pnl == null) continue;
+    for (const trade of costed) {
       const list = pnlByBot.get(trade.botName) ?? [];
       list.push(trade.pnl);
       pnlByBot.set(trade.botName, list);
@@ -83,24 +89,25 @@ export async function GET(request: NextRequest) {
       const starting = equity - unrealized - closedPnl;
       maxDrawdown = Math.max(maxDrawdown, accountDrawdown(pnls, starting > 0 ? starting : equity));
     }
-    const closedPnl = closed.reduce((sum, trade) => sum + (trade.pnl || 0), 0);
+    const closedPnl = scored.totalPnl;
 
     return NextResponse.json({
       summary: {
         totalTrades: closed.length,
         winningTrades: wins.length,
         losingTrades: losses.length,
-        winRate: closed.length ? (wins.length / closed.length) * 100 : 0,
-        profitFactor: grossLoss > 0 ? grossWin / grossLoss : null,
+        winRate: scored.winRate,
+        profitFactor: scored.profitFactor,
         sharpeRatio: null,
         maxDrawdown: closed.length ? maxDrawdown : null,
         totalPnl: closedPnl,
         totalPnlPct: null,
         source: 'closed' as const,
-        avgWin,
-        avgLoss,
-        expectancy,
-        payoff: avgWin != null && avgLoss ? avgWin / avgLoss : null,
+        avgWin: scored.avgWin,
+        avgLoss: scored.avgLoss,
+        expectancy: scored.expectancy,
+        payoff: scored.payoff,
+        afterCost: true,
       },
       curve,
       daily: metrics.map(m => ({
