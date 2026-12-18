@@ -21,7 +21,7 @@ test('evaluation scores expectancy after costs and ignores win rate', async ({ p
   expect(body.costs.note).toContain('estimated fill cost');
 
   await page.goto('/dashboard');
-  await expect(page.getByRole('link', { name: 'Evaluation' })).toBeVisible();
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'Evaluation' })).toBeVisible();
   await page.getByRole('button', { name: 'Equity Bot' }).click();
   await expect(page.getByText('Expectancy', { exact: true })).toBeVisible({ timeout: 15000 });
   await expect(page.getByText('Per closed trade')).toBeVisible();
