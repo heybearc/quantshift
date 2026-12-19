@@ -6,8 +6,14 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-036: The AI house book trades paper beside the rule books
+- **Decision:** The model keeps its own paper books (`quantshift-ai-equity`, `quantshift-ai-crypto`, `quantshift-ai-kraken`, and the sprint twin). Those fills are recorded as trades and scored on Evaluation with the same after-cost rules. They do not spend house cash, do not close house positions, and do not count toward the house window gate. A larger role waits until the AI book has at least 10 window closes and a better expectancy than the house book.
+- **Why:** A journal that only marks equity cannot be compared with house closes. A separate book makes the contest visible without mixing the samples.
+- **When:** 2026-12-19
+- **Do not:** Let the model send a broker order. Do not add AI closes to the house gate. Do not start live capital.
+
 ## D-QS-035: The paper window is scored on expectancy after costs
-- **Decision:** Win rate is diagnostic. The house paper window passes only after four weeks, at least 10 closes from the washout, the volatility break, and Kraken band snap, positive expectancy after estimated fill cost, profit factor at least 1.3, and drawdown under 15%. A setup stands down after enough closes when expectancy is not positive. The clock restarted on 2026-12-18 and runs through about 2027-01-15. The 2026-12-15 window is closed and is not reused. Live capital stays off. The AI shadow book stays a journal until it beats the house book.
+- **Decision:** Win rate is diagnostic. The house paper window passes only after four weeks, at least 10 closes from the washout, the volatility break, and Kraken band snap, positive expectancy after estimated fill cost, profit factor at least 1.3, and drawdown under 15%. A setup stands down after enough closes when expectancy is not positive. The clock restarted on 2026-12-18 and runs through about 2027-01-15. The 2026-12-15 window is closed and is not reused. Live capital stays off. The AI house book is scored beside the rule books (D-QS-036).
 - **Why:** A 50% win rate can lose money, and a lower win rate can make money when winners are larger than losers. The previous gate treated 45% win rate as success.
 - **When:** 2026-12-18
 - **Do not:** Start live capital. Do not score this window on win rate. Do not let the shadow book send orders. Do not start CT101.

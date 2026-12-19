@@ -5,6 +5,10 @@ export const FILL_COST_RATES: Record<string, number> = {
   "quantshift-crypto": 0.006,
   "quantshift-kraken": 0.004,
   "quantshift-kraken-sprint": 0.004,
+  "quantshift-ai-equity": 0.0001,
+  "quantshift-ai-crypto": 0.006,
+  "quantshift-ai-kraken": 0.004,
+  "quantshift-ai-kraken-sprint": 0.004,
 };
 
 export type TradeScoreInput = {

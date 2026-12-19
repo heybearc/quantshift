@@ -74,9 +74,10 @@ export default function PositionsPage() {
     return `${value >= 0 ? "+" : ""}${value.toFixed(2)}%`;
   };
 
-  const totalMarketValue = positions.reduce((sum, p) => sum + p.marketValue, 0);
-  const totalCostBasis = positions.reduce((sum, p) => sum + p.costBasis, 0);
-  const totalUnrealizedPl = positions.reduce((sum, p) => sum + p.unrealizedPl, 0);
+  const housePositions = positions.filter((position) => !position.botName.startsWith('quantshift-ai-'));
+  const totalMarketValue = housePositions.reduce((sum, p) => sum + p.marketValue, 0);
+  const totalCostBasis = housePositions.reduce((sum, p) => sum + p.costBasis, 0);
+  const totalUnrealizedPl = housePositions.reduce((sum, p) => sum + p.unrealizedPl, 0);
   const totalUnrealizedPlPct = totalCostBasis > 0 ? (totalUnrealizedPl / totalCostBasis) * 100 : 0;
 
   if (loading) {
@@ -139,8 +140,8 @@ export default function PositionsPage() {
                       <h3 className="text-sm font-medium text-slate-400">Active Positions</h3>
                       <Activity className="h-5 w-5 text-cyan-500" />
                     </div>
-                    <p className="text-2xl font-bold text-white">{positions.length}</p>
-                    <p className="text-sm text-slate-400 mt-1">Active trades</p>
+                    <p className="text-2xl font-bold text-white">{housePositions.length}</p>
+                    <p className="text-sm text-slate-400 mt-1">House books. AI positions stay on the table.</p>
                   </div>
                 </div>
 
@@ -173,7 +174,9 @@ export default function PositionsPage() {
                           {positions.map((position) => (
                             <tr key={position.id} className="hover:bg-slate-700/30">
                               <td className="px-6 py-4 whitespace-nowrap">
-                                {position.botName.includes('equity')
+                                {position.botName.startsWith('quantshift-ai-')
+                                  ? <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-fuchsia-900/40 text-fuchsia-300">AI</span>
+                                  : position.botName === 'quantshift-equity'
                                   ? <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-blue-900/40 text-blue-300"><BarChart2 className="h-3 w-3" />Equity</span>
                                   : position.botName.includes('sprint')
                                   ? <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-cyan-900/40 text-cyan-300">Sprint</span>

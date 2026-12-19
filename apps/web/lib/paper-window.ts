@@ -18,6 +18,26 @@ export const HOUSE_BOOKS = [
   "quantshift-kraken",
 ];
 
+/** Paper books the model trades beside the rule books. */
+export const AI_HOUSE_BOOKS = [
+  "quantshift-ai-equity",
+  "quantshift-ai-crypto",
+  "quantshift-ai-kraken",
+];
+
+export const AI_BOOK_START: Record<string, number> = {
+  "quantshift-ai-crypto": 10000,
+  "quantshift-ai-kraken": 5000,
+  "quantshift-ai-kraken-sprint": 5000,
+};
+
+export const AI_BOOK_LABELS: Record<string, string> = {
+  "quantshift-ai-equity": "AI Equity",
+  "quantshift-ai-crypto": "AI Coinbase",
+  "quantshift-ai-kraken": "AI Kraken",
+  "quantshift-ai-kraken-sprint": "AI Sprint",
+};
+
 export const STRATEGY_EDGES: Record<string, string> = {
   TradeConfidentSetup:
     "Buy a washout reversal at a pivot when daily money flow and trend agree. The next pivot is at least twice as far as the stop, so a winner can be larger than a loser.",

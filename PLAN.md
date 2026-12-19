@@ -1164,7 +1164,7 @@ Only items that are still open. Completed phases above stay as history. Duplicat
 
 ### Now — through the paper window
 - [ ] Score the 2026-12-18 paper window. Live capital waits on that score.
-- [ ] The model shadow book journals beside the live setups. It does not send orders. Equity is capped at two new names a day. Crypto chooses its own pace on the 15-minute bar. Each name also carries the daily trend. The call uses the Cursor plan (`composer-2.5` unless `SHADOW_MODEL_NAME` is set). Kraken, sprint, and Coinbase are journaling. Equity waits for a finished daily bar. The fallback after a scored journal is `grok-4.7` (D-QS-033).
+- [ ] The AI house book trades its own paper beside the rule books. It does not spend house cash or send broker orders. Equity is capped at two new names a day. Crypto chooses its own pace on the 15-minute bar. Each name also carries the daily trend. The call uses the Cursor plan (`composer-2.5` unless `SHADOW_MODEL_NAME` is set). Kraken, sprint, and Coinbase are journaling. Equity waits for a finished daily bar. The fallback after a scored journal is `grok-4.7` (D-QS-033).
 - [ ] Equity new buys stay blocked while leverage is above the cash cap.
 
 ### After four clean weeks

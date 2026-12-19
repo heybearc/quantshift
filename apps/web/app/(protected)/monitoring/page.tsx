@@ -69,6 +69,13 @@ function regimePresentation(regime: string | null | undefined) {
 }
 
 function botLabel(name: string) {
+  if (name.startsWith('quantshift-ai-')) {
+    if (name.includes('sprint')) return 'AI Sprint';
+    if (name.includes('equity')) return 'AI Equity';
+    if (name.includes('crypto')) return 'AI Coinbase';
+    if (name.includes('kraken')) return 'AI Kraken';
+    return 'AI house';
+  }
   if (name.includes('equity')) return 'Equity';
   if (name.includes('crypto')) return 'Crypto';
   if (name.includes('sprint')) return 'Sprint';

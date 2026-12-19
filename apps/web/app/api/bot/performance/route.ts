@@ -46,7 +46,7 @@ export async function GET(request: NextRequest) {
       where: {
         pnl: { not: null },
         exitedAt: { gte: startDate },
-        ...(botName ? { botName } : {}),
+        ...(botName ? { botName } : { NOT: { botName: { startsWith: 'quantshift-ai-' } } }),
       },
       orderBy: { exitedAt: 'asc' },
       select: { botName: true, exitedAt: true, pnl: true, quantity: true, entryPrice: true, exitPrice: true },

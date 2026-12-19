@@ -28,6 +28,7 @@ type Evaluation = {
   gate: { passed: boolean; ready: boolean; reasons: string[]; winRateIsDiagnostic: boolean };
   byStrategy: Record<string, Score & { edge: string; standDown: boolean }>;
   shadows: Array<{ botName: string; equity: number; start: number | null; result: number | null; beatsHouse: boolean | null }>;
+  aiHouse: Score & { books: string[]; labels: Record<string, string> };
   ai: { role: string; earnedPlace: boolean; note: string };
   costs: { equity: string; coinbase: string; kraken: string; note: string };
 };
@@ -144,22 +145,13 @@ export default function EvaluationPage() {
               </section>
 
               <section className="bg-slate-800/50 rounded-xl border border-slate-700 p-5">
-                <h2 className="text-white font-semibold">Does the AI earn its place?</h2>
+                <h2 className="text-white font-semibold">AI house book</h2>
                 <p className="text-slate-400 text-sm mt-1">{data.ai.note}</p>
-                <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {data.shadows.length === 0 ? (
-                    <p className="text-slate-500 text-sm">No shadow book equity is stored yet.</p>
-                  ) : (
-                    data.shadows.map((shadow) => (
-                      <div key={shadow.botName} className="bg-slate-900/50 rounded-lg p-4 border border-slate-700">
-                        <p className="text-white text-sm font-medium">{shadow.botName}</p>
-                        <p className="text-slate-400 text-xs mt-1">
-                          Shadow result {shadow.result == null ? "—" : fmt(shadow.result)}
-                          {shadow.beatsHouse == null ? "" : shadow.beatsHouse ? " · ahead of the house book" : " · behind the house book"}
-                        </p>
-                      </div>
-                    ))
-                  )}
+                <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <Metric label="AI expectancy" value={data.aiHouse.expectancy == null ? "—" : fmt(data.aiHouse.expectancy)} note="After estimated costs" />
+                  <Metric label="AI closes" value={String(data.aiHouse.trades)} note="This window only" />
+                  <Metric label="AI after-cost P&L" value={fmt(data.aiHouse.totalPnl)} note="Does not change the house gate" />
+                  <Metric label="Place" value={data.ai.earnedPlace ? "Ahead" : "Beside"} note="Needs 10 closes and a better expectancy" />
                 </div>
               </section>
             </>

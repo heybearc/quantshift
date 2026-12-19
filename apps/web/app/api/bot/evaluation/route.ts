@@ -3,6 +3,8 @@ import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { scoreTrades, shouldStandDown } from '@/lib/honest-evaluation';
 import {
+  AI_BOOK_LABELS,
+  AI_HOUSE_BOOKS,
   HOUSE_BOOKS,
   PAPER_WINDOW_FROM,
   PAPER_WINDOW_UNTIL,
@@ -32,7 +34,7 @@ export async function GET() {
       where: {
         pnl: { not: null },
         exitedAt: { gte: PAPER_WINDOW_FROM },
-        botName: { in: [...HOUSE_BOOKS, 'quantshift-kraken-sprint'] },
+        botName: { in: [...HOUSE_BOOKS, 'quantshift-kraken-sprint', ...AI_HOUSE_BOOKS] },
       },
       orderBy: { exitedAt: 'asc' },
       select: {
@@ -114,7 +116,19 @@ export async function GET() {
       shadows = [];
     }
 
-    const aiEarnedPlace = shadows.length > 0 && shadows.every((row) => row.beatsHouse === true);
+    const aiTrades = closed.filter(
+      (trade) => AI_HOUSE_BOOKS.includes(trade.botName) && trade.pnl != null,
+    );
+    const aiScore = scoreTrades(
+      aiTrades.map((trade) => ({
+        botName: trade.botName,
+        pnl: trade.pnl as number,
+        quantity: trade.quantity,
+        entryPrice: trade.entryPrice,
+        exitPrice: trade.exitPrice,
+      })),
+    );
+    const aiEarnedPlace = aiScore.trades >= 10 && (aiScore.expectancy || 0) > (houseScore.expectancy || 0);
 
     return NextResponse.json({
       window: {
@@ -127,12 +141,17 @@ export async function GET() {
       gate,
       byStrategy,
       shadows,
+      aiHouse: {
+        ...aiScore,
+        books: AI_HOUSE_BOOKS,
+        labels: AI_BOOK_LABELS,
+      },
       ai: {
-        role: 'filter-and-journal',
+        role: 'paper-book',
         earnedPlace: aiEarnedPlace,
         note: aiEarnedPlace
-          ? 'The shadow book beat the house book on this window. It still does not send orders.'
-          : 'AI stays a journal and a filter until it beats the house book after costs. It does not send orders.',
+          ? 'The AI house book beat the rule book after costs on this window. It still does not send broker orders.'
+          : 'The AI house book trades its own paper beside the rule books. It does not spend house cash or send broker orders.',
       },
       costs: {
         equity: '1 bp',

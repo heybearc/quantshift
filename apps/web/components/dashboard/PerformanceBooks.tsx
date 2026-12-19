@@ -24,6 +24,9 @@ function signed(value: number, fmt: (value: number) => string) {
 export function PerformanceBooks({
   books,
   formatCurrency,
+  title = "Performance",
+  note = "Closed trades plus the open book. The cost is an estimate and is not taken from the account. Equity is 1 bp of slippage. Coinbase is 60 bp. Kraken is 40 bp.",
+  labels,
 }: {
   books: {
     closedPnl: number;
@@ -34,8 +37,14 @@ export function PerformanceBooks({
     byBot: Record<string, PerformanceBook>;
   };
   formatCurrency: (value: number) => string;
+  title?: string;
+  note?: string;
+  labels?: Record<string, string>;
 }) {
-  const rows = BOOKS.flatMap(({ id, label }) => {
+  const rows = (labels
+    ? Object.entries(labels).map(([id, label]) => ({ id, label }))
+    : BOOKS.map(({ id, label }) => ({ id, label }))
+  ).flatMap(({ id, label }) => {
     const book = books.byBot[id];
     return book ? [{ label, book }] : [];
   });
@@ -43,8 +52,8 @@ export function PerformanceBooks({
   return (
     <div className="bg-slate-800/50 rounded-xl border border-slate-700 overflow-hidden">
       <div className="px-5 py-4 border-b border-slate-700">
-        <p className="text-white font-semibold">Performance</p>
-        <p className="text-slate-400 text-xs mt-1">Closed trades plus the open book. The cost is an estimate and is not taken from the account. Equity is 1 bp of slippage. Coinbase is 60 bp. Kraken is 40 bp.</p>
+        <p className="text-white font-semibold">{title}</p>
+        <p className="text-slate-400 text-xs mt-1">{note}</p>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">

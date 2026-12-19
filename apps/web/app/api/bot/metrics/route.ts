@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { estimateFillCost, PAPER_COST_FROM } from '@/lib/fill-cost';
 import { scoreTrades } from '@/lib/honest-evaluation';
+import { AI_BOOK_LABELS, AI_BOOK_START, AI_HOUSE_BOOKS } from '@/lib/paper-window';
 import { prisma } from '@/lib/prisma';
 
 export async function GET() {
@@ -81,7 +82,17 @@ export async function GET() {
         exitPrice: trade.exitPrice,
       })));
     };
-    const overallScore = scoreFor();
+    const overallScore = scoreTrades(
+      closedForScore
+        .filter((trade) => trade.pnl != null && !trade.botName.startsWith('quantshift-ai-'))
+        .map((trade) => ({
+          botName: trade.botName,
+          pnl: trade.pnl as number,
+          quantity: trade.quantity,
+          entryPrice: trade.entryPrice,
+          exitPrice: trade.exitPrice,
+        })),
+    );
     for (const botName of Object.keys(byBot)) {
       const scored = scoreFor(botName);
       byBot[botName] = {
@@ -97,10 +108,11 @@ export async function GET() {
     });
     const openUnrealizedByBot: Record<string, number> = {};
     let openUnrealizedPl = 0;
+    const houseBookNames = ['quantshift-equity', 'quantshift-crypto', 'quantshift-kraken', 'quantshift-kraken-sprint'];
     for (const row of openPositions) {
       const value = row._sum.unrealizedPl || 0;
       openUnrealizedByBot[row.botName] = value;
-      openUnrealizedPl += value;
+      if (houseBookNames.includes(row.botName)) openUnrealizedPl += value;
     }
 
     const closedByBot: Record<string, number> = {};
@@ -114,12 +126,14 @@ export async function GET() {
       'quantshift-crypto': 10000,
       'quantshift-kraken': 5000,
       'quantshift-kraken-sprint': 5000,
+      ...AI_BOOK_START,
     };
-    const bookNames = ['quantshift-equity', 'quantshift-crypto', 'quantshift-kraken', 'quantshift-kraken-sprint'];
+    const bookNames = houseBookNames;
+    const aiBookNames = [...AI_HOUSE_BOOKS, 'quantshift-ai-kraken-sprint'];
     const cents = (value: number) => Math.round(value * 100) / 100;
     const fills = await prisma.trade.findMany({
       where: {
-        botName: { in: bookNames },
+        botName: { in: [...bookNames, ...aiBookNames] },
         enteredAt: { gte: PAPER_COST_FROM },
         strategy: { notIn: ['unknown', 'Unknown'] },
       },
@@ -128,6 +142,15 @@ export async function GET() {
     const notionalByBot: Record<string, number> = {};
     for (const fill of fills) {
       notionalByBot[fill.botName] = (notionalByBot[fill.botName] || 0) + Math.abs(fill.quantity * fill.entryPrice);
+    }
+    const aiClosedRows = await prisma.trade.groupBy({
+      by: ['botName'],
+      where: { botName: { in: aiBookNames }, pnl: { not: null } },
+      _sum: { pnl: true },
+    });
+    const aiClosedByBot: Record<string, number> = {};
+    for (const row of aiClosedRows) {
+      aiClosedByBot[row.botName] = row._sum.pnl || 0;
     }
     const booksByBot: Record<string, {
       account: number;
@@ -157,9 +180,32 @@ export async function GET() {
         afterCost: cents(result - estimatedCost),
       };
     }
+    for (const botName of aiBookNames) {
+      const closedPnl = cents(aiClosedByBot[botName] || 0);
+      const openPnl = cents(openUnrealizedByBot[botName] || 0);
+      const account = cents(accountByBot.get(botName) || 0);
+      const start = paperStart[botName] ?? null;
+      const result = cents(closedPnl + openPnl);
+      const estimatedCost = estimateFillCost(botName, notionalByBot[botName] || 0);
+      booksByBot[botName] = {
+        account,
+        start,
+        fromStart: start == null ? null : cents(account - start),
+        closedPnl,
+        openPnl,
+        result,
+        estimatedCost,
+        afterCost: cents(result - estimatedCost),
+      };
+    }
     const closedPnl = cents(bookNames.reduce((sum, name) => sum + booksByBot[name].closedPnl, 0));
     const openPnl = cents(bookNames.reduce((sum, name) => sum + booksByBot[name].openPnl, 0));
     const estimatedCost = cents(bookNames.reduce((sum, name) => sum + booksByBot[name].estimatedCost, 0));
+    const aiClosed = cents(aiBookNames.reduce((sum, name) => sum + booksByBot[name].closedPnl, 0));
+    const aiOpen = cents(aiBookNames.reduce((sum, name) => sum + booksByBot[name].openPnl, 0));
+    const aiCost = cents(aiBookNames.reduce((sum, name) => sum + booksByBot[name].estimatedCost, 0));
+    const aiByBot: typeof booksByBot = {};
+    for (const name of aiBookNames) aiByBot[name] = booksByBot[name];
 
     return NextResponse.json({
       ...overall,
@@ -174,7 +220,16 @@ export async function GET() {
         result: cents(closedPnl + openPnl),
         estimatedCost,
         afterCost: cents(closedPnl + openPnl - estimatedCost),
-        byBot: booksByBot,
+        byBot: Object.fromEntries(bookNames.map((name) => [name, booksByBot[name]])),
+      },
+      aiBooks: {
+        closedPnl: aiClosed,
+        openPnl: aiOpen,
+        result: cents(aiClosed + aiOpen),
+        estimatedCost: aiCost,
+        afterCost: cents(aiClosed + aiOpen - aiCost),
+        byBot: aiByBot,
+        labels: AI_BOOK_LABELS,
       },
     });
   } catch (error) {

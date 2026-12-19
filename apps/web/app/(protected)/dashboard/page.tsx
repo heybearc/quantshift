@@ -63,6 +63,15 @@ interface BotMetrics {
     afterCost: number;
     byBot: Record<string, PerformanceBook>;
   };
+  aiBooks?: {
+    closedPnl: number;
+    openPnl: number;
+    result: number;
+    estimatedCost: number;
+    afterCost: number;
+    byBot: Record<string, PerformanceBook>;
+    labels: Record<string, string>;
+  };
   byBot?: Record<string, Omit<BotMetrics, 'byBot' | 'openUnrealizedPl' | 'openUnrealizedByBot' | 'books' | 'lastTradeTime'> & { lastTradeTime?: string | null }>;
 }
 
@@ -320,6 +329,15 @@ export default function DashboardPage() {
                 </div>
 
                 {botMetrics?.books && <PerformanceBooks books={botMetrics.books} formatCurrency={fmt} />}
+                {botMetrics?.aiBooks && (
+                  <PerformanceBooks
+                    books={botMetrics.aiBooks}
+                    formatCurrency={fmt}
+                    title="AI house"
+                    note="The model trades its own paper beside the rule books. It does not spend house cash."
+                    labels={botMetrics.aiBooks.labels}
+                  />
+                )}
                 <ResultSparkline />
                 <QuietHour />
 

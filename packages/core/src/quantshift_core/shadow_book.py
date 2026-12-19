@@ -1,4 +1,4 @@
-"""A model shadow book. It journals decisions and never sends an order.
+"""The AI house book. It journals decisions, records its own paper fills, and never sends an order.
 
 Equity decides once on each finished daily bar and is capped like a person
 who trades a few names and then waits. Crypto decides on each finished
@@ -249,11 +249,14 @@ def _decide(owner, sheet: dict, limits: dict) -> None:
 
 
 def _decide_once(owner, sheet: dict, limits: dict) -> None:
+    from .ai_house_book import mark_ledger, sync_ai_house_book
+
     ledger = getattr(owner, "_shadow_ledger", None) or opening_ledger(sheet["equity"], None)
     reply = ask_model(sheet)
     accepted, rejected = apply_rails(reply.get("decisions") or [], ledger, limits)
     prices = {item["symbol"]: item["last"] for item in sheet["names"]}
-    updated = apply_fills(ledger, accepted, prices) if accepted else ledger
+    filled = apply_fills(ledger, accepted, prices) if accepted else ledger
+    updated = mark_ledger(filled, prices)
     owner._shadow_ledger = updated
     journal = {
         "bot_name": getattr(owner, "bot_name", None),
@@ -268,6 +271,10 @@ def _decide_once(owner, sheet: dict, limits: dict) -> None:
     }
     owner.last_shadow = journal
     _store(journal, updated)
+    try:
+        sync_ai_house_book(getattr(owner, "bot_name", None), ledger, updated, prices)
+    except Exception as exc:
+        logger.warning("ai house book sync failed: %s", exc)
     logger.info(
         "shadow_book bar=%s style=%s decisions=%s rejected=%s note=%s",
         sheet["bar"],
@@ -415,7 +422,8 @@ def _instructions(sheet: dict) -> str:
         )
     shorts = "Shorts are allowed." if sheet["shorts"] else "Shorts are off. A sell only closes a long."
     return (
-        "You are the shadow book. You do not place a broker order. "
+        "You are the AI house book. You trade a paper book beside the rule bots. "
+        "You do not place a broker order. "
         + pace + " " + shorts + " "
         "Reply with JSON only, shaped as "
         '{"decisions":[{"symbol":"","action":"buy","weight":0.02,"reason":""}]}. '

@@ -8,7 +8,7 @@ import { useLiveRefresh } from "@/lib/use-live-refresh";
 import { useRouter } from "next/navigation";
 import { Search, Calendar, BarChart2, Bitcoin } from "lucide-react";
 
-type BotFilter = 'all' | 'quantshift-equity' | 'quantshift-crypto' | 'quantshift-kraken' | 'quantshift-kraken-sprint';
+type BotFilter = 'all' | 'quantshift-equity' | 'quantshift-crypto' | 'quantshift-kraken' | 'quantshift-kraken-sprint' | 'ai';
 
 interface Trade {
   id: string;
@@ -69,15 +69,17 @@ export default function TradesPage() {
   const fmtPct = (v: number) => `${v >= 0 ? "+" : ""}${v.toFixed(2)}%`;
   const fmtDate = (ts: string) => new Date(ts).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
 
+  const isAiBook = (name: string) => name.startsWith('quantshift-ai-');
   const filteredTrades = trades.filter(t =>
-    (botFilter === 'all' || t.botName === botFilter) &&
+    (botFilter === 'all' || (botFilter === 'ai' ? isAiBook(t.botName) : t.botName === botFilter)) &&
     t.symbol.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const equityCount = trades.filter(t => t.botName.includes('equity')).length;
-  const cryptoCount = trades.filter(t => t.botName.includes('crypto')).length;
+  const equityCount = trades.filter(t => t.botName === 'quantshift-equity').length;
+  const cryptoCount = trades.filter(t => t.botName === 'quantshift-crypto').length;
   const krakenCount = trades.filter(t => t.botName === 'quantshift-kraken').length;
   const sprintCount = trades.filter(t => t.botName === 'quantshift-kraken-sprint').length;
+  const aiCount = trades.filter(t => isAiBook(t.botName)).length;
 
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center bg-slate-900">
@@ -119,6 +121,7 @@ export default function TradesPage() {
                 { id: 'quantshift-crypto' as BotFilter, label: `Crypto Bot (${cryptoCount})`, icon: <Bitcoin className="h-3.5 w-3.5" /> },
                 { id: 'quantshift-kraken' as BotFilter, label: `Kraken Bot (${krakenCount})`, icon: null },
                 { id: 'quantshift-kraken-sprint' as BotFilter, label: `Kraken Sprint (${sprintCount})`, icon: null },
+                { id: 'ai' as BotFilter, label: `AI house (${aiCount})`, icon: null },
               ]).map(({ id, label, icon }) => (
                 <button
                   key={id}
@@ -167,8 +170,14 @@ export default function TradesPage() {
                       {filteredTrades.map((trade) => (
                         <tr key={trade.id} className="hover:bg-slate-700/30 transition-colors">
                           <td className="px-4 py-3 whitespace-nowrap">
-                            {trade.botName.includes('equity')
+                            {trade.botName.startsWith('quantshift-ai-')
+                              ? <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-fuchsia-900/40 text-fuchsia-300">AI</span>
+                              : trade.botName === 'quantshift-equity'
                               ? <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-blue-900/40 text-blue-300"><BarChart2 className="h-3 w-3" />Equity</span>
+                              : trade.botName === 'quantshift-kraken-sprint'
+                              ? <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-cyan-900/40 text-cyan-300">Sprint</span>
+                              : trade.botName === 'quantshift-kraken'
+                              ? <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-violet-900/40 text-violet-300">Kraken</span>
                               : <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-orange-900/40 text-orange-300"><Bitcoin className="h-3 w-3" />Crypto</span>
                             }
                           </td>
