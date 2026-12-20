@@ -221,6 +221,14 @@ def apply_fills(ledger: dict, accepted: List[dict], prices: Dict[str, float], ba
     return {"cash": cash, "equity": equity, "positions": list(positions.values())}
 
 
+def _touch_ai(owner) -> None:
+    try:
+        from .ai_house_book import touch_ai_heartbeat
+        touch_ai_heartbeat(getattr(owner, "bot_name", None))
+    except Exception as exc:
+        logger.warning("ai house book heartbeat skipped: %s", exc)
+
+
 def start_shadow(owner, market_data: Dict[str, Any], account) -> None:
     """Start one decision for this bar. Later cycles in the same bar do nothing."""
     limits = getattr(owner, "shadow_limits", None) or {}
@@ -239,13 +247,17 @@ def start_shadow(owner, market_data: Dict[str, Any], account) -> None:
         log = getattr(owner, "logger", None)
         if log is not None:
             log.info("shadow_book_skipped", reason="no finished bar")
+        _touch_ai(owner)
         return
     if getattr(owner, "_shadow_running", False):
+        _touch_ai(owner)
         return
     if getattr(owner, "_shadow_bar", None) == sheet["bar"]:
+        _touch_ai(owner)
         return
     if _bar_already_journaled(getattr(owner, "bot_name", None), sheet["bar"]):
         owner._shadow_bar = sheet["bar"]
+        _touch_ai(owner)
         return
     limits = dict(limits)
     limits["bar"] = sheet["bar"]

@@ -92,6 +92,38 @@ def mark_ledger(ledger: Dict[str, Any], prices: Dict[str, float]) -> Dict[str, A
     return {"cash": cash, "equity": cash + marked, "positions": positions}
 
 
+def touch_ai_heartbeat(house_bot: Optional[str]) -> None:
+    """Keep the AI book alive while it waits for the next finished bar."""
+    book = ai_book_name(house_bot)
+    if not book:
+        return
+    url = os.environ.get("DATABASE_URL", "").strip()
+    if not url:
+        return
+    try:
+        import psycopg2
+        conn = psycopg2.connect(url)
+    except Exception as exc:
+        logger.warning("ai house book heartbeat failed: %s", exc)
+        return
+    try:
+        cursor = conn.cursor()
+        cursor.execute(
+            """
+            UPDATE bot_status
+            SET last_heartbeat = NOW(), updated_at = NOW()
+            WHERE bot_name = %s
+            """,
+            (book,),
+        )
+        conn.commit()
+    except Exception as exc:
+        logger.warning("ai house book heartbeat write failed: %s", exc)
+        conn.rollback()
+    finally:
+        conn.close()
+
+
 def sync_ai_house_book(
     house_bot: Optional[str],
     before: Dict[str, Any],

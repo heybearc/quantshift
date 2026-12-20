@@ -1,6 +1,12 @@
 """The AI house book records its own opens and closes."""
 
-from quantshift_core.ai_house_book import ai_book_name, ledger_moves, mark_ledger, realized_pnl
+from quantshift_core.ai_house_book import (
+    ai_book_name,
+    ledger_moves,
+    mark_ledger,
+    realized_pnl,
+    touch_ai_heartbeat,
+)
 
 
 def test_ai_book_names_stay_off_the_house_books():
@@ -38,3 +44,8 @@ def test_marks_use_the_latest_price():
     )
     assert marked["equity"] == 104
     assert marked["positions"][0]["mark"] == 12
+
+
+def test_waiting_for_the_next_bar_does_not_need_a_database(monkeypatch):
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    touch_ai_heartbeat("quantshift-equity")

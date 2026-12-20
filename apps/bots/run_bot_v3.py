@@ -1628,6 +1628,8 @@ class QuantShiftUnifiedBot:
         spy = self.executor.get_market_data("SPY", days=200)
         last_bar = str(spy.index[-1]) if spy is not None and len(getattr(spy, "index", [])) else None
         if last_bar and getattr(self.strategy, "_shadow_bar", None) == last_bar:
+            from quantshift_core.ai_house_book import touch_ai_heartbeat
+            touch_ai_heartbeat(self.bot_name)
             return
         symbols = list(getattr(self.executor, "symbols", None) or ["SPY"])
         market = {}
