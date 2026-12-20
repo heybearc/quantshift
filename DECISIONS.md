@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-037: AI crypto holds through the fill cost, and equity decides after the close
+- **Decision:** Crypto AI opens at most two names on one 15-minute bar and holds a name for at least an hour unless the daily trend has turned. Equity AI judges the last finished daily bar after the close, including the weekend. A restart does not trade a bar that is already journaled.
+- **Why:** Coinbase and Kraken fill costs are 40–60 bp each way, so a 15-minute scalp loses after costs. The weekend equity cycle used to refresh only the regime, so Friday's finished bar never reached the model.
+- **When:** 2026-12-20
+- **Do not:** Let the model send a broker order. Do not count AI closes toward the house gate. Do not start live capital.
+
 ## D-QS-036: The AI house book trades paper beside the rule books
 - **Decision:** The model keeps its own paper books (`quantshift-ai-equity`, `quantshift-ai-crypto`, `quantshift-ai-kraken`, and the sprint twin). Those fills are recorded as trades and scored on Evaluation with the same after-cost rules. They do not spend house cash, do not close house positions, and do not count toward the house window gate. A larger role waits until the AI book has at least 10 window closes and a better expectancy than the house book.
 - **Why:** A journal that only marks equity cannot be compared with house closes. A separate book makes the contest visible without mixing the samples.

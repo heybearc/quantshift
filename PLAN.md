@@ -1,7 +1,7 @@
 # QuantShift Production Roadmap
 
 **Last Updated:** 2026-12-20
-**Current Status:** The paper window restarted on 2026-12-18 and is scored on expectancy after costs, profit factor, and drawdown. Win rate is diagnostic. LIVE is green on `622d819`. STANDBY is blue on `ca4c2a9` with the AI house book. CT100 is on `ca4c2a9`. CT101 stays stopped. No live money. Kraken stays in simulation.
+**Current Status:** The paper window restarted on 2026-12-18 and is scored on expectancy after costs, profit factor, and drawdown. Win rate is diagnostic. LIVE is blue on `14cbd9c` (v1.24.0). STANDBY is green on `ab4183a`. CT100 is on `ab4183a`. CT101 stays stopped. No live money. Kraken stays in simulation.
 
 ---
 
@@ -1164,7 +1164,7 @@ Only items that are still open. Completed phases above stay as history. Duplicat
 
 ### Now — through the paper window
 - [ ] Score the 2026-12-18 paper window. Live capital waits on that score.
-- [ ] The AI house book trades its own paper beside the rule books. It does not spend house cash or send broker orders. Equity is capped at two new names a day. Crypto chooses its own pace on the 15-minute bar. Each name also carries the daily trend. The call uses the Cursor plan (`composer-2.5` unless `SHADOW_MODEL_NAME` is set). On 2026-12-19 the AI books were recorded as trades on STANDBY (`ca4c2a9`). Coinbase, Kraken, and sprint opened paper positions. Equity waits for a finished daily bar. The fallback after a scored journal is `grok-4.7` (D-QS-033, D-QS-036).
+- [ ] The AI house book trades its own paper beside the rule books. It does not spend house cash or send broker orders. Equity is capped at two new names a day and decides after the close. Crypto opens at most two names a bar and holds at least an hour (D-QS-037). v1.24.0 is LIVE. The slower rails are on STANDBY green (`ab4183a`). The fallback after a scored journal is `grok-4.7` (D-QS-033, D-QS-036).
 - [ ] Equity new buys stay blocked while leverage is above the cash cap.
 
 ### After four clean weeks
@@ -1208,6 +1208,7 @@ Phase 1.5.10 does not start until the paper window passes.
 
 ## ✅ Recently Completed (Last 30 Days)
 
+- [x] v1.24.0 live on blue (`14cbd9c`). AI house book sits beside the rule books. Green synced. Next-pass rails on STANDBY (`ab4183a`). Date: 2026-12-20
 - [x] v1.18.5 live on green (`09fccc5`). Estimated fill cost sits beside the paper result and is not taken from the account. Blue synced. Date: 2026-10-20
 - [x] Coinbase left the 15-minute band snap. Kraken kept it and stands down when the hourly bar breaks out. Paper clock restarted 2026-10-19. Date: 2026-10-20
 - [x] v1.17.0 live on green (`f452a35`). Crypto and Kraken can trade a volatility squeeze. Coinbase cap 12, Kraken cap 8. Blue synced. Date: 2026-10-16
