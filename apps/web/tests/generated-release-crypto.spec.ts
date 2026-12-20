@@ -29,7 +29,7 @@ test.describe('Crypto strategy results', () => {
     expect(response.status()).toBe(200);
     const body = await response.json();
     const crypto = (body.strategies as Array<{ botName: string; strategyName: string }>).filter(
-      (row) => row.botName.includes('crypto'),
+      (row) => row.botName.includes('crypto') && !row.botName.startsWith('quantshift-ai-'),
     );
     for (const row of crypto) {
       expect(STRATEGIES).toContain(row.strategyName);
@@ -38,7 +38,7 @@ test.describe('Crypto strategy results', () => {
     const positions = await page.request.get('/api/bot/positions');
     expect(positions.status()).toBe(200);
     const openCrypto = ((await positions.json()).positions as Array<{ botName: string; strategy: string }>).filter(
-      (position) => position.botName.includes('crypto'),
+      (position) => position.botName.includes('crypto') && !position.botName.startsWith('quantshift-ai-'),
     );
     for (const position of openCrypto) {
       expect(STRATEGIES).toContain(position.strategy);

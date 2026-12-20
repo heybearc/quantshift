@@ -25,4 +25,9 @@ test('the AI house book sits beside the rule books', async ({ page }) => {
   await page.goto('/evaluation');
   await expect(page.getByRole('heading', { name: 'AI house book' })).toBeVisible();
   await expect(page.getByText('Does not change the house gate')).toBeVisible();
+
+  const houseTrades = await page.request.get('/api/bot/trades?books=house&limit=20');
+  expect(houseTrades.status()).toBe(200);
+  const houseBody = await houseTrades.json();
+  expect(houseBody.trades.every((trade: { botName: string }) => !trade.botName.startsWith('quantshift-ai-'))).toBe(true);
 });

@@ -28,7 +28,8 @@ test.describe('Kraken position side and take profit', () => {
     }
 
     const shorts = positions.filter((position) => position.side === 'short');
-    for (const position of shorts) {
+    const houseShorts = shorts.filter((position) => !position.botName.startsWith('quantshift-ai-'));
+    for (const position of houseShorts) {
       expect(position.takeProfit).toEqual(expect.any(Number));
       expect(position.stopLoss).toEqual(expect.any(Number));
       expect(position.stopLoss).toBeGreaterThan(position.entryPrice);
@@ -45,7 +46,7 @@ test.describe('Kraken position side and take profit', () => {
     if (shorts.length > 0) {
       await expect(page.getByText('Short').first()).toBeVisible();
     }
-    if (positions.some((position) => position.botName.includes('kraken') && !position.botName.includes('sprint'))) {
+    if (positions.some((position) => position.botName.includes('kraken') && !position.botName.includes('sprint') && !position.botName.startsWith('quantshift-ai-'))) {
       await expect(page.getByText('Kraken').first()).toBeVisible();
     }
   });

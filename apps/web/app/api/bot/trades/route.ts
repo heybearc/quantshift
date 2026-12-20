@@ -16,8 +16,11 @@ export async function GET(request: NextRequest) {
     const symbol = searchParams.get('symbol');
 
     const botName = searchParams.get('botName');
+    const books = searchParams.get('books');
     const where: any = {};
     if (botName) where.botName = botName;
+    else if (books === 'house') where.NOT = { botName: { startsWith: 'quantshift-ai-' } };
+    else if (books === 'ai') where.botName = { startsWith: 'quantshift-ai-' };
     if (status) where.status = status;
     if (symbol) where.symbol = symbol;
 

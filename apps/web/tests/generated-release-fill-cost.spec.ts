@@ -10,6 +10,6 @@ test('the dashboard shows the estimated fill cost beside the result', async ({ p
   await login(page);
   await page.goto('/dashboard');
   await expect(page.getByText('not taken from the account')).toBeVisible();
-  await expect(page.getByRole('columnheader', { name: 'Est. cost' })).toBeVisible();
-  await expect(page.getByRole('columnheader', { name: 'After cost' })).toBeVisible();
+  await expect(page.getByRole('columnheader', { name: 'Est. cost' }).first()).toBeVisible();
+  await expect(page.getByRole('columnheader', { name: 'After cost' }).first()).toBeVisible();
 });

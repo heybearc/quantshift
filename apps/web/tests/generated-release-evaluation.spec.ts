@@ -30,6 +30,6 @@ test('evaluation scores expectancy after costs and ignores win rate', async ({ p
   await expect(page.getByRole('heading', { name: 'Evaluation' })).toBeVisible();
   await expect(page.getByText('Win rate is shown and never decides a pass.')).toBeVisible();
   await expect(page.getByText('Diagnostic only')).toBeVisible();
-  await expect(page.getByText('After estimated costs')).toBeVisible();
+  await expect(page.getByText('After estimated costs').first()).toBeVisible();
   await expect(page.getByText('Live capital stays off.')).toBeVisible();
 });

@@ -53,11 +53,15 @@ export default function TradesPage() {
 
   const fetchTrades = async () => {
     try {
-      const response = await fetch("/api/bot/trades?limit=100");
-      if (response.ok) {
-        const data = await response.json();
-        setTrades(data.trades || []);
-      }
+      const [houseResponse, aiResponse] = await Promise.all([
+        fetch("/api/bot/trades?books=house&limit=100"),
+        fetch("/api/bot/trades?books=ai&limit=100"),
+      ]);
+      const houseTrades = houseResponse.ok ? ((await houseResponse.json()).trades || []) : [];
+      const aiTrades = aiResponse.ok ? ((await aiResponse.json()).trades || []) : [];
+      setTrades([...houseTrades, ...aiTrades].sort(
+        (left, right) => new Date(right.enteredAt).getTime() - new Date(left.enteredAt).getTime(),
+      ));
     } catch (error) {
       console.error("Error fetching trades:", error);
     } finally {

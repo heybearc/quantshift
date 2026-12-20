@@ -20,7 +20,7 @@ const REASONS = new Set([
 
 test('snap stops stay on the crypto books', async ({ page }) => {
   await login(page);
-  const response = await page.request.get('/api/bot/trades?limit=200');
+  const response = await page.request.get('/api/bot/trades?books=house&limit=200');
   expect(response.status()).toBe(200);
   const trades = (await response.json()).trades as Array<{
     botName: string;
