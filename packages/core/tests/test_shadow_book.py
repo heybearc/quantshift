@@ -68,6 +68,32 @@ def test_crypto_can_open_more_than_two_names():
     assert rejected == []
 
 
+def test_crypto_opens_at_most_two_names_on_one_bar():
+    ledger = opening_ledger(10000, 10000)
+    raw = [_order(symbol, "buy", 0.1) for symbol in ("AAA", "BBB", "CCC")]
+    accepted, rejected = apply_rails(raw, ledger, _limits("crypto", positions=6, weight=0.2, new=2))
+    assert [item["symbol"] for item in accepted] == ["AAA", "BBB"]
+    assert rejected[0]["reason"] == "this bar already opened enough names"
+
+
+def test_crypto_holds_through_the_cost_window():
+    ledger = {
+        "cash": 5000,
+        "equity": 10000,
+        "positions": [{"symbol": "AAA", "side": "long", "qty": 2, "entry": 10, "opened_bar": "2026-12-20 11:00:00"}],
+    }
+    limits = _limits("crypto", positions=6, weight=0.2, new=2)
+    limits["min_hold_bars"] = 4
+    limits["bar"] = "2026-12-20 11:30:00"
+    accepted, rejected = apply_rails([_order("AAA", "sell")], ledger, limits)
+    assert accepted == []
+    assert rejected[0]["reason"] == "hold is still inside the cost window"
+    limits["bar"] = "2026-12-20 12:00:00"
+    accepted, rejected = apply_rails([_order("AAA", "sell")], ledger, limits)
+    assert rejected == []
+    assert accepted[0]["symbol"] == "AAA"
+
+
 def test_a_flat_sell_is_refused_when_shorts_are_off():
     _, rejected = apply_rails([_order("AAA", "sell")], opening_ledger(1000, 1000), _limits())
     assert rejected[0]["reason"] == "shorts are off"
@@ -84,6 +110,13 @@ def test_a_short_book_can_open_a_short_and_cover_it():
     covered = apply_fills(filled, cover, {"XBTUSD": 90})
     assert covered["positions"] == []
     assert covered["cash"] > filled["cash"]
+
+
+def test_a_new_fill_remembers_the_bar_it_opened_on():
+    ledger = opening_ledger(10000, 10000)
+    accepted, _ = apply_rails([_order("AAA", "buy", 0.1)], ledger, _limits("crypto", weight=0.2, new=2))
+    filled = apply_fills(ledger, accepted, {"AAA": 10}, "2026-12-20 11:00:00")
+    assert filled["positions"][0]["opened_bar"] == "2026-12-20 11:00:00"
 
 
 def test_a_long_sell_returns_cash():

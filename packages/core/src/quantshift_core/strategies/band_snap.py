@@ -43,6 +43,29 @@ def _opened(value) -> Optional[datetime]:
     return parsed
 
 
+def quiet_band(market_data: pd.DataFrame, shorts_enabled: bool) -> dict:
+    """Why this 15-minute bar did not open a band snap. Does not change the gates."""
+    noise = _columns(attached_frame(market_data, "noise"))
+    if noise is None or len(noise) < 20:
+        return {"band": False, "band_reason": "15-minute bar is not ready"}
+    close = noise["close"].astype(float)
+    mid = close.rolling(20).mean().iloc[-1]
+    width = close.rolling(20).std().iloc[-1]
+    if pd.isna(mid) or pd.isna(width) or float(width) <= 0:
+        return {"band": False, "band_reason": "15-minute bar is not ready"}
+    middle = float(mid)
+    lower = middle - (2.0 * float(width))
+    upper = middle + (2.0 * float(width))
+    price = float(close.iloc[-1])
+    low = float(noise["low"].astype(float).iloc[-1])
+    high = float(noise["high"].astype(float).iloc[-1])
+    long_ready = low <= lower and lower < price < middle
+    short_ready = shorts_enabled and high >= upper and middle < price < upper
+    if long_ready or short_ready:
+        return {"band": True, "band_reason": "finished bar tagged the outer band"}
+    return {"band": False, "band_reason": "price did not snap back from the outer band"}
+
+
 def remember_band_stop(owner, symbol: str, side: str) -> None:
     """Remember a snap that just stopped, including when several setups share one book."""
     setups = getattr(owner, "strategies", None) or [owner]

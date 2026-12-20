@@ -1,0 +1,14 @@
+/opt/quantshift/logs/equity-bot.log
+/opt/quantshift/logs/crypto-bot.log
+/opt/quantshift/logs/equity-bot-error.log
+/opt/quantshift/logs/crypto-bot-error.log
+{
+    daily
+    rotate 7
+    maxsize 100M
+    missingok
+    notifempty
+    compress
+    delaycompress
+    copytruncate
+}

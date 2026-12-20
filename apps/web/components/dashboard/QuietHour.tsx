@@ -9,6 +9,8 @@ type QuietBook = {
   noSqueeze: number;
   noPivot: number;
   alreadyOpen: number;
+  noWashout: number;
+  noBand: number;
   passed: number;
   updated: string | null;
   examples: { symbol: string; reason: string }[];
@@ -48,7 +50,7 @@ export function QuietHour() {
     <div className="bg-slate-800/50 rounded-xl border border-slate-700 p-5">
       <p className="text-white font-semibold">Quiet hour</p>
       <p className="text-slate-400 text-xs mt-1">
-        Why the volatility break stayed flat. A finished hour, a squeeze, and a pivot break are still required.
+        Why the house setups stayed flat. A washout, a volatility break, and a Kraken band snap still have to finish their own bar.
       </p>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         {books.map((book) => (
@@ -60,6 +62,8 @@ export function QuietHour() {
               <div>No squeeze: {book.noSqueeze}</div>
               <div>No pivot break: {book.noPivot}</div>
               <div>Already open: {book.alreadyOpen}</div>
+              <div>No washout: {book.noWashout}</div>
+              <div>No band snap: {book.noBand}</div>
             </dl>
             {book.examples[0] && (
               <p className="text-xs text-slate-500 mt-3">

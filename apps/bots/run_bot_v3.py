@@ -252,7 +252,8 @@ class QuantShiftUnifiedBot:
             "style": style,
             "max_positions": int(risk_limits_for_shadow.get("max_positions", 10)),
             "max_weight": float(risk_limits_for_shadow.get("max_position_size", 0.05)),
-            "max_new_entries": 2 if style == "equity" else None,
+            "max_new_entries": 2,
+            "min_hold_bars": 1 if style == "equity" else 4,
             "shorts": any(strategy.shorts_enabled() for strategy in self.strategies),
             "starting_equity": self.config.get("executor", {}).get("simulated_capital"),
         }
@@ -1612,6 +1613,39 @@ class QuantShiftUnifiedBot:
         self.strategy.generate_signals({"_regime_SPY": frame}, account, positions)
         logger.info("closed_market_regime_refreshed")
 
+    def _decide_closed_equity_shadow(self) -> None:
+        """Let the AI equity book judge the last finished daily bar after the close.
+
+        House orders stay off. The weekend refresh used to pass only a regime
+        frame, so the model never saw Friday's finished bar.
+        """
+        if not getattr(self, "_book_ready", False):
+            return
+        if not hasattr(self.executor, "get_market_data"):
+            return
+        if hasattr(self.executor, "_ensure_symbols_loaded"):
+            self.executor._ensure_symbols_loaded()
+        spy = self.executor.get_market_data("SPY", days=200)
+        last_bar = str(spy.index[-1]) if spy is not None and len(getattr(spy, "index", [])) else None
+        if last_bar and getattr(self.strategy, "_shadow_bar", None) == last_bar:
+            return
+        symbols = list(getattr(self.executor, "symbols", None) or ["SPY"])
+        market = {}
+        for symbol in symbols:
+            try:
+                frame = self.executor.get_market_data(symbol, days=200)
+            except Exception:
+                continue
+            if frame is not None and len(getattr(frame, "index", [])):
+                market[symbol] = frame
+        if not market:
+            logger.warning("closed_market_shadow_skipped", reason="no finished daily bars")
+            return
+        account = self.executor.get_account()
+        from quantshift_core.shadow_book import start_shadow
+        start_shadow(self.strategy, market, account)
+        logger.info("closed_market_shadow_checked", symbols=len(market))
+
     def _apply_performance_stops(self):
         """Stop a setup whose closed book is losing money.
 
@@ -1830,6 +1864,10 @@ class QuantShiftUnifiedBot:
                                 self._refresh_closed_market_regime()
                             except Exception as exc:
                                 logger.warning("closed_market_regime_failed", error=str(exc))
+                            try:
+                                self._decide_closed_equity_shadow()
+                            except Exception as exc:
+                                logger.warning("closed_market_shadow_failed", error=str(exc))
                     
                     last_cycle_time = current_time
 

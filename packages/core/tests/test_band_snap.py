@@ -28,7 +28,7 @@ except ImportError:
     _stub("sklearn.metrics", classification_report=_Unused, accuracy_score=_Unused)
 
 from quantshift_core.candles import AttachedFrame
-from quantshift_core.strategies.band_snap import BandSnapSetup, remember_band_stop
+from quantshift_core.strategies.band_snap import BandSnapSetup, quiet_band, remember_band_stop
 from quantshift_core.strategies.base_strategy import Account, Position, SignalType
 
 
@@ -155,6 +155,13 @@ def test_an_open_band_snap_exits_after_three_hours():
     assert signals[0].signal_type == SignalType.SELL
     assert signals[0].reason == "band snap time stop"
     assert signals[0].position_size == 1.25
+
+
+def test_a_quiet_band_names_a_bar_that_never_tagged():
+    closes = [100 + ((index % 5) - 2) * 0.2 for index in range(40)]
+    report = quiet_band(_host(closes), False)
+    assert report["band"] is False
+    assert "band" in report["band_reason"] or "snap" in report["band_reason"] or "ready" in report["band_reason"]
 
 
 def test_a_stopped_long_waits_until_price_closes_back_through_the_middle():

@@ -230,6 +230,15 @@ def test_a_missing_hourly_bar_is_named():
     assert report["reason"] == "hourly bar is not finished"
 
 
+def test_a_quiet_washout_names_the_missing_zone():
+    host = _squeezed_break()
+    host.attrs["daily"] = AttachedFrame(_rising_daily())
+    from quantshift_core.strategies.trade_confident import quiet_washout
+    report = quiet_washout(host, False)
+    assert report["washout"] is False
+    assert "washout" in report["washout_reason"] or "zone" in report["washout_reason"] or "reverse" in report["washout_reason"] or "pivot" in report["washout_reason"]
+
+
 def test_a_quiet_hour_names_the_missing_squeeze():
     host = _squeezed_break()
     host.attrs["daily"] = AttachedFrame(_rising_daily())

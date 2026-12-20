@@ -11,6 +11,7 @@ import os
 import tempfile
 import threading
 import uuid
+from datetime import datetime
 from typing import Any, Dict, List, Optional
 
 from .candles import attached_frame
@@ -151,11 +152,19 @@ def apply_rails(raw: List[dict], ledger: dict, limits: dict) -> tuple:
         if action == "sell" and held is not None and held.get("side") == "short":
             rejected.append({"symbol": symbol, "action": action, "reason": "already short"})
             continue
+        closing = held is not None and (
+            (action == "sell" and held.get("side") != "short")
+            or (action == "buy" and held.get("side") == "short")
+        )
+        if closing and _held_too_short(held, limits):
+            rejected.append({"symbol": symbol, "action": action, "reason": "hold is still inside the cost window"})
+            continue
         if action == "buy" and held is None and len(positions) + opened >= max_positions:
             rejected.append({"symbol": symbol, "action": action, "reason": "position cap"})
             continue
-        if action == "buy" and held is None and new_cap is not None and opened >= int(new_cap):
-            rejected.append({"symbol": symbol, "action": action, "reason": "equity keeps the day small"})
+        if action in ("buy", "sell") and held is None and new_cap is not None and opened >= int(new_cap):
+            reason_cap = "equity keeps the day small" if limits.get("style") == "equity" else "this bar already opened enough names"
+            rejected.append({"symbol": symbol, "action": action, "reason": reason_cap})
             continue
         try:
             weight = float(item.get("weight") or 0)
@@ -176,7 +185,7 @@ def apply_rails(raw: List[dict], ledger: dict, limits: dict) -> tuple:
     return accepted, rejected
 
 
-def apply_fills(ledger: dict, accepted: List[dict], prices: Dict[str, float]) -> dict:
+def apply_fills(ledger: dict, accepted: List[dict], prices: Dict[str, float], bar: Optional[str] = None) -> dict:
     """Mark the shadow book at the finished bar. This cash never reaches a broker."""
     positions = {item["symbol"]: dict(item) for item in ledger.get("positions") or []}
     cash = float(ledger.get("cash") or 0)
@@ -200,10 +209,14 @@ def apply_fills(ledger: dict, accepted: List[dict], prices: Dict[str, float]) ->
         if qty <= 0 or spend <= 0:
             continue
         cash -= spend
+        opened = {"symbol": symbol, "qty": qty, "entry": price}
+        if bar:
+            opened["opened_bar"] = bar
         if order["action"] == "sell":
-            positions[symbol] = {"symbol": symbol, "side": "short", "qty": qty, "entry": price}
+            opened["side"] = "short"
         else:
-            positions[symbol] = {"symbol": symbol, "side": "long", "qty": qty, "entry": price}
+            opened["side"] = "long"
+        positions[symbol] = opened
     equity = cash + _marked(positions, prices)
     return {"cash": cash, "equity": equity, "positions": list(positions.values())}
 
@@ -231,6 +244,11 @@ def start_shadow(owner, market_data: Dict[str, Any], account) -> None:
         return
     if getattr(owner, "_shadow_bar", None) == sheet["bar"]:
         return
+    if _bar_already_journaled(getattr(owner, "bot_name", None), sheet["bar"]):
+        owner._shadow_bar = sheet["bar"]
+        return
+    limits = dict(limits)
+    limits["bar"] = sheet["bar"]
     owner._shadow_running = True
     owner._shadow_bar = sheet["bar"]
     threading.Thread(
@@ -255,7 +273,7 @@ def _decide_once(owner, sheet: dict, limits: dict) -> None:
     reply = ask_model(sheet)
     accepted, rejected = apply_rails(reply.get("decisions") or [], ledger, limits)
     prices = {item["symbol"]: item["last"] for item in sheet["names"]}
-    filled = apply_fills(ledger, accepted, prices) if accepted else ledger
+    filled = apply_fills(ledger, accepted, prices, sheet.get("bar")) if accepted else ledger
     updated = mark_ledger(filled, prices)
     owner._shadow_ledger = updated
     journal = {
@@ -283,6 +301,27 @@ def _decide_once(owner, sheet: dict, limits: dict) -> None:
         len(rejected),
         reply.get("note"),
     )
+
+
+def _bar_already_journaled(bot_name: Optional[str], bar: Optional[str]) -> bool:
+    """A restart must not trade the same finished bar a second time."""
+    url = os.environ.get("DATABASE_URL", "").strip()
+    if not url or not bot_name or not bar:
+        return False
+    try:
+        import psycopg2
+        conn = psycopg2.connect(url)
+        try:
+            cursor = conn.cursor()
+            cursor.execute(
+                "SELECT 1 FROM shadow_decisions WHERE bot_name = %s AND bar_time = %s",
+                (bot_name, bar),
+            )
+            return cursor.fetchone() is not None
+        finally:
+            conn.close()
+    except Exception:
+        return False
 
 
 def load_ledger(bot_name: Optional[str], account_equity: float, starting_equity: Optional[float]) -> dict:
@@ -414,8 +453,10 @@ def _instructions(sheet: dict) -> str:
         )
     else:
         pace = (
-            "You choose how often to trade. You may enter and exit several names "
-            "on this bar, or you may stay flat for days. No chart pattern is required. "
+            "You choose how often to trade. Most 15-minute bars you change nothing. "
+            "A new name has to be worth the fill cost: about 60 bp on Coinbase and "
+            "40 bp on Kraken, each way. You hold a name for at least an hour unless "
+            "the daily trend has turned. You do not scalp. "
             "change_5 and change_20 are the daily trend, in percent. "
             "change_pct is only the latest 15-minute bar. range_pos is where the last "
             "price sits between the 20-day low and high, from 0 to 1."
@@ -502,6 +543,21 @@ def _move(frame, bars: int) -> Optional[float]:
     if now is None or then <= 0:
         return None
     return round((now - then) / then * 100, 2)
+
+
+def _held_too_short(held: dict, limits: dict) -> bool:
+    min_bars = int(limits.get("min_hold_bars") or 0)
+    opened = held.get("opened_bar")
+    bar = limits.get("bar")
+    if min_bars <= 0 or not opened or not bar:
+        return False
+    try:
+        start = datetime.fromisoformat(str(opened).replace("Z", ""))
+        now = datetime.fromisoformat(str(bar).replace("Z", ""))
+    except ValueError:
+        return str(opened) == str(bar)
+    minutes = 15 if limits.get("style") == "crypto" else 24 * 60
+    return (now - start).total_seconds() < min_bars * minutes * 60
 
 
 def _close(frame) -> Optional[float]:

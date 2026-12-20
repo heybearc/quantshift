@@ -32,6 +32,8 @@ export async function GET() {
         noSqueeze: report.no_squeeze || 0,
         noPivot: report.no_pivot || 0,
         alreadyOpen: report.already_open || 0,
+        noWashout: report.no_washout || 0,
+        noBand: report.no_band || 0,
         passed: report.passed || 0,
         updated: report.updated || null,
         examples: Array.isArray(report.examples) ? report.examples.slice(0, 4) : [],

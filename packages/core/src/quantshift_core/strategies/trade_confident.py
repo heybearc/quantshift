@@ -154,6 +154,52 @@ def resolve_frames(market_data: pd.DataFrame) -> Tuple[Optional[pd.DataFrame], O
     return daily, entry
 
 
+def quiet_washout(market_data: pd.DataFrame, shorts_enabled: bool) -> dict:
+    """Why this hour did not open a washout. Does not change the gates."""
+    daily, entry = resolve_frames(market_data)
+    if daily is None or entry is None:
+        return {"washout": False, "washout_reason": "hourly bar is not finished"}
+    zone = trades_in_favor(daily)
+    bar = reversal_bar(entry)
+    support, resistance = last_pivots(entry)
+    room = average_true_range(entry)
+    if zone is None or room is None:
+        return {"washout": False, "washout_reason": "daily zone is not ready"}
+    data = _columns(entry)
+    if data is None:
+        return {"washout": False, "washout_reason": "hourly bar is not finished"}
+    low = float(data["low"].iloc[-1])
+    high = float(data["high"].iloc[-1])
+    long_ready = (
+        zone < 20
+        and bar == 1
+        and support is not None
+        and low <= support + room
+        and high >= support - room
+        and trend_agrees(daily, "long")
+        and not whale_contradicts(daily, "long")
+    )
+    short_ready = (
+        shorts_enabled
+        and zone > 80
+        and bar == -1
+        and resistance is not None
+        and low <= resistance + room
+        and high >= resistance - room
+        and trend_agrees(daily, "short")
+        and not whale_contradicts(daily, "short")
+    )
+    if long_ready or short_ready:
+        return {"washout": True, "washout_reason": "washout reversal at a pivot"}
+    if zone >= 20 and not (shorts_enabled and zone > 80):
+        reason = "daily money flow is not in the washout zone"
+    elif bar == 0:
+        reason = "hourly bar did not reverse"
+    else:
+        reason = "price did not tag the pivot with the trend"
+    return {"washout": False, "washout_reason": reason}
+
+
 def quiet_hour_gates(market_data: pd.DataFrame, shorts_enabled: bool) -> dict:
     """Why this hour did not open a volatility break. Does not change the gates."""
     daily, entry = resolve_frames(market_data)

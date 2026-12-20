@@ -239,8 +239,12 @@ class StrategyOrchestrator:
                 "pivot": None,
                 "reason": "position already open",
             }
-        from .strategies.trade_confident import quiet_hour_gates
-        gate = quiet_hour_gates(data, bool(strategy.config.get("enable_shorts", False)))
+        from .strategies.trade_confident import quiet_hour_gates, quiet_washout
+        from .strategies.band_snap import quiet_band
+        shorts = bool(strategy.config.get("enable_shorts", False))
+        gate = quiet_hour_gates(data, shorts)
+        gate.update(quiet_washout(data, shorts))
+        gate.update(quiet_band(data, shorts))
         return {"symbol": symbol, **gate}
 
     def _publish_quiet_hour(self, notes: List[dict]) -> None:
@@ -254,6 +258,8 @@ class StrategyOrchestrator:
             "no_squeeze": failed("squeeze"),
             "no_pivot": failed("pivot"),
             "already_open": sum(1 for note in notes if note.get("reason") == "position already open"),
+            "no_washout": sum(1 for note in notes if note.get("washout") is False),
+            "no_band": sum(1 for note in notes if note.get("band") is False),
             "passed": sum(
                 1 for note in notes
                 if note.get("finished_hour") and note.get("squeeze") and note.get("pivot")
@@ -269,6 +275,8 @@ class StrategyOrchestrator:
             no_squeeze=report["no_squeeze"],
             no_pivot=report["no_pivot"],
             already_open=report["already_open"],
+            no_washout=report["no_washout"],
+            no_band=report["no_band"],
             passed=report["passed"],
         )
         client = getattr(self, "redis_client", None)
