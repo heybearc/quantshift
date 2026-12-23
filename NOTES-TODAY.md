@@ -21,17 +21,20 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - v1 parked 2026-12-23. Apex `https://quantshift.io/labs` serves v2. LIVE CT210, STANDBY CT209. CT100/101/137/138 powered off. Database and GitHub repo kept.
 - Browser check on apex Labs: Reset returned `$10000.00`; Replay finished at event 10/10 and `$9998.97`. `/labs/research`, `/governance`, and `/command` returned HTTP 200.
 - Watchdog will not restart qs-* hosts. Prometheus no longer scrapes parked v1. Uptime Kuma pings for CT100/137/138 are paused. Public `quantshift.io` monitor stayed active.
-- MCP `quantshift` still maps to parked CT137/CT138. Do not run `deploy_to_standby quantshift` until a v2 deploy path exists.
+- MCP `quantshift` now maps BLUE CT209 `10.92.3.104` and GREEN CT210 `10.92.3.105`. Health path `/labs`. Hosts clone `/opt/quantshift` on `feature/v2-offline`.
+- 2026-12-23: CT209 and CT210 upgraded to Ubuntu 26.04.1 LTS, Node 26.15.1, npm 11.21.3, PM2 7.1.4, git 2.53.0. Unattended-upgrades enabled. Snapshots `v2-pre-os-upgrade-20261223` remain. Apex, blue, and green `/labs` returned HTTP 200 after the upgrade. Next.js remains 14.2.35.
 
 ### Decisions to Promote
 - Promoted: D-QS-038. QuantShift is pre-production. v2 stays offline on `feature/v2-offline`.
 - Promoted: D-QS-039. Freeze v1 as `v1-final` and `archive/v1`. Keep the GitHub repo.
 - Promoted: D-QS-040. v2 test site is `https://v2.quantshift.io` on CT209/CT210. Apex stays v1.
 - Promoted: D-QS-041. Park v1 and serve `quantshift.io` from v2.
+- Promoted: D-QS-042. v2 hosts run latest stable Ubuntu LTS and Node LTS.
 
 ### Blockers / Risks
-- v2 QS-00 through QS-04 are local and uncommitted on `feature/v2-offline`. `.no-auto-deploy` is set. Do not deploy to v1 STANDBY.
-- MCP `quantshift` still maps to parked CT137/CT138. Do not run `deploy_to_standby quantshift`.
+- v2 QS-00 through QS-04 are on `feature/v2-offline` at `9986a3a`. CT209/CT210 clone `/opt/quantshift` and serve `/opt/quantshift/v2/apps/web`.
+- App packages are still on Next.js 14.2.35. Latest stable Next.js LTS is 16.5.3 and still needs a tested upgrade.
+- STANDBY deploy pulls `feature/v2-offline`. Do not pull v1 `main` onto CT209/CT210.
 - Do not start live capital.
 - Domain is in the post-transfer lock (`clientTransferProhibited`, `transferPeriod`).
 - Do not run the Level B archive script; it archives the whole GitHub repo.

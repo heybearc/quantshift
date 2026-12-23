@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-042: v2 hosts run latest stable Ubuntu LTS and Node LTS
+- **Decision:** CT209 and CT210 run the latest stable Ubuntu LTS and Node LTS. Current versions are Ubuntu 26.04.1 LTS and Node 26.15.1. Stay on stable LTS releases, not interim Ubuntu or Node Current.
+- **Why:** The owner required latest stable OS and runtime on the v2 hosts.
+- **When:** 2026-12-23
+- **Do not:** Stay on Ubuntu 24.04 or Node 20. Do not move to Ubuntu 26.10 or Node 27.
+
 ## D-QS-041: Park v1 and serve quantshift.io from v2
 - **Decision:** Park v1 and point `quantshift.io`, `www`, `blue`, `green`, and `api` at the v2 hosts. LIVE is CT210 `v2-quantshift-green` (`10.92.3.105`). STANDBY is CT209 `v2-quantshift-blue` (`10.92.3.104`). Power off CT100, CT101, CT137, and CT138. Keep the GitHub repo, the `quantshift` database, snapshots, and PBS archives. Do not GitHub-archive `heybearc/quantshift`.
 - **Why:** Backup gates passed, and the owner chose park plus apex cutover.

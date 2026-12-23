@@ -2,17 +2,18 @@
 
 **Last updated:** 2026-12-23
 **Current branch:** main
-**Working on:** v1 is parked; quantshift.io now serves v2
+**Working on:** v1 is parked; quantshift.io now serves v2 on Ubuntu 26.04 LTS
 
 ---
 
 ## Current Task
-**QuantShift v2, simulation only.** D-QS-041: v1 is parked and `quantshift.io` serves v2 on CT209/CT210. QS-00 through QS-04 are implemented on `feature/v2-offline` in `/Users/cory/Projects/quantshift-v2` and are not committed. Do not start live capital. Do not start CT101. Do not deploy v1 `main` onto the v2 hosts.
+**QuantShift v2, simulation only.** D-QS-041: v1 is parked and `quantshift.io` serves v2 on CT209/CT210. QS-00 through QS-04 are on `feature/v2-offline` at `9986a3a`. Hosts pull that branch into `/opt/quantshift`. Do not start live capital. Do not start CT101. Do not deploy v1 `main` onto the v2 hosts.
 
 ### What I'm doing right now
-v1 is parked: CT100/101/137/138 are off. `https://quantshift.io/labs` serves v2. LIVE is CT210, STANDBY is CT209. GitHub repo, database `quantshift`, snapshots, and PBS archives are kept.
+v1 is parked: CT100/101/137/138 are off. `https://quantshift.io/labs` serves v2. LIVE is CT210, STANDBY is CT209. Both hosts run Ubuntu 26.04.1 LTS and Node 26.15.1. GitHub repo, database `quantshift`, snapshots, and PBS archives are kept.
 
 ### Recent completions
+- ✅ 2026-12-23: CT209 and CT210 upgraded to Ubuntu 26.04.1 LTS, Node 26.15.1, npm 11.21.3, and PM2 7.1.4. `/labs` returned HTTP 200 on apex, blue, and green.
 - ✅ 2026-12-23: Parked v1 and pointed `quantshift.io` at v2. CT100/101/137/138 are off.
 - ✅ 2026-12-23: v1 backup gates passed. Dump, snapshots, PBS archives, private env copies, and restore drill are in the private recovery folder.
 - ✅ 2026-12-23: Live v2 test site at `https://v2.quantshift.io` on dedicated CT209/CT210. Apex later moved to v2 under D-QS-041.
@@ -24,19 +25,21 @@ v1 is parked: CT100/101/137/138 are off. `https://quantshift.io/labs` serves v2.
 
 ### Next steps
 1. Continue QS-05 on the v2 worktree. Stay simulation-only.
-2. Commit the v2 tree on `feature/v2-offline` only when asked.
-3. Remap MCP `quantshift` to CT209/CT210 only after a real v2 deploy path exists. Do not deploy v1 `main` onto those hosts.
-4. Level C deletion of parked v1 containers and the old database waits for a later decision.
+2. Verify releases on STANDBY with `deploy_to_standby quantshift` after pushing `feature/v2-offline`.
+3. Upgrade app packages to latest stable, including Next.js 16.5.3, with testing.
+4. Do not deploy v1 `main` onto CT209/CT210.
+5. Level C deletion of parked v1 containers and the old database waits for a later decision.
 
 ## Known Issues
-- undeployed work on branch `feature/v2-offline` — v2 tree is uncommitted. Live hosts were rsynced onto CT209/CT210.
-- MCP `quantshift` still maps to parked CT137/CT138. Do not run `deploy_to_standby quantshift`.
+- v2 hosts CT209/CT210 run `/opt/quantshift` at `feature/v2-offline` `9986a3a` on Ubuntu 26.04.1 LTS and Node 26.15.1.
+- Next.js is still 14.2.35. Latest stable Next.js LTS is 16.5.3.
+- Homelab-blue-green MCP reports LIVE GREEN CT210 and STANDBY BLUE CT209 healthy.
 - v1 containers are powered off, not deleted.
 - Domain is in the post-transfer lock (`clientTransferProhibited`, `transferPeriod`).
 
 ## Exact Next Command
 ```bash
-# Continue QS-05 on /Users/cory/Projects/quantshift-v2 (feature/v2-offline). Stay simulation-only. Do not start live capital. Do not deploy_to_standby quantshift.
+# Continue QS-05 on /Users/cory/Projects/quantshift-v2 (feature/v2-offline). Stay simulation-only. Do not start live capital. Do not deploy v1 main onto CT209/CT210.
 ```
 
 ## Feedback

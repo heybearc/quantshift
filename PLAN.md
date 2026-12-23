@@ -1,12 +1,13 @@
 # QuantShift Production Roadmap
 
 **Last Updated:** 2026-12-23
-**Current Status:** QuantShift is pre-production (D-QS-038). v1 is parked (D-QS-041). `quantshift.io` serves v2 on CT209/CT210. QS-00 through QS-04 are live. The v2 tree is uncommitted. No live money.
+**Current Status:** QuantShift is pre-production (D-QS-038). v1 is parked (D-QS-041). `quantshift.io` serves v2 on CT209/CT210. Hosts run Ubuntu 26.04.1 LTS and Node 26.15.1 (D-QS-042). QS-00 through QS-04 are on `feature/v2-offline` at `9986a3a`. No live money.
 
 ## Backlog
-- v1 is parked and apex serves v2. Remaining: remap MCP after a v2 deploy path exists; Level C deletion later.
+- v1 is parked and apex serves v2. MCP maps CT209/CT210. Remaining: Level C deletion later.
 - QS-05 experiments through QS-08 operational readiness. QS-09 live capital stays out of scope.
-- undeployed work on branch `feature/v2-offline`. Do not point it at v1 STANDBY.
+- Next.js is still 14.2.35. Latest stable Next.js LTS is 16.5.3 and needs a tested upgrade.
+- Do not deploy v1 `main` onto CT209/CT210.
 
 ---
 
@@ -1215,6 +1216,7 @@ Phase 1.5.10 does not start until the paper window passes.
 
 ## ✅ Recently Completed (Last 30 Days)
 
+- [x] CT209 and CT210 upgraded to Ubuntu 26.04.1 LTS and Node 26.15.1. `/labs` returned HTTP 200. Date: 2026-12-23
 - [x] v1 parked and `quantshift.io` serves v2 on CT209/CT210. LIVE is CT210. Date: 2026-12-23
 - [x] v2 live test site at `https://v2.quantshift.io` on CT209/CT210. Apex later moved to v2. Date: 2026-12-23
 - [x] v1 frozen as tag `v1-final` (`9fa1103`) and branch `archive/v1` (`4c8f0de`). Date: 2026-12-23
