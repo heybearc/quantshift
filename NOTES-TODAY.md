@@ -1,28 +1,27 @@
 ---
-date: 2026-12-22
+date: 2026-12-23
 purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 ---
 
 ## Today
 
 ### Focus
-- Paper window opened 2026-12-18. Score house expectancy after costs. Finish the quantshift.io registrar transfer if it is still pending.
+- Paper window opened 2026-12-18. Score house expectancy after costs.
 
 ### Discoveries / Notes
 - v1.24.1 is LIVE on green (`9fa1103`). Blue is synced. CT100 is on `9fa1103`.
-- AI equity heartbeat stays fresh after the close while the book waits for the next daily bar.
-- `quantshift.io` DNS is Active on Cloudflare Cloudigan Lab. Nameservers are `kami.ns.cloudflare.com` and `major.ns.cloudflare.com`.
-- Registry status is `pendingTransfer`. Cloudflare Registrar lists `quantshift.io` as `transfer_pending`.
+- `quantshift.io` is fully on Cloudflare Cloudigan Lab. Zone is Active. Registrar is Cloudflare, Inc. Registration status is `active`, locked, auto-renew on, expiry 2028-01-26.
+- Transfer completed 2026-12-22. Nameservers remain `kami.ns.cloudflare.com` and `major.ns.cloudflare.com`.
+- LIVE `https://quantshift.io/login`, `www`, `blue`, and `green` returned HTTP 200.
 
 ### Decisions to Promote
-- 
+- Promoted: D-QS-038. QuantShift is pre-production. v2 stays offline on `feature/v2-offline`.
 
 ### Blockers / Risks
-- The house window still needs scored closes. Do not count AI closes toward the house gate.
+- v2 QS-00 through QS-03 are local and uncommitted on `feature/v2-offline`. `.no-auto-deploy` is set. Do not deploy to v1 STANDBY.
 - Do not start live capital.
-- Approve the Namecheap transfer-out if it is still waiting.
+- Domain is in the post-transfer lock (`clientTransferProhibited`, `transferPeriod`).
 
 ### Links / Commands
 - LIVE: `https://quantshift.io`
-- STANDBY: `https://blue.quantshift.io`
-- Transfer: `https://dash.cloudflare.com/?to=/:account/registrar/transfer` 
+- STANDBY: `https://blue.quantshift.io` 

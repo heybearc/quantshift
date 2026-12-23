@@ -1,7 +1,11 @@
 # QuantShift Production Roadmap
 
-**Last Updated:** 2026-12-22
-**Current Status:** The paper window restarted on 2026-12-18 and is scored on expectancy after costs, profit factor, and drawdown. Win rate is diagnostic. LIVE is green on `9fa1103` (v1.24.1). STANDBY is blue on the same commit. CT100 is on `9fa1103`. CT101 stays stopped. No live money. Kraken stays in simulation. `quantshift.io` DNS is on Cloudflare. The registrar transfer from Namecheap is pending.
+**Last Updated:** 2026-12-23
+**Current Status:** QuantShift is pre-production (D-QS-038). v2 QS-00 through QS-03 are done locally on `feature/v2-offline` and are not deployed. The 2026-12-18 house paper window is historical and is not a v2 gate. v1 notes still record green/blue/CT100 on `9fa1103`. CT101 stays stopped. No live money. Kraken stays in simulation.
+
+## Backlog
+- QS-04 research loop through QS-08 operational readiness. QS-09 live capital stays out of scope.
+- undeployed work on branch `feature/v2-offline`. Do not point it at v1 STANDBY.
 
 ---
 
@@ -1165,7 +1169,7 @@ Only items that are still open. Completed phases above stay as history. Duplicat
 ### Now — through the paper window
 - [ ] Score the 2026-12-18 paper window. Live capital waits on that score.
 - [ ] The AI house book trades its own paper beside the rule books. It does not spend house cash or send broker orders. Equity is capped at two new names a day and decides after the close. Crypto opens at most two names a bar and holds at least an hour (D-QS-037). v1.24.1 is LIVE on green (`9fa1103`). Blue is synced. The fallback after a scored journal is `grok-4.7` (D-QS-033, D-QS-036).
-- [ ] Finish the `quantshift.io` registrar transfer from Namecheap to Cloudflare. DNS is already Active on Cloudigan Lab.
+- [x] `quantshift.io` registrar transfer from Namecheap to Cloudflare completed. DNS and registrar are on Cloudigan Lab. Date: 2026-12-22
 - [ ] Equity new buys stay blocked while leverage is above the cash cap.
 
 ### After four clean weeks
@@ -1209,6 +1213,7 @@ Phase 1.5.10 does not start until the paper window passes.
 
 ## ✅ Recently Completed (Last 30 Days)
 
+- [x] `quantshift.io` registrar transfer completed. Registry shows Cloudflare, Inc. DNS zone is Active on Cloudigan Lab. Date: 2026-12-22
 - [x] `quantshift.io` DNS is Active on Cloudflare Cloudigan Lab. Registrar transfer from Namecheap is pending. Date: 2026-12-21
 - [x] v1.24.1 live on green (`9fa1103`). Slower AI crypto rails, after-close equity decision, quiet-hour reasons, and AI equity heartbeat. Blue synced. Date: 2026-12-20
 - [x] v1.24.0 live on blue (`14cbd9c`). AI house book sits beside the rule books. Green synced. Next-pass rails on STANDBY (`ab4183a`). Date: 2026-12-20

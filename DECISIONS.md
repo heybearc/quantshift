@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-038: QuantShift is pre-production; rebuild v2 offline
+- **Decision:** QuantShift is pre-production. Build a clean v2 on `feature/v2-offline` in `/Users/cory/Projects/quantshift-v2`. Keep Labs, Governance, and Command, including the black-and-gold terminal and the 33 proposed routes. Current work is simulation only. Do not finish the legacy paper window as a v2 requirement, and do not deploy v2 onto the v1 STANDBY hosts.
+- **Why:** The old paper gate and screens are not the product. A recovery point exists before any v1 cleanup.
+- **When:** 2026-12-23
+- **Do not:** Start live capital. Commit or deploy the v2 tree from this checkpoint. Reset the dirty main checkout or the `.cloudy-work` submodule.
+
 ## D-QS-037: AI crypto holds through the fill cost, and equity decides after the close
 - **Decision:** Crypto AI opens at most two names on one 15-minute bar and holds a name for at least an hour unless the daily trend has turned. Equity AI judges the last finished daily bar after the close, including the weekend. A restart does not trade a bar that is already journaled.
 - **Why:** Coinbase and Kraken fill costs are 40–60 bp each way, so a 15-minute scalp loses after costs. The weekend equity cycle used to refresh only the regime, so Friday's finished bar never reached the model.
