@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-045: QS-06 governance stays scripted and simulation-only
+- **Decision:** QS-06 keeps an immutable component registry, candidate 184 report, version diff, independent validation, scoped approval, champion/challenger comparison, and rollback. Attractive sample metrics cannot grant shadow, paper, live, or Command access. Approvals bind to the exact artifact. A suspended champion pauses new exposure and cannot be replaced by a silent challenger.
+- **Why:** Eligibility is distinct from activation. A research actor cannot validate or approve its own work.
+- **When:** 2026-12-23
+- **Do not:** Enable live capital, treat a challenger lead as suitability, or deploy this slice from the v2 worktree while `.no-auto-deploy` is set.
+
 ## D-QS-044: QS-05 experiment slate stays scripted and simulation-only
 - **Decision:** QS-05 runs six equal-start $10,000 Coinbase books, a separate $120 Moonshot, and scripted Arena adapters. Market ingestion is read-only fixture data. The prospective pilot freezes the protocol before enrollment and keeps the holdout closed. Ranking cannot confer Command authority.
 - **Why:** The first experiment slate has to keep ledgers, protocols, and provider costs separate.

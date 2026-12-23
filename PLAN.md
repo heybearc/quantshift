@@ -1,12 +1,13 @@
 # QuantShift Production Roadmap
 
 **Last Updated:** 2026-12-23
-**Current Status:** QuantShift is pre-production (D-QS-038). v1 is parked (D-QS-041). `quantshift.io` serves v2 on CT209/CT210. Hosts run Ubuntu 26.04.1 LTS and Node 26.15.1 (D-QS-042). Labs runs Next.js 16.5.3 (D-QS-043). Hosted `feature/v2-offline` remains `58cf89b`. QS-05 is done locally and uncommitted. No live money.
+**Current Status:** QuantShift is pre-production (D-QS-038). v1 is parked (D-QS-041). `quantshift.io` serves v2 on CT209/CT210. Hosts run Ubuntu 26.04.1 LTS and Node 26.15.1 (D-QS-042). Labs runs Next.js 16.5.3 (D-QS-043). Hosted `feature/v2-offline` remains `58cf89b`. QS-06 is done locally and uncommitted. No live money.
 
 ## Backlog
 - v1 is parked and apex serves v2. MCP maps CT209/CT210. Remaining: Level C deletion later.
 - [x] QS-05 experiments: six equal-start books, Moonshot, scripted Arena, read-only ingestion, frozen 30-day pilot. Local only. Date: 2026-12-23
-- QS-06 governance through QS-08 operational readiness. QS-09 live capital stays out of scope.
+- [x] QS-06 governance: registry, candidate 184, independent validation, scoped approval, champion/challenger, rollback. Local only. Date: 2026-12-23
+- QS-07 Command through QS-08 operational readiness. QS-09 live capital stays out of scope.
 - [x] Labs upgraded to Next.js 16.5.3, React 19.3.1, and Tailwind 4.3.5 on CT209/CT210. Date: 2026-12-23
 - Do not deploy v1 `main` onto CT209/CT210.
 
