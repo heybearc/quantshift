@@ -2,35 +2,39 @@
 
 **Last updated:** 2026-12-23
 **Current branch:** main
-**Working on:** QuantShift v2 offline rebuild — QS-00 through QS-03 done locally
+**Working on:** QuantShift v2 live test site is up; v1 retirement backups are next
 
 ---
 
 ## Current Task
-**QuantShift v2, simulation only.** Owner decision D-QS-038: pre-production clean rebuild. QS-00 through QS-03 are implemented locally on `feature/v2-offline` in `/Users/cory/Projects/quantshift-v2` and are not committed. The original `main` checkout stays dirty only in the context files this checkpoint commits. Do not start live capital. Do not start CT101. Do not deploy v2 to the v1 blue/green hosts.
+**QuantShift v2, simulation only.** D-QS-038 through D-QS-040: freeze v1, host v2 on dedicated containers, keep `quantshift.io` on v1 LIVE. QS-00 through QS-04 are implemented on `feature/v2-offline` in `/Users/cory/Projects/quantshift-v2` and are not committed. The v2 Labs UI is live at `https://v2.quantshift.io`. Do not start live capital. Do not start CT101. Do not deploy v2 to the v1 blue/green hosts.
 
 ### What I'm doing right now
-v2 worktree is `feature/v2-offline` with `.no-auto-deploy`. Offline pytest passed 26 tests. Labs terminal was verified at `http://127.0.0.1:3012/labs`. v1 notes still say LIVE green and STANDBY blue are on `9fa1103`; that host state was not rechecked during the rebuild.
+v1 is frozen: tag `v1-final` at `9fa1103`, branch `archive/v1` at `4c8f0de`, both on origin. v2 test hosts are CT209 `v2-quantshift-blue` (`10.92.3.104`) and CT210 `v2-quantshift-green` (`10.92.3.105`). NPM proxies `v2.quantshift.io` to blue `:3001`. LIVE `https://quantshift.io` still serves v1. Next gate is v1 backups before park/offboard.
 
 ### Recent completions
+- ✅ 2026-12-23: Live v2 test site at `https://v2.quantshift.io` on dedicated CT209/CT210. Apex stays v1.
+- ✅ 2026-12-23: Pushed `v1-final` (`9fa1103`) and `archive/v1` (`4c8f0de`).
 - ✅ 2026-12-23: Recovery point at `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. v2 worktree created from `a4a0694`.
-- ✅ 2026-12-23: Offline simulator, journal, evaluator, and Labs terminal for the accounting fixture.
+- ✅ 2026-12-23: Offline simulator, journal, evaluator, Labs terminal, and QS-04 research loop.
 - ✅ 2026-12-22: `quantshift.io` registrar transfer completed. Registry shows Cloudflare, Inc.
 
 ### Next steps
-1. In a new chat, continue QS-04 on the v2 worktree: research charter, frozen Architect versus adaptive Autonomous, budgets, and invalid replies. Stay local and simulation-only.
-2. Commit the v2 tree on `feature/v2-offline` only when that next slice is ready. Do not deploy it to v1 STANDBY.
-3. Leave the running v1 paper processes alone until a separate retirement decision.
+1. Finish v1 retirement backups: Postgres dump, CT snapshots, private env copies, and a restore drill. Do not park v1 until those exist.
+2. After backups, park/offboard v1 and scrub leftover references. Do not run the Level B archive script that archives the GitHub repo.
+3. Continue QS-05 on the v2 worktree after the backup gate. Stay simulation-only.
+4. Commit the v2 tree on `feature/v2-offline` only when asked. Do not deploy it to v1 STANDBY.
 
 ## Known Issues
-- undeployed work on branch `feature/v2-offline` — local only, `.no-auto-deploy` set, v1 STANDBY is not a v2 target.
+- undeployed work on branch `feature/v2-offline` — v2 tree is uncommitted; `.no-auto-deploy` is set; v1 STANDBY is not a v2 target. The live test site was rsynced onto CT209/CT210.
+- v1 DB, credentials, CT snapshots, and scheduler backups are still outstanding.
 - CT101 is not a spare that can take the books.
 - Live Kraken has order identity and no strategy cycle. Both Kraken books stay `simulation_mode: true`.
 - Domain is in the post-transfer lock (`clientTransferProhibited`, `transferPeriod`).
 
 ## Exact Next Command
 ```bash
-# New chat. Open /Users/cory/Projects/quantshift-v2 on feature/v2-offline. Continue QS-04. Do not commit, push, or deploy in that turn unless asked. Do not start live capital.
+# Finish v1 backups (pg_dump, CT snapshots, private env copies, restore drill). Keep https://v2.quantshift.io as the v2 test URL and https://quantshift.io on v1. Do not start live capital. Do not park v1 yet.
 ```
 
 ## Feedback

@@ -6,6 +6,18 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-040: v2 test site stays off v1 LIVE
+- **Decision:** Host the v2 simulation UI at `https://v2.quantshift.io` on CT209 `v2-quantshift-blue` (`10.92.3.104`) and CT210 `v2-quantshift-green` (`10.92.3.105`). Leave `quantshift.io` on v1 LIVE. Do not deploy v2 onto CT137, CT138, or CT100.
+- **Why:** The owner wants a live test URL without cutting over the public v1 site.
+- **When:** 2026-12-23
+- **Do not:** Switch HAProxy or apex DNS to v2. Do not start live capital.
+
+## D-QS-039: Freeze v1 with a tag and archive branch
+- **Decision:** Keep v1 history as annotated tag `v1-final` at LIVE `9fa1103` and branch `archive/v1` at `main` `4c8f0de`. Keep `heybearc/quantshift`. Do not GitHub-archive or fork the repo.
+- **Why:** v2 still needs this repository. A tag plus archive branch preserves v1 without a second remote.
+- **When:** 2026-12-23
+- **Do not:** Run the Level B archive script that archives the whole GitHub repo.
+
 ## D-QS-038: QuantShift is pre-production; rebuild v2 offline
 - **Decision:** QuantShift is pre-production. Build a clean v2 on `feature/v2-offline` in `/Users/cory/Projects/quantshift-v2`. Keep Labs, Governance, and Command, including the black-and-gold terminal and the 33 proposed routes. Current work is simulation only. Do not finish the legacy paper window as a v2 requirement, and do not deploy v2 onto the v1 STANDBY hosts.
 - **Why:** The old paper gate and screens are not the product. A recovery point exists before any v1 cleanup.

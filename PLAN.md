@@ -1,10 +1,11 @@
 # QuantShift Production Roadmap
 
 **Last Updated:** 2026-12-23
-**Current Status:** QuantShift is pre-production (D-QS-038). v2 QS-00 through QS-03 are done locally on `feature/v2-offline` and are not deployed. The 2026-12-18 house paper window is historical and is not a v2 gate. v1 notes still record green/blue/CT100 on `9fa1103`. CT101 stays stopped. No live money. Kraken stays in simulation.
+**Current Status:** QuantShift is pre-production (D-QS-038). v1 is frozen at `v1-final` / `archive/v1` (D-QS-039). v2 QS-00 through QS-04 run on dedicated hosts at `https://v2.quantshift.io` (D-QS-040). `quantshift.io` stays v1 LIVE. The v2 tree is uncommitted. CT101 stays stopped. No live money. Kraken stays in simulation.
 
 ## Backlog
-- QS-04 research loop through QS-08 operational readiness. QS-09 live capital stays out of scope.
+- Finish v1 retirement backups, then park/offboard v1 and scrub leftover references.
+- QS-05 experiments through QS-08 operational readiness. QS-09 live capital stays out of scope.
 - undeployed work on branch `feature/v2-offline`. Do not point it at v1 STANDBY.
 
 ---
@@ -1213,6 +1214,8 @@ Phase 1.5.10 does not start until the paper window passes.
 
 ## ✅ Recently Completed (Last 30 Days)
 
+- [x] v2 live test site at `https://v2.quantshift.io` on CT209/CT210. Apex stays v1. Date: 2026-12-23
+- [x] v1 frozen as tag `v1-final` (`9fa1103`) and branch `archive/v1` (`4c8f0de`). Date: 2026-12-23
 - [x] `quantshift.io` registrar transfer completed. Registry shows Cloudflare, Inc. DNS zone is Active on Cloudigan Lab. Date: 2026-12-22
 - [x] `quantshift.io` DNS is Active on Cloudflare Cloudigan Lab. Registrar transfer from Namecheap is pending. Date: 2026-12-21
 - [x] v1.24.1 live on green (`9fa1103`). Slower AI crypto rails, after-close equity decision, quiet-hour reasons, and AI equity heartbeat. Blue synced. Date: 2026-12-20
