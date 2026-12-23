@@ -2,17 +2,18 @@
 
 **Last updated:** 2026-12-23
 **Current branch:** main
-**Working on:** v1 is parked; quantshift.io now serves v2 on the current stable stack
+**Working on:** QS-05 is done locally on the v2 worktree; next is QS-06 governance
 
 ---
 
 ## Current Task
-**QuantShift v2, simulation only.** D-QS-041: v1 is parked and `quantshift.io` serves v2 on CT209/CT210. QS-00 through QS-04 plus the Labs stack upgrade are on `feature/v2-offline` at `58cf89b`. Hosts pull that branch into `/opt/quantshift`. Do not start live capital. Do not start CT101. Do not deploy v1 `main` onto the v2 hosts.
+**QuantShift v2, simulation only.** D-QS-041: v1 is parked and `quantshift.io` serves v2 on CT209/CT210. Hosted Labs remain `feature/v2-offline` at `58cf89b` (QS-00 through QS-04 plus the Labs stack upgrade). QS-05 is implemented locally on `/Users/cory/Projects/quantshift-v2` and is uncommitted. Hosts pull that branch into `/opt/quantshift`. Do not start live capital. Do not start CT101. Do not deploy v1 `main` onto the v2 hosts.
 
 ### What I'm doing right now
-v1 is parked: CT100/101/137/138 are off. `https://quantshift.io/labs` serves v2. LIVE is CT210, STANDBY is CT209. Both hosts run Ubuntu 26.04.1 LTS, Node 26.15.1, Next.js 16.5.3, React 19.3.1, node_exporter 1.13.1, and Grafana Alloy 1.23.0. GitHub repo, database `quantshift`, snapshots, and PBS archives are kept.
+QS-05 experiments are verified locally: six equal-start books, Moonshot, scripted Arena, read-only ingestion, and a frozen 30-day pilot. Pytest 46 passed. Local Labs on port 3012 served Experiments, Moonshot, Arena, Compare, and Leaderboard. `.no-auto-deploy` is set, so QS-05 is not committed, pushed, or deployed. Next slice is QS-06 governance.
 
 ### Recent completions
+- ✅ 2026-12-23: QS-05 experiments done locally on `feature/v2-offline`. Six $10,000 books, separate $120 Moonshot, scripted Arena, T10–T16. Pytest 46 passed. Not committed or deployed.
 - ✅ 2026-12-23: CT209 and CT210 now serve Labs `58cf89b` on Next.js 16.5.3, React 19.3.1, and Tailwind 4.3.5. node_exporter and Alloy are active. Reset and Replay completed on LIVE.
 - ✅ 2026-12-23: CT209 and CT210 upgraded to Ubuntu 26.04.1 LTS, Node 26.15.1, npm 11.21.3, and PM2 7.1.4. `/labs` returned HTTP 200 on apex, blue, and green.
 - ✅ 2026-12-23: Parked v1 and pointed `quantshift.io` at v2. CT100/101/137/138 are off.
@@ -25,12 +26,13 @@ v1 is parked: CT100/101/137/138 are off. `https://quantshift.io/labs` serves v2.
 - ✅ 2026-12-22: `quantshift.io` registrar transfer completed. Registry shows Cloudflare, Inc.
 
 ### Next steps
-1. Continue QS-05 on the v2 worktree. Stay simulation-only.
-2. Verify releases on STANDBY with `deploy_to_standby quantshift` after pushing `feature/v2-offline`.
+1. Continue QS-06 governance on the v2 worktree. Stay simulation-only.
+2. QS-05 remains uncommitted on `/Users/cory/Projects/quantshift-v2`. `.no-auto-deploy` is set.
 3. Do not deploy v1 `main` onto CT209/CT210.
 4. Level C deletion of parked v1 containers and the old database waits for a later decision.
 
 ## Known Issues
+- undeployed work on branch `feature/v2-offline`: QS-05 is local and uncommitted on `/Users/cory/Projects/quantshift-v2`. Hosted STANDBY/LIVE still serve `58cf89b`.
 - v2 hosts CT209/CT210 run `/opt/quantshift` at `feature/v2-offline` `58cf89b` on Ubuntu 26.04.1 LTS, Node 26.15.1, and Next.js 16.5.3.
 - TypeScript stays on 6.0.3 because `eslint-config-next` 16.5.3 peers `typescript <6.1.0`.
 - Homelab-blue-green MCP reports LIVE GREEN CT210 and STANDBY BLUE CT209 healthy.
@@ -39,7 +41,7 @@ v1 is parked: CT100/101/137/138 are off. `https://quantshift.io/labs` serves v2.
 
 ## Exact Next Command
 ```bash
-# Continue QS-05 on /Users/cory/Projects/quantshift-v2 (feature/v2-offline). Stay simulation-only. Do not start live capital. Do not deploy v1 main onto CT209/CT210.
+# Continue QS-06 on /Users/cory/Projects/quantshift-v2 (feature/v2-offline). Stay simulation-only. Do not start live capital. Do not deploy v1 main onto CT209/CT210.
 ```
 
 ## Feedback

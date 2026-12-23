@@ -24,6 +24,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - MCP `quantshift` now maps BLUE CT209 `10.92.3.104` and GREEN CT210 `10.92.3.105`. Health path `/labs`. Hosts clone `/opt/quantshift` on `feature/v2-offline`.
 - 2026-12-23: CT209 and CT210 upgraded to Ubuntu 26.04.1 LTS, Node 26.15.1, npm 11.21.3, PM2 7.1.4, git 2.53.0. Unattended-upgrades enabled. Snapshots `v2-pre-os-upgrade-20261223` remain. Apex, blue, and green `/labs` returned HTTP 200 after the upgrade. Next.js remains 14.2.35.
 - 2026-12-23: CT209 and CT210 now run Labs `58cf89b` with Next.js 16.5.3, React 19.3.1, Tailwind 4.3.5, TypeScript 6.0.3, and ESLint 10.17.0. node_exporter 1.13.1 and Grafana Alloy 1.23.0 are active. Prometheus scrapes both hosts. Reset returned `$10000.00`; Replay finished at event 10/10 and `$9998.97`.
+- 2026-12-23: QS-05 experiments are done locally on `/Users/cory/Projects/quantshift-v2`. Six books: cash 0.00, classic -1.03, autonomous -1.03, house -5.50, architect -12.08, BTC -44.46. Moonshot kept win/loss/no-trade/zero/timeout. Arena gemini timeout stayed visible; grok after inference -1.83. Pytest 46 passed. Local Labs verified on port 3012. Uncommitted because `.no-auto-deploy`.
 
 ### Decisions to Promote
 - Promoted: D-QS-038. QuantShift is pre-production. v2 stays offline on `feature/v2-offline`.
@@ -32,9 +33,10 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - Promoted: D-QS-041. Park v1 and serve `quantshift.io` from v2.
 - Promoted: D-QS-042. v2 hosts run latest stable Ubuntu LTS and Node LTS.
 - Promoted: D-QS-043. v2 Labs runs current stable Next.js, React, and Tailwind.
+- Promoted: D-QS-044. QS-05 experiment slate stays scripted and simulation-only.
 
 ### Blockers / Risks
-- v2 QS-00 through QS-04 plus the Labs stack upgrade are on `feature/v2-offline` at `58cf89b`. CT209/CT210 clone `/opt/quantshift` and serve `/opt/quantshift/v2/apps/web`.
+- v2 QS-00 through QS-04 plus the Labs stack upgrade are hosted at `feature/v2-offline` `58cf89b`. QS-05 is local and uncommitted on the v2 worktree. CT209/CT210 clone `/opt/quantshift` and serve `/opt/quantshift/v2/apps/web`.
 - TypeScript stays on 6.0.3 because `eslint-config-next` 16.5.3 peers `typescript <6.1.0`. TypeScript 7.1.2 is current but not compatible with that lint config.
 - STANDBY deploy pulls `feature/v2-offline`. Do not pull v1 `main` onto CT209/CT210.
 - Do not start live capital.

@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-044: QS-05 experiment slate stays scripted and simulation-only
+- **Decision:** QS-05 runs six equal-start $10,000 Coinbase books, a separate $120 Moonshot, and scripted Arena adapters. Market ingestion is read-only fixture data. The prospective pilot freezes the protocol before enrollment and keeps the holdout closed. Ranking cannot confer Command authority.
+- **Why:** The first experiment slate has to keep ledgers, protocols, and provider costs separate.
+- **When:** 2026-12-23
+- **Do not:** Call a paid provider, mix Moonshot into the $10,000 rank, restart a Moonshot session, or treat a Classic comparison as proof of adaptation.
+
 ## D-QS-043: v2 Labs runs current stable Next.js, React, and Tailwind
 - **Decision:** CT209 and CT210 serve Labs from Next.js 16.5.3, React 19.3.1, and Tailwind CSS 4.3.5. TypeScript stays on 6.0.3 while `eslint-config-next` peers below 6.1. Host monitoring uses node_exporter 1.13.1 and Grafana Alloy 1.23.0.
 - **Why:** The owner required latest stable packages and components on the v2 hosts. Next.js 14 is end of life. Promtail is end of life.
