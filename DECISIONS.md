@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-041: Park v1 and serve quantshift.io from v2
+- **Decision:** Park v1 and point `quantshift.io`, `www`, `blue`, `green`, and `api` at the v2 hosts. LIVE is CT210 `v2-quantshift-green` (`10.92.3.105`). STANDBY is CT209 `v2-quantshift-blue` (`10.92.3.104`). Power off CT100, CT101, CT137, and CT138. Keep the GitHub repo, the `quantshift` database, snapshots, and PBS archives. Do not GitHub-archive `heybearc/quantshift`.
+- **Why:** Backup gates passed, and the owner chose park plus apex cutover.
+- **When:** 2026-12-23
+- **Do not:** Start live capital. Delete v1 containers or the old database. Run the Level B archive script. Deploy v1 `main` onto the v2 hosts.
+
 ## D-QS-040: v2 test site stays off v1 LIVE
 - **Decision:** Host the v2 simulation UI at `https://v2.quantshift.io` on CT209 `v2-quantshift-blue` (`10.92.3.104`) and CT210 `v2-quantshift-green` (`10.92.3.105`). Leave `quantshift.io` on v1 LIVE. Do not deploy v2 onto CT137, CT138, or CT100.
 - **Why:** The owner wants a live test URL without cutting over the public v1 site.

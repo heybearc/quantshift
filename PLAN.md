@@ -1,10 +1,10 @@
 # QuantShift Production Roadmap
 
 **Last Updated:** 2026-12-23
-**Current Status:** QuantShift is pre-production (D-QS-038). v1 is frozen at `v1-final` / `archive/v1` (D-QS-039). v2 QS-00 through QS-04 run on dedicated hosts at `https://v2.quantshift.io` (D-QS-040). `quantshift.io` stays v1 LIVE. The v2 tree is uncommitted. CT101 stays stopped. No live money. Kraken stays in simulation.
+**Current Status:** QuantShift is pre-production (D-QS-038). v1 is parked (D-QS-041). `quantshift.io` serves v2 on CT209/CT210. QS-00 through QS-04 are live. The v2 tree is uncommitted. No live money.
 
 ## Backlog
-- Finish v1 retirement backups, then park/offboard v1 and scrub leftover references.
+- v1 is parked and apex serves v2. Remaining: remap MCP after a v2 deploy path exists; Level C deletion later.
 - QS-05 experiments through QS-08 operational readiness. QS-09 live capital stays out of scope.
 - undeployed work on branch `feature/v2-offline`. Do not point it at v1 STANDBY.
 
@@ -1099,6 +1099,7 @@ Build a fully adaptive, multi-strategy trading system with regime detection, adv
 Only items that are still open. Completed phases above stay as history. Duplicate lists that described multi-strategy, regime detection, and the Coinbase bot as unbuilt were removed on 2026-10-10.
 
 ### Open now — paper window
+- [x] v1 paper window retired incomplete on 2026-12-23 when v1 was parked. Do not score it as a live-capital gate.
 - [ ] Score the 2026-12-18 paper window on expectancy after costs. Do not start live capital until this one passes. Closes land on the trade row for equity, Coinbase, and Kraken.
 - [x] Learning loop: contest code is on CT100 (`2b66857`). It journals the seven older strategies plus the washout and the volatility break and scores real closes. Shadows do not send orders. Risk caps stay. The paper clock stays on 2026-11-06. Loaded 2026-11-24.
 - [ ] Watch whether Coinbase opens a washout or a volatility-break trade. The missing hourly or daily frame was fixed in v1.18.6. None has filled since. Score Kraken's band snap on its own.
@@ -1214,7 +1215,8 @@ Phase 1.5.10 does not start until the paper window passes.
 
 ## ✅ Recently Completed (Last 30 Days)
 
-- [x] v2 live test site at `https://v2.quantshift.io` on CT209/CT210. Apex stays v1. Date: 2026-12-23
+- [x] v1 parked and `quantshift.io` serves v2 on CT209/CT210. LIVE is CT210. Date: 2026-12-23
+- [x] v2 live test site at `https://v2.quantshift.io` on CT209/CT210. Apex later moved to v2. Date: 2026-12-23
 - [x] v1 frozen as tag `v1-final` (`9fa1103`) and branch `archive/v1` (`4c8f0de`). Date: 2026-12-23
 - [x] `quantshift.io` registrar transfer completed. Registry shows Cloudflare, Inc. DNS zone is Active on Cloudigan Lab. Date: 2026-12-22
 - [x] `quantshift.io` DNS is Active on Cloudflare Cloudigan Lab. Registrar transfer from Namecheap is pending. Date: 2026-12-21
