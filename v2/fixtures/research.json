@@ -1,0 +1,30 @@
+{
+  "mode": "simulation",
+  "sample": true,
+  "realCapital": false,
+  "charterId": "labs-charter-1",
+  "model": "scripted",
+  "budget": {
+    "version": "budget-1",
+    "calls": 8,
+    "tokens": 4000,
+    "costPerCall": "0.25"
+  },
+  "policy": {
+    "version": "15",
+    "author": "ai-scripted",
+    "rules": {
+      "universe": "point-in-time",
+      "side": "long_or_cash",
+      "entry": "fixture round trip",
+      "exit": "fixture exit"
+    }
+  },
+  "hypothesis": {
+    "id": "R-17",
+    "parent": "R-15",
+    "question": "Does a volume breakout persist when depth falls?",
+    "horizon": "1h",
+    "rejectIf": "Net improvement disappears after fees"
+  }
+}
