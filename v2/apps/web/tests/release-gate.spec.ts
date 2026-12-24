@@ -19,6 +19,6 @@ test('version endpoint reports the Labs build', async ({ request }) => {
 
 test('command stays simulation-only', async ({ page }) => {
   await page.goto('/command');
-  await expect(page.getByRole('heading', { name: 'Command' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Command', level: 1 })).toBeVisible();
   await expect(page.getByText('Command cannot allocate to an unvalidated candidate. Simulation only.')).toBeVisible();
 });

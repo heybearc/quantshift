@@ -17,7 +17,7 @@ const PAGES: Array<[string, string]> = [
 for (const [path, heading] of PAGES) {
   test(`${path} renders ${heading}`, async ({ page }) => {
     await page.goto(path);
-    await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+    await expect(page.getByRole('heading', { name: heading, level: 1 })).toBeVisible();
     await expect(page.getByText('QuantShift v2')).toBeVisible();
   });
 }
