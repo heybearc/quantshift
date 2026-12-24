@@ -6,10 +6,10 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 ## Today
 
 ### Focus
-- QS-08 Operations is implemented. Stay simulation-only. Deploy STANDBY after commit.
+- QS-08 Operations is on STANDBY. Stay simulation-only. Do not switch LIVE unless asked.
 
 ### Discoveries / Notes
-- 2026-12-24: QS-08 Operations implemented locally. Pytest 82. Local Playwright 38/38. Live path stays disabled. CT209/CT210 remain the v2 targets.
+- 2026-12-24: QS-08 Operations deployed to STANDBY GREEN CT210 at `f945850`. Pytest 82. STANDBY Playwright 38/38. Chrome showed https://green.quantshift.io/ops. LIVE stays BLUE CT209. Live path stays disabled.
 - 2026-12-24: PLAN.md is now the v2 rebuild handoff (D-QS-048). The old v1 production roadmap is archived. QS-08 remains next.
 - 2026-12-24: QS-07 Command deployed to STANDBY GREEN CT210 at `c7010db`. Pytest 74 passed. Labs Playwright 29/29 on https://green.quantshift.io. LIVE stays BLUE CT209. Chrome showed mandate grant, arbitration, interventions, request 472, Labs Reset to $10000.00, and candidate 184 still blocked.
 - 2026-12-24: Checkpoint `007fdce` is the current STANDBY hash. Chrome confirmed https://green.quantshift.io/command. LIVE was not switched.

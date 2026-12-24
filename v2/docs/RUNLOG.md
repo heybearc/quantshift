@@ -34,3 +34,4 @@
 - Offline pytest: 82 passed.
 - Operations pages at `/ops`, `/ops/security`, `/ops/restore`, `/ops/reliability`, `/ops/rollout`, and `/ops/retirement` read the exported fixture.
 - Local Playwright 38/38 on port 3013. Chrome showed Operations simulation-only, live path false, restore cash 9497.00, CT209/CT210 targets, Labs Reset to $10000.00, and Command still simulation-only.
+- Deployed `f945850` to STANDBY GREEN CT210. Labs Playwright 38/38 against https://green.quantshift.io. Chrome showed STANDBY Operations. LIVE stayed BLUE CT209.
