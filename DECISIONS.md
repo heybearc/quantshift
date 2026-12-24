@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-046: QuantShift ship and sync release v2 Labs
+- **Decision:** `/ship` and `/sync` release QuantShift v2 Labs on CT209/CT210. The site root is `v2/apps/web`. The release gate is `scripts/release-test.sh gate|labs`. Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and the recovery folder. Full v1 offboarding waits until v2 is confirmed.
+- **Why:** v1 is retired from LIVE. The release pipeline still described the parked dashboard until this change.
+- **When:** 2026-12-24
+- **Do not:** Deploy parked v1 onto CT209/CT210. Do not start live capital. Do not delete v1 containers or the old database in this release.
+
 ## D-QS-045: QS-06 governance stays scripted and simulation-only
 - **Decision:** QS-06 keeps an immutable component registry, candidate 184 report, version diff, independent validation, scoped approval, champion/challenger comparison, and rollback. Attractive sample metrics cannot grant shadow, paper, live, or Command access. Approvals bind to the exact artifact. A suspended champion pauses new exposure and cannot be replaced by a silent challenger.
 - **Why:** Eligibility is distinct from activation. A research actor cannot validate or approve its own work.

@@ -1,0 +1,23 @@
+import { test, expect } from '@playwright/test';
+
+const PAGES: Array<[string, string]> = [
+  ['/labs/research', 'Research notebook'],
+  ['/labs/experiments', 'Experiments'],
+  ['/labs/moonshot', 'Moonshot'],
+  ['/labs/arena', 'Arena'],
+  ['/labs/leaderboard', 'Leaderboard'],
+  ['/labs/candidates/184', 'Candidate 184'],
+  ['/labs/validation', 'Validation'],
+  ['/governance', 'Governance'],
+  ['/strategies/registry', 'Strategy registry'],
+  ['/promotions', 'Promotions'],
+  ['/command', 'Command'],
+];
+
+for (const [path, heading] of PAGES) {
+  test(`${path} renders ${heading}`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+    await expect(page.getByText('QuantShift v2')).toBeVisible();
+  });
+}

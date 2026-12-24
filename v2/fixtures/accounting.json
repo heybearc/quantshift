@@ -1,0 +1,38 @@
+{
+  "fixtureVersion": 1,
+  "kind": "synthetic_design_fixtures",
+  "executable": false,
+  "realCapital": false,
+  "accounting": {
+    "currency": "USD",
+    "initialCash": "10000.00",
+    "quantity": "5",
+    "asset": "TEST-USD",
+    "entryAsk": "100.00",
+    "interimBid": "100.40",
+    "exitBid": "101.00",
+    "gross": "5.00",
+    "extraFriction": "0.00",
+    "date": "2026-12-21",
+    "cases": [
+      {
+        "venue": "Coinbase fixture",
+        "perSideBps": 60,
+        "entryFee": "3.00",
+        "cashAfterBuy": "9497.00",
+        "exitFee": "3.03",
+        "net": "-1.03",
+        "endingCash": "9998.97"
+      },
+      {
+        "venue": "Kraken fixture",
+        "perSideBps": 40,
+        "entryFee": "2.00",
+        "cashAfterBuy": "9498.00",
+        "exitFee": "2.02",
+        "net": "0.98",
+        "endingCash": "10000.98"
+      }
+    ]
+  }
+}
