@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-048: The v2 rebuild handoff is the plan of record
+- **Decision:** `PLAN.md` is the QuantShift v2 rebuild handoff. It supersedes the v1 production roadmap, the old paper-window gate, and earlier planned items that assumed v1 continuity. The archived v1 roadmap is `docs/archive/PLAN-v1-production-roadmap-2026-12-24.md`. Handoff text lives in `v2/docs/handoff/`.
+- **Why:** The owner moved the rebuild handoff into the plan and made it supersede previous planned items.
+- **When:** 2026-12-24
+- **Do not:** Restore v1 paper-window, live-capital, or Phase 0–8 items as current work. Do not start QS-09 without a separate owner decision.
+
 ## D-QS-047: QS-07 Command stays scripted and simulation-only
 - **Decision:** QS-07 runs Command in shadow, then paper. Mandates default deny, bind to exact approved versions, and keep max live capital at 0.00. Arbitration nets correlated exposure and opposite orders. Independent risk veto overrides the allocator. Request 472 can open Labs research and cannot replace Command policy. Candidate 184 stays blocked while validation is pending.
 - **Why:** Command has to operate inside owner mandates without treating a research result as authority.

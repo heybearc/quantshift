@@ -29,4 +29,4 @@
 
 ## Next
 
-QS-08 operational readiness: security boundaries, restore drills, reliability, rollout and retirement evidence.
+QS-08 operational readiness: security boundaries, restore drills, reliability, rollout and retirement evidence. `PLAN.md` is the rebuild handoff and supersedes the v1 roadmap (D-QS-048).

@@ -21,3 +21,6 @@ D-022 establishes IMPLEMENTATION-PLAN.md as the single source of truth for:
 Historical analysis documents and completed phase guides are preserved here for reference but no longer actively maintained.
 
 Date archived: 2026-02-02
+
+## v1 production roadmap (Archived 2026-12-24)
+- **PLAN-v1-production-roadmap-2026-12-24.md** — Previous `PLAN.md`. Superseded by the QuantShift v2 rebuild handoff.

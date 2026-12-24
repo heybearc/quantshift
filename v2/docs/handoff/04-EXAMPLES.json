@@ -1,0 +1,146 @@
+{
+  "fixtureVersion": 1,
+  "kind": "synthetic_design_fixtures",
+  "executable": false,
+  "realCapital": false,
+  "accounting": {
+    "currency": "USD",
+    "initialCash": "10000.00",
+    "quantity": "5",
+    "asset": "TEST-USD",
+    "entryAsk": "100.00",
+    "interimBid": "100.40",
+    "exitBid": "101.00",
+    "gross": "5.00",
+    "extraFriction": "0.00",
+    "observations": [
+      [
+        "10:00:00Z",
+        "buy"
+      ],
+      [
+        "10:00:01Z",
+        "decision_complete"
+      ],
+      [
+        "10:00:02Z",
+        "ask_eligible"
+      ],
+      [
+        "11:00:00Z",
+        "hold"
+      ],
+      [
+        "12:00:00Z",
+        "sell"
+      ],
+      [
+        "12:00:01Z",
+        "decision_complete"
+      ],
+      [
+        "12:00:02Z",
+        "bid_eligible"
+      ]
+    ],
+    "date": "2026-12-21",
+    "cases": [
+      {
+        "venue": "Coinbase fixture",
+        "perSideBps": 60,
+        "entryFee": "3.00",
+        "cashAfterBuy": "9497.00",
+        "exitFee": "3.03",
+        "net": "-1.03",
+        "endingCash": "9998.97"
+      },
+      {
+        "venue": "Kraken fixture",
+        "perSideBps": 40,
+        "entryFee": "2.00",
+        "cashAfterBuy": "9498.00",
+        "exitFee": "2.02",
+        "net": "0.98",
+        "endingCash": "10000.98"
+      }
+    ]
+  },
+  "decision": {
+    "id": "DEC-003",
+    "sequence": 3,
+    "correlationId": "SOL-HOLD-01",
+    "mode": "simulation",
+    "bookId": "autonomous",
+    "runId": "illustration-01",
+    "policyVersion": "15",
+    "model": "scripted",
+    "snapshot": "snap-014",
+    "availableThrough": "2026-12-23T14:32:00Z",
+    "decidedAt": "2026-12-23T14:32:08Z",
+    "symbol": "SOL-USD",
+    "action": "hold",
+    "reason": "Expected move barely covers fees and spread.",
+    "nextReview": "Recheck if spread falls below 12 basis points.",
+    "riskOutcome": "no_order",
+    "orderId": null
+  },
+  "research": {
+    "id": "R-17",
+    "parent": "R-15",
+    "state": "testing",
+    "question": "Does a volume breakout persist when depth falls?",
+    "horizon": "1h",
+    "proposedComparison": "Matched samples by market depth",
+    "rejectIf": "Net improvement disappears after fees",
+    "result": null
+  },
+  "candidate": {
+    "id": "184",
+    "name": "Adaptive Liquidity Breakout",
+    "version": "3.7",
+    "status": "independent_validation_pending",
+    "sourceExperiment": "184",
+    "paperEvidenceOnly": true,
+    "days": 94,
+    "closedTrades": 386,
+    "winRatePct": 61.4,
+    "netReturnPct": 18.72,
+    "benchmarkPct": 7.14,
+    "profitFactor": 1.84,
+    "maxDrawdownPct": 6.21,
+    "sharpe": 1.92,
+    "feeStress": "passed",
+    "limitations": [
+      "Weak sideways markets"
+    ],
+    "independentValidation": null,
+    "approvals": [],
+    "eligibleForCommand": false
+  },
+  "mandate": {
+    "id": "example-denied",
+    "mode": "simulation",
+    "state": "draft",
+    "expiresAt": null,
+    "owner": null,
+    "approvedVersionIds": [],
+    "eligibleVenues": [],
+    "permittedTools": [],
+    "maxLiveCapital": "0.00",
+    "shorts": false,
+    "leverage": false,
+    "canPromote": false,
+    "canExecute": false,
+    "defaultDecision": "deny"
+  },
+  "request": {
+    "id": "472",
+    "status": "research_requested",
+    "source": "Command performance analyst",
+    "question": "Do entry filters or longer holding windows improve three momentum strategies in thin markets?",
+    "outOfScope": [
+      "Change active policy",
+      "Adjust the mandate"
+    ]
+  }
+}

@@ -4,7 +4,7 @@
 
 Simulation-only Labs on CT209/CT210. Labs researches, Governance validates, and Command operates inside owner mandates. Experiments, Moonshot, Arena, the leaderboard, Governance, and Command are on this tree.
 
-This tree does not talk to brokers, paid model APIs, or v1 ledgers.
+This tree does not talk to brokers, paid model APIs, or v1 ledgers. The working plan is `PLAN.md`. The rebuild handoff is `v2/docs/handoff/`.
 
 ## Offline tests
 

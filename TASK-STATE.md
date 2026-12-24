@@ -24,10 +24,11 @@ QS-07 Command is on STANDBY GREEN CT210 at `c7010db`. Simulation mandate, portfo
 - ✅ 2026-12-22: `quantshift.io` registrar transfer completed. Registry shows Cloudflare, Inc.
 
 ### Next steps
-1. QS-07 is on STANDBY. Switch LIVE only on explicit `/release`. Stay simulation-only. QS-08 is next.
-2. Keep v1 recoverable until Level C offboarding.
-3. Do not deploy parked v1 onto CT209/CT210.
-4. Level C deletion of parked v1 containers and the old database waits for a later decision.
+1. Follow `PLAN.md`. The v2 rebuild handoff supersedes the old v1 planned items (D-QS-048).
+2. QS-07 is on STANDBY. Switch LIVE only on explicit `/release`. Stay simulation-only. QS-08 is next.
+3. Keep v1 recoverable until Level C offboarding.
+4. Do not deploy parked v1 onto CT209/CT210.
+5. Level C deletion of parked v1 containers and the old database waits for a later decision.
 
 ## Known Issues
 - TypeScript stays on 6.0.3 because `eslint-config-next` 16.5.3 peers `typescript <6.1.0`.
