@@ -6,9 +6,10 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 ## Today
 
 ### Focus
-- QS-08 Operations is on STANDBY. Stay simulation-only. Do not switch LIVE unless asked.
+- v2.1.0 is LIVE. Stay simulation-only. QS-09 stays out of scope.
 
 ### Discoveries / Notes
+- 2026-12-24: `/ship` and `/sync` released v2.1.0 from `main` `4bf5673`. qa-01 full suite 38/38 plus 6 generated tests. LIVE GREEN CT210. STANDBY BLUE CT209. Apex `/api/version` is `quantshift-v2` 2.1.0 simulation. Live path stays disabled.
 - 2026-12-24: QS-08 Operations deployed to STANDBY GREEN CT210 at `f945850`. Pytest 82. STANDBY Playwright 38/38. Chrome showed https://green.quantshift.io/ops. LIVE stays BLUE CT209. Live path stays disabled.
 - 2026-12-24: PLAN.md is now the v2 rebuild handoff (D-QS-048). The old v1 production roadmap is archived. QS-08 is on STANDBY.
 - 2026-12-24: QS-07 Command deployed to STANDBY GREEN CT210 at `c7010db`. Pytest 74 passed. Labs Playwright 29/29 on https://green.quantshift.io. LIVE stays BLUE CT209. Chrome showed mandate grant, arbitration, interventions, request 472, Labs Reset to $10000.00, and candidate 184 still blocked.

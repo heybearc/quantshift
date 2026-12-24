@@ -2,17 +2,18 @@
 
 **Last updated:** 2026-12-24
 **Current branch:** main
-**Working on:** QS-08 Operations is on STANDBY GREEN CT210; LIVE stays v2.0.0
+**Working on:** v2.1.0 is LIVE GREEN CT210; STANDBY BLUE CT209; simulation only
 
 ---
 
 ## Current Task
-**QuantShift v2, simulation only.** D-QS-041 parked v1. D-QS-046 made `/ship` and `/sync` release v2 Labs on CT209/CT210 from `main`. LIVE is BLUE CT209 on `3b3ffdb` / v2.0.0. STANDBY is GREEN CT210 on `29e02f5` with QS-08 Operations. Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto the v2 hosts.
+**QuantShift v2, simulation only.** D-QS-041 parked v1. D-QS-046 made `/ship` and `/sync` release v2 Labs on CT209/CT210 from `main`. LIVE is GREEN CT210 on `4bf5673` / v2.1.0. STANDBY is BLUE CT209 on `4bf5673` / v2.1.0. Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto the v2 hosts.
 
 ### What I'm doing right now
-QS-08 Operations is on STANDBY GREEN CT210 at `f945850`. Security identities, restore drill, reliability, CT209/CT210 targets, retirement rehearsal, and T26 live-path denial. Pytest 82. STANDBY Playwright 38/38. LIVE remains v2.0.0 on BLUE CT209. Stay simulation-only.
+v2.1.0 Command and Operations shipped. LIVE GREEN CT210 and STANDBY BLUE CT209 are both `4bf5673`. qa-01 full suite 38/38 plus generated Command and Operations tests. Live capital stays 0.00. QS-09 stays out of scope.
 
 ### Recent completions
+- ✅ 2026-12-24: `/ship` and `/sync` released v2.1.0. qa-01 full suite 38/38 plus 6 generated tests on STANDBY. LIVE GREEN CT210. STANDBY BLUE CT209. GitHub tag `v2.1.0`. Live path stays disabled.
 - ✅ 2026-12-24: QS-08 Operations deployed to STANDBY GREEN CT210 at `f945850`. Pytest 82 passed. Labs Playwright 38/38 on STANDBY. LIVE stays BLUE CT209 on v2.0.0. Live path stays disabled.
 - ✅ 2026-12-24: QS-07 Command deployed to STANDBY GREEN CT210 at `c7010db`. Pytest 74 passed. Labs Playwright 29/29 on STANDBY. LIVE stays BLUE CT209 on v2.0.0. Candidate 184 stays blocked. Live capital stays 0.00.
 - ✅ 2026-12-24: `/ship` and `/sync` released v2.0.0. qa-01 Labs gate 18/18 plus 4 generated tests. LIVE BLUE CT209. STANDBY GREEN CT210. GitHub tag `v2.0.0`.
@@ -26,21 +27,21 @@ QS-08 Operations is on STANDBY GREEN CT210 at `f945850`. Security identities, re
 
 ### Next steps
 1. Follow `PLAN.md`. The v2 rebuild handoff supersedes the old v1 planned items (D-QS-048).
-2. QS-08 is on STANDBY. Switch LIVE only on explicit `/release`. Stay simulation-only. QS-09 stays out of scope.
+2. v2.1.0 is LIVE. Stay simulation-only. QS-09 stays out of scope. Do not start live capital.
 3. Keep v1 recoverable until Level C offboarding.
 4. Do not deploy parked v1 onto CT209/CT210.
 5. Level C deletion of parked v1 containers and the old database waits for a later decision.
 
 ## Known Issues
 - TypeScript stays on 6.0.3 because `eslint-config-next` 16.5.3 peers `typescript <6.1.0`.
-- HAProxy LIVE is BLUE CT209 on v2.0.0. STANDBY is GREEN CT210 on QS-08 `29e02f5`. Both healthy.
+- HAProxy LIVE is GREEN CT210 on v2.1.0. STANDBY is BLUE CT209 on v2.1.0. Both healthy.
 - v1 containers are powered off, not deleted.
 - Domain is in the post-transfer lock (`clientTransferProhibited`, `transferPeriod`).
 - QuantShift `.cloudy-work` pin is still behind Cloudy-Work `1b104ac`.
 
 ## Exact Next Command
 ```bash
-# QS-08 is on STANDBY https://green.quantshift.io/ops. Stay simulation-only. Do not switch LIVE unless asked. Do not start live capital. Do not deploy parked v1 onto CT209/CT210.
+# v2.1.0 is LIVE https://quantshift.io/ops. Stay simulation-only. Do not start live capital. Do not deploy parked v1 onto CT209/CT210. QS-09 stays out of scope.
 ```
 
 ## Feedback
