@@ -1,8 +1,8 @@
 # QuantShift Plan
 
 **Last updated:** 2026-12-24  
-**Current phase:** QS-08 operational readiness  
-**Status:** Pre-production. Simulation only. No live capital. v2.1.0 is LIVE.
+**Current phase:** QS-03B Labs terminal restoration  
+**Status:** Pre-production. Simulation only. No live capital. v2.1.0 is LIVE. QS-03B planning is recorded. Implementation is on hold.
 
 This plan is the QuantShift v2 rebuild handoff. It supersedes the v1 production roadmap, the old paper-window gate, and every earlier planned item that assumed v1 continuity. The archived v1 roadmap is `docs/archive/PLAN-v1-production-roadmap-2026-12-24.md`. Full handoff text lives in `v2/docs/handoff/`.
 
@@ -34,7 +34,7 @@ Handoff package: `v2/docs/handoff/00-START-HERE.md` through `06-CURSOR-PROMPTS.m
 
 ### Active Work
 
-**Current focus:** v2.1.0 Command and Operations are LIVE. Stay simulation-only. QS-09 stays out of scope.
+**Current focus:** QS-03B R2 combined Labs design is approved for planning. Slice 0 and implementation wait for explicit authorization. Stay simulation-only. QS-09 stays out of scope.
 
 - [x] Security boundaries: separate runtime identities, fail-closed mandates, no live order path (T22, T26 negative proof)
 - [x] Restore drills: replay after restart, snapshot restore, ledger rebuild from events (T06, T24)
@@ -43,6 +43,7 @@ Handoff package: `v2/docs/handoff/00-START-HERE.md` through `06-CURSOR-PROMPTS.m
 - [x] Retirement evidence: v1 backups restorable, no simultaneous writers, shared services kept (T25)
 - [x] QS-08 Operations on STANDBY. Switch LIVE only on explicit `/release`. LIVE stays v2.0.0.
 - [x] `/ship` and `/sync` released v2.1.0. LIVE GREEN CT210. STANDBY BLUE CT209.
+- [ ] **QS-03B Labs terminal restoration** — Combined A Terminal, B Journal/Ledger, C Observation. P0 ledger first. Hold until explicit authorization. T13–T14 and Cory visual sign-off required.
 
 ### Completed This Phase
 
@@ -69,7 +70,8 @@ Each item is a deliverable. Validation cannot be toggled off. Status lives here 
 | QS-00 | Inventory, archive and design | Recovery map, v1 disposition, v2 boundary | T01 | Done |
 | QS-01 | Independent simulator | Synthetic book with costs, causal quotes, holds, one net balance | T02–T08 | Done |
 | QS-02 | Evidence and evaluator | Journal, replay, marked curves, independent scores | T06–T12 | Done |
-| QS-03 | Vertical UI slice | Labs terminal from fixture events, rejected order, replay | T13–T14 | Done |
+| QS-03 | Vertical UI slice | Labs terminal from fixture events, rejected order, replay | T13–T14 | Smoke done; visual acceptance reopened as QS-03B |
+| QS-03B | Terminal experience restoration | Combined A/B/C Labs, ledger at every cursor, T13–T14 | T13–T14 | Planning recorded; implementation on hold |
 | QS-04 | Research loop | Charter, tools, genealogy, frozen vs adaptive, research memory | T09–T12, T15 | Done |
 | QS-05 | Experiments | Six equal-start books, Moonshot, Arena, frozen 30-day pilot | T10–T16 | Done |
 | QS-06 | Governance | Registry, candidate 184, validation, scoped approval, rollback | T17–T19 | Done |
@@ -87,6 +89,7 @@ QS-04, QS-05, QS-06, and QS-07 stay scripted. No paid model call. No paid provid
 
 - [x] **QS-08 operational readiness** — Security boundaries, restore drills, reliability, rollout and retirement evidence. Tests T01 and T19–T25.
 - [x] **Ship QS-08 with Command as v2.1.0** — LIVE GREEN CT210. STANDBY BLUE CT209. Operations stay simulation-only. Candidate 184 stays blocked. Live capital stays 0.00.
+- [ ] **QS-03B Labs restoration** — Combined Terminal, Journal/Ledger, and Observation. Event 5: cash $9,497 + holdings $500 = equity $9,997, net −$3. Hold until explicit authorization.
 - [ ] **Keep v1 recoverable** — `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Level C deletion waits for a later decision.
 
 ### Medium Priority
@@ -110,7 +113,7 @@ Full text: `v2/docs/handoff/05-ACCEPTANCE.md`. Fixtures: `v2/docs/handoff/04-EXA
 | T01 | Dirty source inventory and restore | QS-00, QS-08 |
 | T02–T08 | Causal fills, costs, holds, recovery, marked drawdown | QS-01, QS-02 |
 | T09–T12 | Time travel, Architect vs Autonomous, Arena costs, robustness | QS-02, QS-04, QS-05 |
-| T13–T14 | Replay integrity and rendered Labs pages | QS-03 |
+| T13–T14 | Replay integrity and rendered Labs pages | QS-03, QS-03B |
 | T15 | Research interface denies secrets and rule changes | QS-04 |
 | T16 | Moonshot keeps every session | QS-05 |
 | T17–T19 | Candidate 184 blocked, approval binding, suspend/rollback | QS-06, QS-08 |
@@ -124,6 +127,7 @@ Full text: `v2/docs/handoff/05-ACCEPTANCE.md`. Fixtures: `v2/docs/handoff/04-EXA
 
 - TypeScript stays on 6.0.3 because `eslint-config-next` 16.5.3 peers `typescript <6.1.0`.
 - v2.1.0 is LIVE on GREEN CT210. STANDBY is BLUE CT209 on v2.1.0.
+- QS-03B implementation is on hold. Labs terminal still computes Net from cash alone.
 - v1 containers are powered off, not deleted.
 - Domain is in the post-transfer lock (`clientTransferProhibited`, `transferPeriod`).
 - QuantShift `.cloudy-work` pin is still behind Cloudy-Work `1b104ac`.
@@ -170,5 +174,5 @@ Full text: `v2/docs/handoff/05-ACCEPTANCE.md`. Fixtures: `v2/docs/handoff/04-EXA
 - Checkpoint: `v2/docs/CHECKPOINT.md`
 - Disposition: `v2/docs/DISPOSITION.md`
 - Recovery: `v2/docs/RECOVERY.md`
-- Decisions: D-QS-038 through D-QS-049
+- Decisions: D-QS-038 through D-QS-050
 - First useful demo from the handoff remains the five-unit accounting fixture: $5 gross becomes a $1.03 Coinbase loss, and Command cannot allocate to an unvalidated candidate.

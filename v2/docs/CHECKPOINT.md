@@ -4,14 +4,15 @@
 **Branch:** `main`  
 **Worktree:** `/Users/cory/Projects/quantshift`  
 **Mode:** simulation only  
-**LIVE / STANDBY:** LIVE GREEN CT210 is v2.1.0 at `4bf5673`. STANDBY BLUE CT209 is v2.1.0 at `4bf5673`.
+**LIVE / STANDBY:** LIVE GREEN CT210 is v2.1.0 at `4bf5673`. STANDBY BLUE CT209 is v2.1.0 at `b2fb59b`.
 
 | ID | Status | Evidence |
 |---|---|---|
 | QS-00 | Done | Recovery folder, disposition docs |
 | QS-01 | Done | Simulator tests covering T02–T08 |
 | QS-02 | Done | Journal, replay, independent score |
-| QS-03 | Done | Labs terminal |
+| QS-03 | Smoke done | Labs terminal. Visual acceptance reopened as QS-03B. |
+| QS-03B | Hold | Combined A/B/C design recorded. Slice 0 waits for explicit authorization. Event 5 ledger: cash $9,497 + holdings $500 = equity $9,997, net −$3. |
 | QS-04 | Done | Research loop, T09–T12 and T15 |
 | QS-05 | Done | Six equal-start books, Moonshot T16, scripted Arena |
 | QS-06 | Done | Registry, candidate 184 T17, approval binding T18, suspend/rollback T19 |
@@ -30,4 +31,4 @@
 
 ## Next
 
-v2.1.0 is LIVE. Stay simulation-only. QS-09 stays out of scope. Do not start live capital.
+Wait for explicit authorization before QS-03B Slice 0. Stay simulation-only. QS-09 stays out of scope. Do not start live capital.
