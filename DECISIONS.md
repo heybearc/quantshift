@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-049: QS-08 operations stays scripted and simulation-only
+- **Decision:** QS-08 records security boundaries, restore drills, reliability, v2 rollout targets, and a retirement rehearsal. Runtime identities fail closed. A web rollback cannot rewrite the ledger. Live capital stays 0.00. Passing CI cannot authorize capital. Deploy targets stay CT209/CT210.
+- **Why:** Operational readiness has to prove restore, isolation, and retirement without opening a live path.
+- **When:** 2026-12-24
+- **Do not:** Start live capital. Do not start CT101. Do not deploy parked v1 onto CT209/CT210. Do not delete v1 containers or shared services.
+
 ## D-QS-048: The v2 rebuild handoff is the plan of record
 - **Decision:** `PLAN.md` is the QuantShift v2 rebuild handoff. It supersedes the v1 production roadmap, the old paper-window gate, and earlier planned items that assumed v1 continuity. The archived v1 roadmap is `docs/archive/PLAN-v1-production-roadmap-2026-12-24.md`. Handoff text lives in `v2/docs/handoff/`.
 - **Why:** The owner moved the rebuild handoff into the plan and made it supersede previous planned items.

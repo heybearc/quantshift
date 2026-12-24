@@ -6,9 +6,10 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 ## Today
 
 ### Focus
-- QS-07 Command is on STANDBY. Stay simulation-only.
+- QS-08 Operations is implemented. Stay simulation-only. Deploy STANDBY after commit.
 
 ### Discoveries / Notes
+- 2026-12-24: QS-08 Operations implemented locally. Pytest 82. Local Playwright 38/38. Live path stays disabled. CT209/CT210 remain the v2 targets.
 - 2026-12-24: PLAN.md is now the v2 rebuild handoff (D-QS-048). The old v1 production roadmap is archived. QS-08 remains next.
 - 2026-12-24: QS-07 Command deployed to STANDBY GREEN CT210 at `c7010db`. Pytest 74 passed. Labs Playwright 29/29 on https://green.quantshift.io. LIVE stays BLUE CT209. Chrome showed mandate grant, arbitration, interventions, request 472, Labs Reset to $10000.00, and candidate 184 still blocked.
 - 2026-12-24: Checkpoint `007fdce` is the current STANDBY hash. Chrome confirmed https://green.quantshift.io/command. LIVE was not switched.
@@ -18,6 +19,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - 2026-12-24: D-QS-046 records that `/ship` and `/sync` release v2 Labs. Full v1 offboarding waits until v2 is confirmed.
 
 ### Decisions to Promote
+- Promoted: D-QS-049. QS-08 operations stay scripted and simulation-only.
 - Promoted: D-QS-048. The v2 rebuild handoff is the plan of record.
 - Promoted: D-QS-047. QS-07 Command stays scripted and simulation-only.
 - Promoted: D-QS-046. QuantShift ship and sync release v2 Labs.

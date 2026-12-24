@@ -20,6 +20,12 @@ const PAGES: Array<[string, string]> = [
   ['/command/approvals', 'Command approvals'],
   ['/command/interventions', 'Interventions'],
   ['/command/briefings', 'Briefings'],
+  ['/ops', 'Operations'],
+  ['/ops/security', 'Security boundaries'],
+  ['/ops/restore', 'Restore drills'],
+  ['/ops/reliability', 'Reliability'],
+  ['/ops/rollout', 'Rollout targets'],
+  ['/ops/retirement', 'Retirement rehearsal'],
 ];
 
 for (const [path, heading] of PAGES) {

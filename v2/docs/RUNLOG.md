@@ -30,3 +30,7 @@
 - Local Playwright covered the Labs gate, Command pages, Reset, and request 472. Candidate 184 stays blocked. Live capital stays 0.00.
 - Chrome on port 3013 showed Command overview, portfolio, mandates, interventions, briefings, Labs Reset to $10000.00, and Governance still blocking candidate 184.
 - Deployed `c7010db` to STANDBY GREEN CT210. Labs Playwright 29/29 against https://green.quantshift.io. LIVE stayed BLUE CT209.
+- QS-08 operations: security identities, restore drill, reliability, CT209/CT210 rollout targets, retirement rehearsal, and T26 live-path denial.
+- Offline pytest: 82 passed.
+- Operations pages at `/ops`, `/ops/security`, `/ops/restore`, `/ops/reliability`, `/ops/rollout`, and `/ops/retirement` read the exported fixture.
+- Local Playwright 38/38 on port 3013. Chrome showed Operations simulation-only, live path false, restore cash 9497.00, CT209/CT210 targets, Labs Reset to $10000.00, and Command still simulation-only.

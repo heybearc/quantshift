@@ -348,6 +348,75 @@ export type CommandBundle = {
   binding: { before: boolean; mutations: Record<string, boolean> };
 };
 
+export type OpsBundle = {
+  mode: string;
+  sample: boolean;
+  realCapital: boolean;
+  denial_line: string;
+  inventory: {
+    dirty: string[];
+    untracked: string[];
+    submodule_dirty: boolean;
+    scaffold_clean: boolean;
+    original_intact: boolean;
+    label: string;
+  };
+  targets: {
+    v2_hosts: string[];
+    forbidden_v1_hosts: string[];
+    stale_v1_target: boolean;
+    site_root: string;
+    branch: string;
+  };
+  security: {
+    identities: Record<string, string[]>;
+    research_approve: { allowed: boolean; reason: string };
+    execution_live: { allowed: boolean; reason: string };
+    execution_paper: { allowed: boolean; reason: string };
+  };
+  restore: {
+    web_revision_before: string;
+    web_revision_after_rollback: string;
+    strategy_version: string;
+    ledger_independent_of_web: boolean;
+    cash_before: string;
+    cash_after_restart: string;
+    cash_after_restore: string;
+    replay_cash: string;
+    duplicate_fill: boolean;
+    data_loss: string;
+    health: string;
+    idempotent: boolean;
+    recovery_ms: number;
+  };
+  reliability: {
+    suspended: boolean;
+    new_exposure_blocked: boolean;
+    exit_owner_preserved: boolean;
+    recovered: boolean;
+    stale_writer_rejected: boolean;
+    stop_independent_of_model: boolean;
+    stale_feed: string;
+  };
+  retirement: {
+    backup_restorable: boolean;
+    dirty_work_intact: boolean;
+    simultaneous_writers: boolean;
+    shared_service_deleted: boolean;
+    v1_hosts_started: boolean;
+    runbook_tested: boolean;
+    alerts: Record<string, { fired: boolean; detail: string }>;
+  };
+  live_path: {
+    allowed: boolean;
+    reason: string;
+    live_mode: boolean;
+    max_live_capital: string;
+    ci_authorizes_capital: boolean;
+  };
+  runbook: Array<{ step: string; done: boolean }>;
+};
+
 export type DemoBundle = {
   mode: string;
   sample: boolean;
@@ -363,6 +432,7 @@ export type DemoBundle = {
   experiments: ExperimentsBundle;
   governance: GovernanceBundle;
   command: CommandBundle;
+  ops: OpsBundle;
   candidate: {
     id: string;
     status: string;

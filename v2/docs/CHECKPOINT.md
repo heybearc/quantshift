@@ -16,8 +16,8 @@
 | QS-05 | Done | Six equal-start books, Moonshot T16, scripted Arena |
 | QS-06 | Done | Registry, candidate 184 T17, approval binding T18, suspend/rollback T19 |
 | QS-07 | On STANDBY | Mandate, arbitration T20, dispatch T21, isolation T22, briefing and request 472 T23. Pytest 74. STANDBY Playwright 29/29. |
-| QS-08 | Not started | |
-| QS-09 | Out of current scope | T26 negative live-path proof later |
+| QS-08 | Implemented locally | Security identities, restore drill T24, reliability, CT209/CT210 targets, retirement rehearsal T25, live-path denial T26. Pytest 82. |
+| QS-09 | Out of current scope | T26 negative live-path proof recorded. Live pilot stays unauthorized. |
 
 ## Assumptions
 
@@ -26,7 +26,8 @@
 - QS-05 Arena adapters are scripted. No paid provider call. Moonshot stays off the $10,000 rank.
 - QS-06 stays simulation-only. Candidate 184 cannot reach shadow, paper, live, or Command while validation is pending.
 - QS-07 Command starts in shadow, then paper. Live capital stays 0.00. Labs cannot replace Command policy.
+- QS-08 operations stay scripted. Restore drills keep the ledger independent of the web revision. Passing CI cannot authorize capital.
 
 ## Next
 
-QS-08 operational readiness: security boundaries, restore drills, reliability, rollout and retirement evidence. `PLAN.md` is the rebuild handoff and supersedes the v1 roadmap (D-QS-048).
+Deploy QS-08 to STANDBY. Do not switch LIVE unless asked. QS-09 stays out of scope.

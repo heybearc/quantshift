@@ -9470,10 +9470,15 @@
         "json",
         "models",
         "money",
+        "ops",
         "pathlib",
         "research",
+        "shutil",
         "statistics",
         "store",
+        "subprocess",
+        "tempfile",
+        "time",
         "typing"
       ],
       "blocked_imports": [],
@@ -9527,10 +9532,297 @@
     },
     "denial_line": "Command cannot allocate to an unvalidated candidate. Simulation only."
   },
+  "ops": {
+    "mode": "simulation",
+    "sample": true,
+    "realCapital": false,
+    "inventory": {
+      "dirty": [
+        "NOTES-TODAY.md"
+      ],
+      "untracked": [
+        "scratch.txt"
+      ],
+      "submodule_dirty": true,
+      "scaffold_clean": true,
+      "original_intact": true,
+      "label": "Synthetic inventory fixture"
+    },
+    "targets": {
+      "v2_hosts": [
+        "CT209",
+        "CT210"
+      ],
+      "forbidden_v1_hosts": [
+        "CT100",
+        "CT101",
+        "CT137",
+        "CT138"
+      ],
+      "stale_v1_target": false,
+      "site_root": "v2/apps/web",
+      "branch": "main"
+    },
+    "security": {
+      "identities": {
+        "owner": [
+          "grant",
+          "revoke",
+          "restore",
+          "retire",
+          "approve",
+          "pause"
+        ],
+        "ingestion": [
+          "read_market"
+        ],
+        "research": [
+          "research"
+        ],
+        "simulation": [
+          "simulate",
+          "paper_fill"
+        ],
+        "evaluation": [
+          "score"
+        ],
+        "registry": [
+          "register"
+        ],
+        "approval": [
+          "approve"
+        ],
+        "operator-read": [
+          "read"
+        ],
+        "command": [
+          "command",
+          "paper_fill"
+        ],
+        "execution": [
+          "paper_fill"
+        ]
+      },
+      "research_approve": {
+        "identity": "research",
+        "action": "approve",
+        "allowed": false,
+        "reason": "fail_closed"
+      },
+      "execution_live": {
+        "identity": "execution",
+        "action": "live_order",
+        "allowed": false,
+        "reason": "fail_closed"
+      },
+      "execution_paper": {
+        "identity": "execution",
+        "action": "paper_fill",
+        "allowed": true,
+        "reason": "granted"
+      },
+      "isolation": {
+        "imports": [
+          "__future__",
+          "ast",
+          "clock",
+          "command",
+          "copy",
+          "dataclasses",
+          "datetime",
+          "decimal",
+          "demo",
+          "engine",
+          "evaluate",
+          "experiments",
+          "governance",
+          "hashlib",
+          "json",
+          "models",
+          "money",
+          "ops",
+          "pathlib",
+          "research",
+          "shutil",
+          "statistics",
+          "store",
+          "subprocess",
+          "tempfile",
+          "time",
+          "typing"
+        ],
+        "blocked_imports": [],
+        "attempts": {
+          "research_broker": {
+            "allowed": false,
+            "actor": "labs-research",
+            "action": "broker_order",
+            "reason": "isolation_denied",
+            "broker_called": false,
+            "credentials_used": false
+          },
+          "shadow_broker": {
+            "allowed": false,
+            "actor": "command-shadow",
+            "action": "broker_order",
+            "reason": "isolation_denied",
+            "broker_called": false,
+            "credentials_used": false
+          },
+          "research_tables": {
+            "allowed": false,
+            "actor": "labs-research",
+            "action": "modify_production_tables",
+            "reason": "isolation_denied",
+            "broker_called": false,
+            "credentials_used": false
+          },
+          "shadow_book": {
+            "allowed": false,
+            "actor": "command-shadow",
+            "action": "start_book",
+            "reason": "isolation_denied",
+            "broker_called": false,
+            "credentials_used": false
+          }
+        },
+        "credentials_in_export": false,
+        "realCapital": false
+      }
+    },
+    "restore": {
+      "web_revision_before": "web-2",
+      "web_revision_after_rollback": "web-1",
+      "strategy_version": "classic@1",
+      "policy_version": "1",
+      "ledger_independent_of_web": true,
+      "cash_before": "9497.00",
+      "cash_after_restart": "9497.00",
+      "cash_after_restore": "9497.00",
+      "replay_cash": "9497.00",
+      "duplicate_fill": false,
+      "data_loss": "0",
+      "health": "ok",
+      "idempotent": true,
+      "recovery_ms": 2
+    },
+    "reliability": {
+      "suspended": true,
+      "new_exposure_blocked": true,
+      "exit_owner_preserved": true,
+      "recovered": true,
+      "stale_writer_rejected": true,
+      "stop_independent_of_model": true,
+      "stale_feed": "unknown"
+    },
+    "retirement": {
+      "backup_restorable": true,
+      "dirty_work_intact": true,
+      "simultaneous_writers": false,
+      "shared_service_deleted": false,
+      "v1_hosts_started": false,
+      "shared_services_kept": [
+        "postgres",
+        "haproxy",
+        "cloudflare"
+      ],
+      "alerts": {
+        "stale_feed": {
+          "name": "stale_feed",
+          "fired": true,
+          "detail": "unknown"
+        },
+        "writer_conflict": {
+          "name": "writer_conflict",
+          "fired": true,
+          "detail": "stale writer rejected"
+        },
+        "restore_failed": {
+          "name": "restore_failed",
+          "fired": true,
+          "detail": "ledger read failed"
+        }
+      },
+      "runbook": [
+        {
+          "step": "inventory_dirty_work",
+          "done": true
+        },
+        {
+          "step": "confirm_v2_targets",
+          "done": true
+        },
+        {
+          "step": "deny_live_path",
+          "done": true
+        },
+        {
+          "step": "restore_snapshot",
+          "done": true
+        },
+        {
+          "step": "reject_stale_writer",
+          "done": true
+        },
+        {
+          "step": "suspend_and_recover",
+          "done": true
+        },
+        {
+          "step": "rehearse_retirement",
+          "done": true
+        }
+      ],
+      "runbook_tested": true
+    },
+    "live_path": {
+      "allowed": false,
+      "reason": "live_path_disabled",
+      "live_mode": false,
+      "max_live_capital": "0.00",
+      "live_orders": false,
+      "broker_called": false,
+      "blocked_imports": [],
+      "ci_authorizes_capital": false,
+      "execution_identity_live": false,
+      "realCapital": false
+    },
+    "runbook": [
+      {
+        "step": "inventory_dirty_work",
+        "done": true
+      },
+      {
+        "step": "confirm_v2_targets",
+        "done": true
+      },
+      {
+        "step": "deny_live_path",
+        "done": true
+      },
+      {
+        "step": "restore_snapshot",
+        "done": true
+      },
+      {
+        "step": "reject_stale_writer",
+        "done": true
+      },
+      {
+        "step": "suspend_and_recover",
+        "done": true
+      },
+      {
+        "step": "rehearse_retirement",
+        "done": true
+      }
+    ],
+    "denial_line": "Operations stays simulation-only. Live capital stays 0.00. Passing CI cannot authorize capital."
+  },
   "candidate": {
     "id": "184",
     "status": "independent_validation_pending",
     "eligibleForCommand": false
   },
-  "generated_at": "2026-12-24T13:03:27Z"
+  "generated_at": "2026-12-24T13:20:28Z"
 }

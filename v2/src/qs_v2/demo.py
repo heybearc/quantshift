@@ -10,6 +10,7 @@ from .models import DecisionRequest, Quote
 from .experiments import run_experiments
 from .command import run_command
 from .governance import run_governance
+from .ops import run_ops
 from .research import InferenceBudget, ResearchSession, UniverseMember
 from .store import MemoryStore
 
@@ -297,6 +298,7 @@ def demo_bundle() -> dict:
         "experiments": run_experiments(),
         "governance": run_governance(),
         "command": run_command(),
+        "ops": run_ops(),
         "candidate": {
             "id": "184",
             "status": "independent_validation_pending",

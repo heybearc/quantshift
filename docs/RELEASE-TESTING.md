@@ -14,7 +14,7 @@ Then run the area the change touched:
 
 | Change | Command |
 |---|---|
-| Labs, research, experiments, governance, registry, Command | `bash scripts/release-test.sh labs` |
+| Labs, research, experiments, governance, registry, Command, Operations | `bash scripts/release-test.sh labs` |
 
 `labs` includes the gate. Do not pick individual tests at release time.
 

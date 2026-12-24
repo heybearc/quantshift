@@ -29,4 +29,10 @@ export const SHELL_ROUTES: Array<{ path: string; title: string; body: string }> 
   { path: "/command/approvals", title: "Command approvals", body: "Mandate bindings fail closed when digest, parameters, tools, model, scope, or version change." },
   { path: "/command/interventions", title: "Interventions", body: "Pause, reconcile, revoke, and emergency stop stay independent of the model." },
   { path: "/command/briefings", title: "Briefings", body: "Research request 472 links evidence to Labs without replacing Command policy." },
+  { path: "/ops", title: "Operations", body: "Security, restore drills, reliability, rollout targets, and retirement evidence. Simulation only." },
+  { path: "/ops/security", title: "Security boundaries", body: "Runtime identities fail closed. Research cannot approve. Live orders stay denied." },
+  { path: "/ops/restore", title: "Restore drills", body: "Web rollback, process restart, and snapshot restore keep the independent ledger." },
+  { path: "/ops/reliability", title: "Reliability", body: "Suspend, recover, reject a stale writer, and keep the stop path independent of the model." },
+  { path: "/ops/rollout", title: "Rollout targets", body: "v2 deploys to CT209 and CT210. Parked v1 hosts are not a v2 target." },
+  { path: "/ops/retirement", title: "Retirement rehearsal", body: "Backups restore, dirty work stays intact, and shared services stay in place." },
 ];

@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-24
 **Current branch:** main
-**Working on:** QS-07 Command is on STANDBY GREEN CT210; LIVE stays v2.0.0
+**Working on:** QS-08 Operations implemented locally; STANDBY still QS-07; LIVE stays v2.0.0
 
 ---
 
@@ -10,9 +10,10 @@
 **QuantShift v2, simulation only.** D-QS-041 parked v1. D-QS-046 made `/ship` and `/sync` release v2 Labs on CT209/CT210 from `main`. LIVE is BLUE CT209 on `3b3ffdb` / v2.0.0. STANDBY is GREEN CT210 on `007fdce` with QS-07 Command. Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto the v2 hosts.
 
 ### What I'm doing right now
-QS-07 Command is on STANDBY GREEN CT210 at `c7010db`. Simulation mandate, portfolio arbitration, agent roster, interventions, briefing, and research request 472. Candidate 184 stays blocked. Live capital stays 0.00. LIVE remains v2.0.0 on BLUE CT209. Stay simulation-only.
+QS-08 Operations is implemented locally: security identities, restore drill, reliability, CT209/CT210 targets, retirement rehearsal, and T26 live-path denial. Pytest 82. Local Playwright 38/38. STANDBY remains QS-07 at `c7010db`. LIVE remains v2.0.0 on BLUE CT209. Stay simulation-only.
 
 ### Recent completions
+- ✅ 2026-12-24: QS-08 Operations implemented locally. Pytest 82 passed. Local Playwright 38/38. Live path stays disabled. CT209/CT210 remain the v2 targets.
 - ✅ 2026-12-24: QS-07 Command deployed to STANDBY GREEN CT210 at `c7010db`. Pytest 74 passed. Labs Playwright 29/29 on STANDBY. LIVE stays BLUE CT209 on v2.0.0. Candidate 184 stays blocked. Live capital stays 0.00.
 - ✅ 2026-12-24: `/ship` and `/sync` released v2.0.0. qa-01 Labs gate 18/18 plus 4 generated tests. LIVE BLUE CT209. STANDBY GREEN CT210. GitHub tag `v2.0.0`.
 - ✅ 2026-12-24: Ship source is `main`. MCP deploys `/opt/quantshift/v2/apps/web`. Release gate is `scripts/release-test.sh gate|labs`. Cloudy-Work `1b104ac`.
@@ -25,7 +26,7 @@ QS-07 Command is on STANDBY GREEN CT210 at `c7010db`. Simulation mandate, portfo
 
 ### Next steps
 1. Follow `PLAN.md`. The v2 rebuild handoff supersedes the old v1 planned items (D-QS-048).
-2. QS-07 is on STANDBY. Switch LIVE only on explicit `/release`. Stay simulation-only. QS-08 is next.
+2. QS-08 is implemented locally. Deploy STANDBY. Switch LIVE only on explicit `/release`. Stay simulation-only.
 3. Keep v1 recoverable until Level C offboarding.
 4. Do not deploy parked v1 onto CT209/CT210.
 5. Level C deletion of parked v1 containers and the old database waits for a later decision.
@@ -39,7 +40,7 @@ QS-07 Command is on STANDBY GREEN CT210 at `c7010db`. Simulation mandate, portfo
 
 ## Exact Next Command
 ```bash
-# QS-07 is on STANDBY https://green.quantshift.io/command. Stay simulation-only. Do not switch LIVE unless asked. Do not start live capital. Do not deploy parked v1 onto CT209/CT210.
+# QS-08 is implemented locally. Deploy STANDBY. Stay simulation-only. Do not switch LIVE unless asked. Do not start live capital. Do not deploy parked v1 onto CT209/CT210.
 ```
 
 ## Feedback

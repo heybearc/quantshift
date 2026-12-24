@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-24  
 **Current phase:** QS-08 operational readiness  
-**Status:** Pre-production. Simulation only. No live capital.
+**Status:** Pre-production. Simulation only. No live capital. QS-08 is implemented locally and waiting on STANDBY.
 
 This plan is the QuantShift v2 rebuild handoff. It supersedes the v1 production roadmap, the old paper-window gate, and every earlier planned item that assumed v1 continuity. The archived v1 roadmap is `docs/archive/PLAN-v1-production-roadmap-2026-12-24.md`. Full handoff text lives in `v2/docs/handoff/`.
 
@@ -36,12 +36,12 @@ Handoff package: `v2/docs/handoff/00-START-HERE.md` through `06-CURSOR-PROMPTS.m
 
 **Current focus:** QS-08 operational readiness. Stay simulation-only.
 
-- [ ] Security boundaries: separate runtime identities, fail-closed mandates, no live order path (T22, T26 negative proof)
-- [ ] Restore drills: replay after restart, snapshot restore, ledger rebuild from events (T06, T24)
-- [ ] Reliability: one writer per book, stale data as unknown, independent stop paths (T19, T21, T24)
-- [ ] Rollout evidence: confirm CT209/CT210 as the v2 targets before any further authorized deploy (T01)
-- [ ] Retirement evidence: v1 backups restorable, no simultaneous writers, shared services kept (T25)
-- [ ] QS-07 Command remains on STANDBY until an explicit `/release`. LIVE stays v2.0.0.
+- [x] Security boundaries: separate runtime identities, fail-closed mandates, no live order path (T22, T26 negative proof)
+- [x] Restore drills: replay after restart, snapshot restore, ledger rebuild from events (T06, T24)
+- [x] Reliability: one writer per book, stale data as unknown, independent stop paths (T19, T21, T24)
+- [x] Rollout evidence: confirm CT209/CT210 as the v2 targets before any further authorized deploy (T01)
+- [x] Retirement evidence: v1 backups restorable, no simultaneous writers, shared services kept (T25)
+- [ ] QS-08 Operations on STANDBY. QS-07 Command remains on STANDBY until an explicit `/release`. LIVE stays v2.0.0.
 
 ### Completed This Phase
 
@@ -71,7 +71,7 @@ Each item is a deliverable. Validation cannot be toggled off. Status lives here 
 | QS-05 | Experiments | Six equal-start books, Moonshot, Arena, frozen 30-day pilot | T10–T16 | Done |
 | QS-06 | Governance | Registry, candidate 184, validation, scoped approval, rollback | T17–T19 | Done |
 | QS-07 | Command | Arbitration, mandates, roster, briefing, research loop. Shadow then paper. | T18–T23 | On STANDBY |
-| QS-08 | Operational readiness | Security, restore drills, reliability, rollout and retirement evidence | T01, T19–T25 | Next |
+| QS-08 | Operational readiness | Security, restore drills, reliability, rollout and retirement evidence | T01, T19–T25 | Implemented locally |
 | QS-09 | Optional future live pilot | Separate owner decision, limited rollout, independent halt | T26 | Out of current scope |
 
 QS-04, QS-05, QS-06, and QS-07 stay scripted. No paid model call. No paid provider call. Screening defaults are research criteria, not capital authority.
@@ -82,13 +82,13 @@ QS-04, QS-05, QS-06, and QS-07 stay scripted. No paid model call. No paid provid
 
 ### High Priority
 
-- [ ] **QS-08 operational readiness** — Security boundaries, restore drills, reliability, rollout and retirement evidence. Tests T01 and T19–T25.
+- [x] **QS-08 operational readiness** — Security boundaries, restore drills, reliability, rollout and retirement evidence. Tests T01 and T19–T25.
 - [ ] **Keep QS-07 on STANDBY until `/release`** — Command is simulation-only. Candidate 184 stays blocked. Live capital stays 0.00.
 - [ ] **Keep v1 recoverable** — `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Level C deletion waits for a later decision.
 
 ### Medium Priority
 
-- [ ] **T26 negative live-path proof** — Offline test that no enabled live path exists in the present scope. Does not authorize capital.
+- [x] **T26 negative live-path proof** — Offline test that no enabled live path exists in the present scope. Does not authorize capital.
 - [ ] **Level C offboarding of parked v1** — After v2 is confirmed. Do not GitHub-archive `heybearc/quantshift`. Do not run the Level B archive script.
 
 ### Low Priority
@@ -134,7 +134,7 @@ Full text: `v2/docs/handoff/05-ACCEPTANCE.md`. Fixtures: `v2/docs/handoff/04-EXA
 **Objectives:** Clean v2 Labs, Governance, and Command. Simulation only.
 
 ### QS-08 operational readiness
-**Status:** Next  
+**Status:** Implemented locally. Deploy STANDBY next.  
 **Objectives:**
 - Security boundaries and fail-closed authority
 - Restore drills and replay after restart
@@ -167,5 +167,5 @@ Full text: `v2/docs/handoff/05-ACCEPTANCE.md`. Fixtures: `v2/docs/handoff/04-EXA
 - Checkpoint: `v2/docs/CHECKPOINT.md`
 - Disposition: `v2/docs/DISPOSITION.md`
 - Recovery: `v2/docs/RECOVERY.md`
-- Decisions: D-QS-038 through D-QS-048
+- Decisions: D-QS-038 through D-QS-049
 - First useful demo from the handoff remains the five-unit accounting fixture: $5 gross becomes a $1.03 Coinbase loss, and Command cannot allocate to an unvalidated candidate.

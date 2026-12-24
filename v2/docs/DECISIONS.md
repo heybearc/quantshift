@@ -49,3 +49,9 @@
 - Decision: QS-07 runs a simulation Command desk. A draft mandate is default deny with max live capital 0.00. Approved Classic and momentum versions can enter shadow, then paper. Arbitration nets correlated and opposite proposals. Independent risk veto overrides the allocator. Revoked or expired mandates fail at dispatch. Request 472 can ask Labs for research and cannot replace Command policy.
 - Why: Command operates inside owner mandates. Eligibility is still distinct from live capital.
 - Do not: Allocate candidate 184 while validation is pending. Do not start live capital. Do not let Labs rewrite the strategy Command runs.
+
+## D-V2-010: Scripted operations desk
+
+- Decision: QS-08 records security identities, restore drills, reliability, CT209/CT210 rollout targets, and a retirement rehearsal. Runtime identities fail closed. A web rollback cannot rewrite the ledger. Passing CI cannot authorize capital. Live capital stays 0.00.
+- Why: Operational readiness has to prove restore, isolation, and retirement without opening a live path.
+- Do not: Start live capital. Do not start CT101. Do not deploy parked v1 onto CT209/CT210. Do not delete v1 containers or shared services.

@@ -18,6 +18,7 @@ const LINKS = [
   ["/promotions", "Promotions"],
   ["/command", "Command"],
   ["/governance", "Governance"],
+  ["/ops", "Operations"],
 ];
 
 export function LabsNav({ current }: { current: string }) {
