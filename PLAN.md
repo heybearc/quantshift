@@ -1,14 +1,15 @@
 # QuantShift Production Roadmap
 
 **Last Updated:** 2026-12-24
-**Current Status:** QuantShift is pre-production (D-QS-038). v1 is parked (D-QS-041). `/ship` and `/sync` release v2 Labs (D-QS-046). `quantshift.io` serves v2.0.0 on LIVE BLUE CT209. STANDBY GREEN CT210 is synced. Hosts run Ubuntu 26.04.1 LTS and Node 26.15.1 (D-QS-042). Labs runs Next.js 16.5.3 (D-QS-043). No live money.
+**Current Status:** QuantShift is pre-production (D-QS-038). v1 is parked (D-QS-041). `/ship` and `/sync` release v2 Labs (D-QS-046). `quantshift.io` serves v2.0.0 on LIVE BLUE CT209. STANDBY GREEN CT210 has QS-07 Command at `007fdce`. Hosts run Ubuntu 26.04.1 LTS and Node 26.15.1 (D-QS-042). Labs runs Next.js 16.5.3 (D-QS-043). No live money.
 
 ## Backlog
 - v1 is parked and apex serves v2. MCP maps CT209/CT210 and pulls `main`. Remaining: Level C deletion later.
 - [x] QS-05 experiments: six equal-start books, Moonshot, scripted Arena, read-only ingestion, frozen 30-day pilot. Shipped in v2.0.0. Date: 2026-12-24
 - [x] QS-06 governance: registry, candidate 184, independent validation, scoped approval, champion/challenger, rollback. Shipped in v2.0.0. Date: 2026-12-24
 - [x] v2.0.0 `/ship` and `/sync`. LIVE BLUE CT209. STANDBY GREEN CT210. Date: 2026-12-24
-- QS-07 Command through QS-08 operational readiness. QS-09 live capital stays out of scope.
+- [x] QS-07 Command: simulation mandate, arbitration, interventions, briefing, request 472. On STANDBY GREEN CT210. Date: 2026-12-24
+- QS-08 operational readiness. QS-09 live capital stays out of scope.
 - [x] Labs upgraded to Next.js 16.5.3, React 19.3.1, and Tailwind 4.3.5 on CT209/CT210. Date: 2026-12-23
 - Do not deploy parked v1 onto CT209/CT210.
 
@@ -1219,6 +1220,7 @@ Phase 1.5.10 does not start until the paper window passes.
 
 ## ✅ Recently Completed (Last 30 Days)
 
+- [x] QS-07 Command on STANDBY GREEN CT210 (`007fdce`). LIVE stays BLUE CT209 on v2.0.0. Date: 2026-12-24
 - [x] v2.0.0 LIVE on blue CT209 (`3b3ffdb`). QS-05, QS-06, and the Labs release gate. Green synced. Date: 2026-12-24
 - [x] QS-05 experiments done locally on `feature/v2-offline`. Uncommitted. Date: 2026-12-23
 - [x] CT209 and CT210 serve Labs `58cf89b` on Next.js 16.5.3. node_exporter and Alloy are active. Date: 2026-12-23

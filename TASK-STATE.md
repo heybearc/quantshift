@@ -7,7 +7,7 @@
 ---
 
 ## Current Task
-**QuantShift v2, simulation only.** D-QS-041 parked v1. D-QS-046 made `/ship` and `/sync` release v2 Labs on CT209/CT210 from `main`. LIVE is BLUE CT209. STANDBY is GREEN CT210. Both nodes run `3b3ffdb` / v2.0.0. Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto the v2 hosts.
+**QuantShift v2, simulation only.** D-QS-041 parked v1. D-QS-046 made `/ship` and `/sync` release v2 Labs on CT209/CT210 from `main`. LIVE is BLUE CT209 on `3b3ffdb` / v2.0.0. STANDBY is GREEN CT210 on `007fdce` with QS-07 Command. Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto the v2 hosts.
 
 ### What I'm doing right now
 QS-07 Command is on STANDBY GREEN CT210 at `c7010db`. Simulation mandate, portfolio arbitration, agent roster, interventions, briefing, and research request 472. Candidate 184 stays blocked. Live capital stays 0.00. LIVE remains v2.0.0 on BLUE CT209. Stay simulation-only.
@@ -31,7 +31,7 @@ QS-07 Command is on STANDBY GREEN CT210 at `c7010db`. Simulation mandate, portfo
 
 ## Known Issues
 - TypeScript stays on 6.0.3 because `eslint-config-next` 16.5.3 peers `typescript <6.1.0`.
-- HAProxy LIVE is BLUE CT209. STANDBY is GREEN CT210. Both healthy on v2.0.0.
+- HAProxy LIVE is BLUE CT209 on v2.0.0. STANDBY is GREEN CT210 on QS-07 `007fdce`. Both healthy.
 - v1 containers are powered off, not deleted.
 - Domain is in the post-transfer lock (`clientTransferProhibited`, `transferPeriod`).
 - QuantShift `.cloudy-work` pin is still behind Cloudy-Work `1b104ac`.
