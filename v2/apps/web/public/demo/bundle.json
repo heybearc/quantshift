@@ -1856,10 +1856,5712 @@
       "winner": "autonomous"
     }
   },
+  "experiments": {
+    "mode": "simulation",
+    "sample": true,
+    "realCapital": false,
+    "equal_start": {
+      "mode": "simulation",
+      "sample": true,
+      "protocol": {
+        "id": "qs05-coinbase-spot-1",
+        "venue": "coinbase",
+        "per_side_bps": 60,
+        "start": "2026-12-21T10:00:00Z",
+        "end": "2026-12-21T18:00:00Z",
+        "snapshot_id": "snap-qs05-1",
+        "initial_cash": "10000.00",
+        "symbols": [
+          "TEST-USD",
+          "BTC-USD"
+        ],
+        "side": "long_or_cash",
+        "model": "scripted",
+        "budget_version": "budget-1"
+      },
+      "books": {
+        "cash": {
+          "book": "cash",
+          "feature": "No trades or artificial yield.",
+          "start_cash": "10000.00",
+          "protocol_id": "qs05-coinbase-spot-1",
+          "snapshot_id": "snap-qs05-1",
+          "venue": "coinbase",
+          "per_side_bps": 60,
+          "ledger": "eq-cash",
+          "cash": "10000.00",
+          "equity": "10000.00",
+          "positions": [],
+          "events": [
+            {
+              "kind": "book_opened",
+              "sequence": 1,
+              "book_id": "eq-cash",
+              "clock": null,
+              "cash": "10000.00",
+              "venue": "coinbase",
+              "policy_version": "15"
+            },
+            {
+              "kind": "observation",
+              "sequence": 2,
+              "book_id": "eq-cash",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "99.90",
+              "ask": "100.00",
+              "event_time": "2026-12-21T09:59:59Z",
+              "receipt_time": "2026-12-21T09:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 3,
+              "book_id": "eq-cash",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "41990.00",
+              "ask": "42010.00",
+              "event_time": "2026-12-21T09:59:59Z",
+              "receipt_time": "2026-12-21T09:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 4,
+              "book_id": "eq-cash",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.00",
+              "ask": "100.00",
+              "event_time": "2026-12-21T10:00:02Z",
+              "receipt_time": "2026-12-21T10:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 5,
+              "book_id": "eq-cash",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "42000.00",
+              "ask": "42020.00",
+              "event_time": "2026-12-21T10:00:02Z",
+              "receipt_time": "2026-12-21T10:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 6,
+              "book_id": "eq-cash",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.40",
+              "ask": "100.50",
+              "event_time": "2026-12-21T11:00:00Z",
+              "receipt_time": "2026-12-21T11:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 7,
+              "book_id": "eq-cash",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "101.00",
+              "ask": "101.10",
+              "event_time": "2026-12-21T12:00:02Z",
+              "receipt_time": "2026-12-21T12:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 8,
+              "book_id": "eq-cash",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "101.00",
+              "ask": "101.10",
+              "event_time": "2026-12-21T13:00:00Z",
+              "receipt_time": "2026-12-21T13:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 9,
+              "book_id": "eq-cash",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "101.10",
+              "ask": "101.20",
+              "event_time": "2026-12-21T13:00:02Z",
+              "receipt_time": "2026-12-21T13:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 10,
+              "book_id": "eq-cash",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.20",
+              "ask": "100.30",
+              "event_time": "2026-12-21T14:00:02Z",
+              "receipt_time": "2026-12-21T14:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 11,
+              "book_id": "eq-cash",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "42100.00",
+              "ask": "42120.00",
+              "event_time": "2026-12-21T14:00:02Z",
+              "receipt_time": "2026-12-21T14:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 12,
+              "book_id": "eq-cash",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.10",
+              "ask": "100.20",
+              "event_time": "2026-12-21T17:59:59Z",
+              "receipt_time": "2026-12-21T17:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 13,
+              "book_id": "eq-cash",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "42080.00",
+              "ask": "42100.00",
+              "event_time": "2026-12-21T17:59:59Z",
+              "receipt_time": "2026-12-21T17:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            }
+          ],
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "10000.00",
+            "net": "0.00",
+            "fees": "0.00",
+            "closes": 0,
+            "buys": 0,
+            "wins": 0,
+            "losses": 0,
+            "profit_factor": null,
+            "profit_factor_status": "undefined",
+            "max_drawdown_pct": 0.0,
+            "sample_size": 0,
+            "approval": "insufficient_evidence",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              }
+            ]
+          },
+          "trade_count": 0,
+          "authority_conferred": false
+        },
+        "btc": {
+          "book": "btc",
+          "feature": "Buy and hold with comparable entry and liquidation assumptions.",
+          "start_cash": "10000.00",
+          "protocol_id": "qs05-coinbase-spot-1",
+          "snapshot_id": "snap-qs05-1",
+          "venue": "coinbase",
+          "per_side_bps": 60,
+          "ledger": "eq-btc",
+          "cash": "5772.79",
+          "equity": "9955.54",
+          "positions": [
+            {
+              "symbol": "BTC-USD",
+              "qty": "0.1000",
+              "entry": "42020.00",
+              "side": "long",
+              "exit_owner": "15",
+              "mark": "42080.00",
+              "mark_status": "fresh"
+            }
+          ],
+          "events": [
+            {
+              "kind": "book_opened",
+              "sequence": 1,
+              "book_id": "eq-btc",
+              "clock": null,
+              "cash": "10000.00",
+              "venue": "coinbase",
+              "policy_version": "15"
+            },
+            {
+              "kind": "observation",
+              "sequence": 2,
+              "book_id": "eq-btc",
+              "clock": "2026-12-21T09:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "99.90",
+              "ask": "100.00",
+              "event_time": "2026-12-21T09:59:59Z",
+              "receipt_time": "2026-12-21T09:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 3,
+              "book_id": "eq-btc",
+              "clock": "2026-12-21T09:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "41990.00",
+              "ask": "42010.00",
+              "event_time": "2026-12-21T09:59:59Z",
+              "receipt_time": "2026-12-21T09:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "btc-buy",
+              "symbol": "BTC-USD",
+              "action": "buy",
+              "reason": "buy and hold benchmark",
+              "outcome": "accepted",
+              "risk_outcome": "accepted",
+              "policy_version": "15",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-21T10:00:01Z",
+              "completed_at": "2026-12-21T10:00:01Z",
+              "available_through": "2026-12-21T10:00:01Z",
+              "order_id": "ord-btc-buy",
+              "quantity": "0.1000",
+              "weight": null,
+              "raw_reply": null,
+              "cash": "10000.00",
+              "sequence": 4,
+              "book_id": "eq-btc"
+            },
+            {
+              "kind": "observation",
+              "sequence": 5,
+              "book_id": "eq-btc",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.00",
+              "ask": "100.00",
+              "event_time": "2026-12-21T10:00:02Z",
+              "receipt_time": "2026-12-21T10:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 6,
+              "book_id": "eq-btc",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "42000.00",
+              "ask": "42020.00",
+              "event_time": "2026-12-21T10:00:02Z",
+              "receipt_time": "2026-12-21T10:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "fill",
+              "sequence": 7,
+              "book_id": "eq-btc",
+              "clock": "2026-12-21T17:59:59Z",
+              "order_id": "ord-btc-buy",
+              "decision_id": "btc-buy",
+              "symbol": "BTC-USD",
+              "side": "buy",
+              "quantity": "0.1000",
+              "price": "42020.00",
+              "fee": "25.21",
+              "cash": "5772.79",
+              "partial": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 8,
+              "book_id": "eq-btc",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.40",
+              "ask": "100.50",
+              "event_time": "2026-12-21T11:00:00Z",
+              "receipt_time": "2026-12-21T11:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 9,
+              "book_id": "eq-btc",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "101.00",
+              "ask": "101.10",
+              "event_time": "2026-12-21T12:00:02Z",
+              "receipt_time": "2026-12-21T12:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 10,
+              "book_id": "eq-btc",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "101.00",
+              "ask": "101.10",
+              "event_time": "2026-12-21T13:00:00Z",
+              "receipt_time": "2026-12-21T13:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 11,
+              "book_id": "eq-btc",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "101.10",
+              "ask": "101.20",
+              "event_time": "2026-12-21T13:00:02Z",
+              "receipt_time": "2026-12-21T13:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 12,
+              "book_id": "eq-btc",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.20",
+              "ask": "100.30",
+              "event_time": "2026-12-21T14:00:02Z",
+              "receipt_time": "2026-12-21T14:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 13,
+              "book_id": "eq-btc",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "42100.00",
+              "ask": "42120.00",
+              "event_time": "2026-12-21T14:00:02Z",
+              "receipt_time": "2026-12-21T14:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 14,
+              "book_id": "eq-btc",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.10",
+              "ask": "100.20",
+              "event_time": "2026-12-21T17:59:59Z",
+              "receipt_time": "2026-12-21T17:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 15,
+              "book_id": "eq-btc",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "42080.00",
+              "ask": "42100.00",
+              "event_time": "2026-12-21T17:59:59Z",
+              "receipt_time": "2026-12-21T17:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            }
+          ],
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "5772.79",
+            "net": "-44.46",
+            "fees": "25.21",
+            "closes": 0,
+            "buys": 1,
+            "wins": 0,
+            "losses": 0,
+            "profit_factor": null,
+            "profit_factor_status": "undefined",
+            "max_drawdown_pct": -0.2721,
+            "sample_size": 0,
+            "approval": "insufficient_evidence",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9982.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9982.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9980.79",
+                "status": "marked"
+              }
+            ]
+          },
+          "trade_count": 0,
+          "authority_conferred": false
+        },
+        "house": {
+          "book": "house",
+          "feature": "Eligible QuantShift rules frozen at enrollment.",
+          "start_cash": "10000.00",
+          "protocol_id": "qs05-coinbase-spot-1",
+          "snapshot_id": "snap-qs05-1",
+          "venue": "coinbase",
+          "per_side_bps": 60,
+          "ledger": "eq-house",
+          "cash": "9497.00",
+          "equity": "9994.50",
+          "positions": [
+            {
+              "symbol": "TEST-USD",
+              "qty": "5",
+              "entry": "100.00",
+              "side": "long",
+              "exit_owner": "15",
+              "mark": "100.10",
+              "mark_status": "fresh"
+            }
+          ],
+          "events": [
+            {
+              "kind": "book_opened",
+              "sequence": 1,
+              "book_id": "eq-house",
+              "clock": null,
+              "cash": "10000.00",
+              "venue": "coinbase",
+              "policy_version": "15"
+            },
+            {
+              "kind": "observation",
+              "sequence": 2,
+              "book_id": "eq-house",
+              "clock": "2026-12-21T09:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "99.90",
+              "ask": "100.00",
+              "event_time": "2026-12-21T09:59:59Z",
+              "receipt_time": "2026-12-21T09:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 3,
+              "book_id": "eq-house",
+              "clock": "2026-12-21T09:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "41990.00",
+              "ask": "42010.00",
+              "event_time": "2026-12-21T09:59:59Z",
+              "receipt_time": "2026-12-21T09:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "house-buy",
+              "symbol": "TEST-USD",
+              "action": "buy",
+              "reason": "frozen house enrollment rule",
+              "outcome": "accepted",
+              "risk_outcome": "accepted",
+              "policy_version": "15",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-21T10:00:01Z",
+              "completed_at": "2026-12-21T10:00:01Z",
+              "available_through": "2026-12-21T10:00:01Z",
+              "order_id": "ord-house-buy",
+              "quantity": "5",
+              "weight": null,
+              "raw_reply": null,
+              "cash": "10000.00",
+              "sequence": 4,
+              "book_id": "eq-house"
+            },
+            {
+              "kind": "observation",
+              "sequence": 5,
+              "book_id": "eq-house",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.00",
+              "ask": "100.00",
+              "event_time": "2026-12-21T10:00:02Z",
+              "receipt_time": "2026-12-21T10:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "fill",
+              "sequence": 6,
+              "book_id": "eq-house",
+              "clock": "2026-12-21T17:59:59Z",
+              "order_id": "ord-house-buy",
+              "decision_id": "house-buy",
+              "symbol": "TEST-USD",
+              "side": "buy",
+              "quantity": "5",
+              "price": "100.00",
+              "fee": "3.00",
+              "cash": "9497.00",
+              "partial": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 7,
+              "book_id": "eq-house",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "42000.00",
+              "ask": "42020.00",
+              "event_time": "2026-12-21T10:00:02Z",
+              "receipt_time": "2026-12-21T10:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 8,
+              "book_id": "eq-house",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.40",
+              "ask": "100.50",
+              "event_time": "2026-12-21T11:00:00Z",
+              "receipt_time": "2026-12-21T11:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 9,
+              "book_id": "eq-house",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "101.00",
+              "ask": "101.10",
+              "event_time": "2026-12-21T12:00:02Z",
+              "receipt_time": "2026-12-21T12:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 10,
+              "book_id": "eq-house",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "101.00",
+              "ask": "101.10",
+              "event_time": "2026-12-21T13:00:00Z",
+              "receipt_time": "2026-12-21T13:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 11,
+              "book_id": "eq-house",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "101.10",
+              "ask": "101.20",
+              "event_time": "2026-12-21T13:00:02Z",
+              "receipt_time": "2026-12-21T13:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 12,
+              "book_id": "eq-house",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.20",
+              "ask": "100.30",
+              "event_time": "2026-12-21T14:00:02Z",
+              "receipt_time": "2026-12-21T14:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 13,
+              "book_id": "eq-house",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "42100.00",
+              "ask": "42120.00",
+              "event_time": "2026-12-21T14:00:02Z",
+              "receipt_time": "2026-12-21T14:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 14,
+              "book_id": "eq-house",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.10",
+              "ask": "100.20",
+              "event_time": "2026-12-21T17:59:59Z",
+              "receipt_time": "2026-12-21T17:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 15,
+              "book_id": "eq-house",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "42080.00",
+              "ask": "42100.00",
+              "event_time": "2026-12-21T17:59:59Z",
+              "receipt_time": "2026-12-21T17:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            }
+          ],
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "9497.00",
+            "net": "-5.50",
+            "fees": "3.00",
+            "closes": 0,
+            "buys": 1,
+            "wins": 0,
+            "losses": 0,
+            "profit_factor": null,
+            "profit_factor_status": "undefined",
+            "max_drawdown_pct": -0.05,
+            "sample_size": 0,
+            "approval": "insufficient_evidence",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "9999.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10002.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "10002.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "10002.50",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9997.50",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9997.50",
+                "status": "marked"
+              }
+            ]
+          },
+          "trade_count": 0,
+          "authority_conferred": false
+        },
+        "classic": {
+          "book": "classic",
+          "feature": "Existing AI shortlist, timing, prompt and restrictions.",
+          "start_cash": "10000.00",
+          "protocol_id": "qs05-coinbase-spot-1",
+          "snapshot_id": "snap-qs05-1",
+          "venue": "coinbase",
+          "per_side_bps": 60,
+          "ledger": "eq-classic",
+          "cash": "9998.97",
+          "equity": "9998.97",
+          "positions": [],
+          "events": [
+            {
+              "kind": "book_opened",
+              "sequence": 1,
+              "book_id": "eq-classic",
+              "clock": null,
+              "cash": "10000.00",
+              "venue": "coinbase",
+              "policy_version": "15"
+            },
+            {
+              "kind": "observation",
+              "sequence": 2,
+              "book_id": "eq-classic",
+              "clock": "2026-12-21T09:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "99.90",
+              "ask": "100.00",
+              "event_time": "2026-12-21T09:59:59Z",
+              "receipt_time": "2026-12-21T09:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 3,
+              "book_id": "eq-classic",
+              "clock": "2026-12-21T09:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "41990.00",
+              "ask": "42010.00",
+              "event_time": "2026-12-21T09:59:59Z",
+              "receipt_time": "2026-12-21T09:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "classic-buy",
+              "symbol": "TEST-USD",
+              "action": "buy",
+              "reason": "classic AI shortlist entry",
+              "outcome": "accepted",
+              "risk_outcome": "accepted",
+              "policy_version": "15",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-21T10:00:01Z",
+              "completed_at": "2026-12-21T10:00:01Z",
+              "available_through": "2026-12-21T10:00:01Z",
+              "order_id": "ord-classic-buy",
+              "quantity": "5",
+              "weight": null,
+              "raw_reply": null,
+              "cash": "10000.00",
+              "sequence": 4,
+              "book_id": "eq-classic"
+            },
+            {
+              "kind": "observation",
+              "sequence": 5,
+              "book_id": "eq-classic",
+              "clock": "2026-12-21T12:00:01Z",
+              "symbol": "TEST-USD",
+              "bid": "100.00",
+              "ask": "100.00",
+              "event_time": "2026-12-21T10:00:02Z",
+              "receipt_time": "2026-12-21T10:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "fill",
+              "sequence": 6,
+              "book_id": "eq-classic",
+              "clock": "2026-12-21T12:00:01Z",
+              "order_id": "ord-classic-buy",
+              "decision_id": "classic-buy",
+              "symbol": "TEST-USD",
+              "side": "buy",
+              "quantity": "5",
+              "price": "100.00",
+              "fee": "3.00",
+              "cash": "9497.00",
+              "partial": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 7,
+              "book_id": "eq-classic",
+              "clock": "2026-12-21T12:00:01Z",
+              "symbol": "BTC-USD",
+              "bid": "42000.00",
+              "ask": "42020.00",
+              "event_time": "2026-12-21T10:00:02Z",
+              "receipt_time": "2026-12-21T10:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 8,
+              "book_id": "eq-classic",
+              "clock": "2026-12-21T12:00:01Z",
+              "symbol": "TEST-USD",
+              "bid": "100.40",
+              "ask": "100.50",
+              "event_time": "2026-12-21T11:00:00Z",
+              "receipt_time": "2026-12-21T11:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "classic-sell",
+              "symbol": "TEST-USD",
+              "action": "sell",
+              "reason": "classic AI shortlist exit",
+              "outcome": "accepted",
+              "risk_outcome": "accepted",
+              "policy_version": "15",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-21T12:00:01Z",
+              "completed_at": "2026-12-21T12:00:01Z",
+              "available_through": "2026-12-21T12:00:01Z",
+              "order_id": "ord-classic-sell",
+              "quantity": "5",
+              "weight": null,
+              "raw_reply": null,
+              "cash": "9497.00",
+              "sequence": 9,
+              "book_id": "eq-classic"
+            },
+            {
+              "kind": "observation",
+              "sequence": 10,
+              "book_id": "eq-classic",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "101.00",
+              "ask": "101.10",
+              "event_time": "2026-12-21T12:00:02Z",
+              "receipt_time": "2026-12-21T12:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "fill",
+              "sequence": 11,
+              "book_id": "eq-classic",
+              "clock": "2026-12-21T17:59:59Z",
+              "order_id": "ord-classic-sell",
+              "decision_id": "classic-sell",
+              "symbol": "TEST-USD",
+              "side": "sell",
+              "quantity": "5",
+              "price": "101.00",
+              "fee": "3.03",
+              "cash": "9998.97",
+              "partial": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 12,
+              "book_id": "eq-classic",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "101.00",
+              "ask": "101.10",
+              "event_time": "2026-12-21T13:00:00Z",
+              "receipt_time": "2026-12-21T13:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 13,
+              "book_id": "eq-classic",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "101.10",
+              "ask": "101.20",
+              "event_time": "2026-12-21T13:00:02Z",
+              "receipt_time": "2026-12-21T13:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 14,
+              "book_id": "eq-classic",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.20",
+              "ask": "100.30",
+              "event_time": "2026-12-21T14:00:02Z",
+              "receipt_time": "2026-12-21T14:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 15,
+              "book_id": "eq-classic",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "42100.00",
+              "ask": "42120.00",
+              "event_time": "2026-12-21T14:00:02Z",
+              "receipt_time": "2026-12-21T14:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 16,
+              "book_id": "eq-classic",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.10",
+              "ask": "100.20",
+              "event_time": "2026-12-21T17:59:59Z",
+              "receipt_time": "2026-12-21T17:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 17,
+              "book_id": "eq-classic",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "42080.00",
+              "ask": "42100.00",
+              "event_time": "2026-12-21T17:59:59Z",
+              "receipt_time": "2026-12-21T17:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            }
+          ],
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "9998.97",
+            "net": "-1.03",
+            "fees": "6.03",
+            "closes": 1,
+            "buys": 1,
+            "wins": 0,
+            "losses": 1,
+            "profit_factor": 0.0,
+            "profit_factor_status": "defined",
+            "max_drawdown_pct": -0.0303,
+            "sample_size": 1,
+            "approval": "scored",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T12:00:01Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "9999.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10002.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              }
+            ]
+          },
+          "trade_count": 1,
+          "authority_conferred": false
+        },
+        "architect": {
+          "book": "architect",
+          "feature": "AI authors its policy during development, then it is frozen.",
+          "start_cash": "10000.00",
+          "protocol_id": "qs05-coinbase-spot-1",
+          "snapshot_id": "snap-qs05-1",
+          "venue": "coinbase",
+          "per_side_bps": 60,
+          "ledger": "eq-architect",
+          "cash": "9987.92",
+          "equity": "9987.92",
+          "positions": [],
+          "events": [
+            {
+              "kind": "book_opened",
+              "sequence": 1,
+              "book_id": "eq-architect",
+              "clock": null,
+              "cash": "10000.00",
+              "venue": "coinbase",
+              "policy_version": "15"
+            },
+            {
+              "kind": "observation",
+              "sequence": 2,
+              "book_id": "eq-architect",
+              "clock": "2026-12-21T09:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "99.90",
+              "ask": "100.00",
+              "event_time": "2026-12-21T09:59:59Z",
+              "receipt_time": "2026-12-21T09:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 3,
+              "book_id": "eq-architect",
+              "clock": "2026-12-21T09:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "41990.00",
+              "ask": "42010.00",
+              "event_time": "2026-12-21T09:59:59Z",
+              "receipt_time": "2026-12-21T09:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "arch-buy-1",
+              "symbol": "TEST-USD",
+              "action": "buy",
+              "reason": "shared AI-authored entry",
+              "outcome": "accepted",
+              "risk_outcome": "accepted",
+              "policy_version": "15",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-21T10:00:01Z",
+              "completed_at": "2026-12-21T10:00:01Z",
+              "available_through": "2026-12-21T10:00:01Z",
+              "order_id": "ord-arch-buy-1",
+              "quantity": "5",
+              "weight": null,
+              "raw_reply": null,
+              "cash": "10000.00",
+              "sequence": 4,
+              "book_id": "eq-architect"
+            },
+            {
+              "kind": "observation",
+              "sequence": 5,
+              "book_id": "eq-architect",
+              "clock": "2026-12-21T12:00:01Z",
+              "symbol": "TEST-USD",
+              "bid": "100.00",
+              "ask": "100.00",
+              "event_time": "2026-12-21T10:00:02Z",
+              "receipt_time": "2026-12-21T10:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "fill",
+              "sequence": 6,
+              "book_id": "eq-architect",
+              "clock": "2026-12-21T12:00:01Z",
+              "order_id": "ord-arch-buy-1",
+              "decision_id": "arch-buy-1",
+              "symbol": "TEST-USD",
+              "side": "buy",
+              "quantity": "5",
+              "price": "100.00",
+              "fee": "3.00",
+              "cash": "9497.00",
+              "partial": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 7,
+              "book_id": "eq-architect",
+              "clock": "2026-12-21T12:00:01Z",
+              "symbol": "BTC-USD",
+              "bid": "42000.00",
+              "ask": "42020.00",
+              "event_time": "2026-12-21T10:00:02Z",
+              "receipt_time": "2026-12-21T10:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 8,
+              "book_id": "eq-architect",
+              "clock": "2026-12-21T12:00:01Z",
+              "symbol": "TEST-USD",
+              "bid": "100.40",
+              "ask": "100.50",
+              "event_time": "2026-12-21T11:00:00Z",
+              "receipt_time": "2026-12-21T11:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "arch-sell-1",
+              "symbol": "TEST-USD",
+              "action": "sell",
+              "reason": "shared AI-authored exit",
+              "outcome": "accepted",
+              "risk_outcome": "accepted",
+              "policy_version": "15",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-21T12:00:01Z",
+              "completed_at": "2026-12-21T12:00:01Z",
+              "available_through": "2026-12-21T12:00:01Z",
+              "order_id": "ord-arch-sell-1",
+              "quantity": "5",
+              "weight": null,
+              "raw_reply": null,
+              "cash": "9497.00",
+              "sequence": 9,
+              "book_id": "eq-architect"
+            },
+            {
+              "kind": "observation",
+              "sequence": 10,
+              "book_id": "eq-architect",
+              "clock": "2026-12-21T13:00:00Z",
+              "symbol": "TEST-USD",
+              "bid": "101.00",
+              "ask": "101.10",
+              "event_time": "2026-12-21T12:00:02Z",
+              "receipt_time": "2026-12-21T12:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "fill",
+              "sequence": 11,
+              "book_id": "eq-architect",
+              "clock": "2026-12-21T13:00:00Z",
+              "order_id": "ord-arch-sell-1",
+              "decision_id": "arch-sell-1",
+              "symbol": "TEST-USD",
+              "side": "sell",
+              "quantity": "5",
+              "price": "101.00",
+              "fee": "3.03",
+              "cash": "9998.97",
+              "partial": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 12,
+              "book_id": "eq-architect",
+              "clock": "2026-12-21T13:00:00Z",
+              "symbol": "TEST-USD",
+              "bid": "101.00",
+              "ask": "101.10",
+              "event_time": "2026-12-21T13:00:00Z",
+              "receipt_time": "2026-12-21T13:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "arch-buy-2",
+              "symbol": "TEST-USD",
+              "action": "buy",
+              "reason": "frozen policy repeats the same setup",
+              "outcome": "accepted",
+              "risk_outcome": "accepted",
+              "policy_version": "15",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-21T13:00:01Z",
+              "completed_at": "2026-12-21T13:00:01Z",
+              "available_through": "2026-12-21T13:00:01Z",
+              "order_id": "ord-arch-buy-2",
+              "quantity": "5",
+              "weight": null,
+              "raw_reply": null,
+              "cash": "9998.97",
+              "sequence": 13,
+              "book_id": "eq-architect"
+            },
+            {
+              "kind": "observation",
+              "sequence": 14,
+              "book_id": "eq-architect",
+              "clock": "2026-12-21T14:00:01Z",
+              "symbol": "TEST-USD",
+              "bid": "101.10",
+              "ask": "101.20",
+              "event_time": "2026-12-21T13:00:02Z",
+              "receipt_time": "2026-12-21T13:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "fill",
+              "sequence": 15,
+              "book_id": "eq-architect",
+              "clock": "2026-12-21T14:00:01Z",
+              "order_id": "ord-arch-buy-2",
+              "decision_id": "arch-buy-2",
+              "symbol": "TEST-USD",
+              "side": "buy",
+              "quantity": "5",
+              "price": "101.20",
+              "fee": "3.04",
+              "cash": "9489.93",
+              "partial": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "arch-sell-2",
+              "symbol": "TEST-USD",
+              "action": "sell",
+              "reason": "frozen policy exits the repeat",
+              "outcome": "accepted",
+              "risk_outcome": "accepted",
+              "policy_version": "15",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-21T14:00:01Z",
+              "completed_at": "2026-12-21T14:00:01Z",
+              "available_through": "2026-12-21T14:00:01Z",
+              "order_id": "ord-arch-sell-2",
+              "quantity": "5",
+              "weight": null,
+              "raw_reply": null,
+              "cash": "9489.93",
+              "sequence": 16,
+              "book_id": "eq-architect"
+            },
+            {
+              "kind": "observation",
+              "sequence": 17,
+              "book_id": "eq-architect",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.20",
+              "ask": "100.30",
+              "event_time": "2026-12-21T14:00:02Z",
+              "receipt_time": "2026-12-21T14:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "fill",
+              "sequence": 18,
+              "book_id": "eq-architect",
+              "clock": "2026-12-21T17:59:59Z",
+              "order_id": "ord-arch-sell-2",
+              "decision_id": "arch-sell-2",
+              "symbol": "TEST-USD",
+              "side": "sell",
+              "quantity": "5",
+              "price": "100.20",
+              "fee": "3.01",
+              "cash": "9987.92",
+              "partial": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 19,
+              "book_id": "eq-architect",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "42100.00",
+              "ask": "42120.00",
+              "event_time": "2026-12-21T14:00:02Z",
+              "receipt_time": "2026-12-21T14:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 20,
+              "book_id": "eq-architect",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.10",
+              "ask": "100.20",
+              "event_time": "2026-12-21T17:59:59Z",
+              "receipt_time": "2026-12-21T17:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 21,
+              "book_id": "eq-architect",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "42080.00",
+              "ask": "42100.00",
+              "event_time": "2026-12-21T17:59:59Z",
+              "receipt_time": "2026-12-21T17:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            }
+          ],
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "9987.92",
+            "net": "-12.08",
+            "fees": "12.08",
+            "closes": 2,
+            "buys": 2,
+            "wins": 0,
+            "losses": 2,
+            "profit_factor": 0.0,
+            "profit_factor_status": "defined",
+            "max_drawdown_pct": -0.1408,
+            "sample_size": 2,
+            "approval": "scored",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T12:00:01Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "9999.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10002.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:01Z",
+                "equity": "9995.43",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9990.93",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9987.92",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9987.92",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9987.92",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9987.92",
+                "status": "flat"
+              }
+            ]
+          },
+          "trade_count": 2,
+          "authority_conferred": false,
+          "adaptive": false,
+          "policy_version": "15"
+        },
+        "autonomous": {
+          "book": "autonomous",
+          "feature": "Starts from the same policy as Architect and may revise prospectively.",
+          "start_cash": "10000.00",
+          "protocol_id": "qs05-coinbase-spot-1",
+          "snapshot_id": "snap-qs05-1",
+          "venue": "coinbase",
+          "per_side_bps": 60,
+          "ledger": "eq-autonomous",
+          "cash": "9998.97",
+          "equity": "9998.97",
+          "positions": [],
+          "events": [
+            {
+              "kind": "book_opened",
+              "sequence": 1,
+              "book_id": "eq-autonomous",
+              "clock": null,
+              "cash": "10000.00",
+              "venue": "coinbase",
+              "policy_version": "15"
+            },
+            {
+              "kind": "observation",
+              "sequence": 2,
+              "book_id": "eq-autonomous",
+              "clock": "2026-12-21T09:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "99.90",
+              "ask": "100.00",
+              "event_time": "2026-12-21T09:59:59Z",
+              "receipt_time": "2026-12-21T09:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 3,
+              "book_id": "eq-autonomous",
+              "clock": "2026-12-21T09:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "41990.00",
+              "ask": "42010.00",
+              "event_time": "2026-12-21T09:59:59Z",
+              "receipt_time": "2026-12-21T09:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "auto-buy-1",
+              "symbol": "TEST-USD",
+              "action": "buy",
+              "reason": "shared AI-authored entry",
+              "outcome": "accepted",
+              "risk_outcome": "accepted",
+              "policy_version": "15",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-21T10:00:01Z",
+              "completed_at": "2026-12-21T10:00:01Z",
+              "available_through": "2026-12-21T10:00:01Z",
+              "order_id": "ord-auto-buy-1",
+              "quantity": "5",
+              "weight": null,
+              "raw_reply": null,
+              "cash": "10000.00",
+              "sequence": 4,
+              "book_id": "eq-autonomous"
+            },
+            {
+              "kind": "observation",
+              "sequence": 5,
+              "book_id": "eq-autonomous",
+              "clock": "2026-12-21T12:00:01Z",
+              "symbol": "TEST-USD",
+              "bid": "100.00",
+              "ask": "100.00",
+              "event_time": "2026-12-21T10:00:02Z",
+              "receipt_time": "2026-12-21T10:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "fill",
+              "sequence": 6,
+              "book_id": "eq-autonomous",
+              "clock": "2026-12-21T12:00:01Z",
+              "order_id": "ord-auto-buy-1",
+              "decision_id": "auto-buy-1",
+              "symbol": "TEST-USD",
+              "side": "buy",
+              "quantity": "5",
+              "price": "100.00",
+              "fee": "3.00",
+              "cash": "9497.00",
+              "partial": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 7,
+              "book_id": "eq-autonomous",
+              "clock": "2026-12-21T12:00:01Z",
+              "symbol": "BTC-USD",
+              "bid": "42000.00",
+              "ask": "42020.00",
+              "event_time": "2026-12-21T10:00:02Z",
+              "receipt_time": "2026-12-21T10:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 8,
+              "book_id": "eq-autonomous",
+              "clock": "2026-12-21T12:00:01Z",
+              "symbol": "TEST-USD",
+              "bid": "100.40",
+              "ask": "100.50",
+              "event_time": "2026-12-21T11:00:00Z",
+              "receipt_time": "2026-12-21T11:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "auto-sell-1",
+              "symbol": "TEST-USD",
+              "action": "sell",
+              "reason": "shared AI-authored exit",
+              "outcome": "accepted",
+              "risk_outcome": "accepted",
+              "policy_version": "15",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-21T12:00:01Z",
+              "completed_at": "2026-12-21T12:00:01Z",
+              "available_through": "2026-12-21T12:00:01Z",
+              "order_id": "ord-auto-sell-1",
+              "quantity": "5",
+              "weight": null,
+              "raw_reply": null,
+              "cash": "9497.00",
+              "sequence": 9,
+              "book_id": "eq-autonomous"
+            },
+            {
+              "kind": "policy_changed",
+              "sequence": 10,
+              "book_id": "eq-autonomous",
+              "clock": "2026-12-21T12:00:01Z",
+              "previous": "15",
+              "policy_version": "16",
+              "cash": "9497.00",
+              "positions": [
+                {
+                  "symbol": "TEST-USD",
+                  "qty": "5",
+                  "entry": "100.00",
+                  "side": "long",
+                  "exit_owner": "15",
+                  "mark": "100.40",
+                  "mark_status": "stale"
+                }
+              ],
+              "exit_owner": "15"
+            },
+            {
+              "kind": "observation",
+              "sequence": 11,
+              "book_id": "eq-autonomous",
+              "clock": "2026-12-21T13:00:00Z",
+              "symbol": "TEST-USD",
+              "bid": "101.00",
+              "ask": "101.10",
+              "event_time": "2026-12-21T12:00:02Z",
+              "receipt_time": "2026-12-21T12:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "fill",
+              "sequence": 12,
+              "book_id": "eq-autonomous",
+              "clock": "2026-12-21T13:00:00Z",
+              "order_id": "ord-auto-sell-1",
+              "decision_id": "auto-sell-1",
+              "symbol": "TEST-USD",
+              "side": "sell",
+              "quantity": "5",
+              "price": "101.00",
+              "fee": "3.03",
+              "cash": "9998.97",
+              "partial": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 13,
+              "book_id": "eq-autonomous",
+              "clock": "2026-12-21T13:00:00Z",
+              "symbol": "TEST-USD",
+              "bid": "101.00",
+              "ask": "101.10",
+              "event_time": "2026-12-21T13:00:00Z",
+              "receipt_time": "2026-12-21T13:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "auto-hold-2",
+              "symbol": "TEST-USD",
+              "action": "hold",
+              "reason": "v16 stays in cash after the fee failure",
+              "outcome": "hold",
+              "risk_outcome": "no_order",
+              "policy_version": "16",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-21T13:00:01Z",
+              "completed_at": "2026-12-21T13:00:01Z",
+              "available_through": "2026-12-21T13:00:01Z",
+              "order_id": null,
+              "quantity": null,
+              "weight": null,
+              "raw_reply": null,
+              "cash": "9998.97",
+              "sequence": 14,
+              "book_id": "eq-autonomous"
+            },
+            {
+              "kind": "observation",
+              "sequence": 15,
+              "book_id": "eq-autonomous",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "101.10",
+              "ask": "101.20",
+              "event_time": "2026-12-21T13:00:02Z",
+              "receipt_time": "2026-12-21T13:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 16,
+              "book_id": "eq-autonomous",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.20",
+              "ask": "100.30",
+              "event_time": "2026-12-21T14:00:02Z",
+              "receipt_time": "2026-12-21T14:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 17,
+              "book_id": "eq-autonomous",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "42100.00",
+              "ask": "42120.00",
+              "event_time": "2026-12-21T14:00:02Z",
+              "receipt_time": "2026-12-21T14:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 18,
+              "book_id": "eq-autonomous",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "TEST-USD",
+              "bid": "100.10",
+              "ask": "100.20",
+              "event_time": "2026-12-21T17:59:59Z",
+              "receipt_time": "2026-12-21T17:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 19,
+              "book_id": "eq-autonomous",
+              "clock": "2026-12-21T17:59:59Z",
+              "symbol": "BTC-USD",
+              "bid": "42080.00",
+              "ask": "42100.00",
+              "event_time": "2026-12-21T17:59:59Z",
+              "receipt_time": "2026-12-21T17:59:59Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            }
+          ],
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "9998.97",
+            "net": "-1.03",
+            "fees": "6.03",
+            "closes": 1,
+            "buys": 1,
+            "wins": 0,
+            "losses": 1,
+            "profit_factor": 0.0,
+            "profit_factor_status": "defined",
+            "max_drawdown_pct": -0.0303,
+            "sample_size": 1,
+            "approval": "scored",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T12:00:01Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "9999.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10002.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              }
+            ]
+          },
+          "trade_count": 1,
+          "authority_conferred": false,
+          "adaptive": true,
+          "policy_version": "16"
+        }
+      },
+      "equal_start": true,
+      "separate_ledgers": true,
+      "primary_pair": {
+        "left_net": "-12.08",
+        "right_net": "-1.03",
+        "paired_difference": "-11.05",
+        "authority_conferred": false
+      },
+      "versus_cash": {
+        "cash": "0.00",
+        "btc": "-44.46",
+        "house": "-5.50",
+        "classic": "-1.03",
+        "architect": "-12.08",
+        "autonomous": "-1.03"
+      },
+      "classic_isolates_adaptation": false,
+      "ranking": [
+        "cash",
+        "classic",
+        "autonomous",
+        "house",
+        "architect",
+        "btc"
+      ],
+      "authority_conferred": false,
+      "smaller_loss_is_still_a_loss": true
+    },
+    "moonshot": {
+      "mode": "simulation",
+      "sample": true,
+      "start_cash": "120.00",
+      "horizon_hours": 8,
+      "sessions": [
+        {
+          "id": "ms-win",
+          "kind": "win",
+          "outcome": "win",
+          "scheduled_start": "2026-12-21T00:00:00Z",
+          "scheduled_end": "2026-12-21T08:00:00Z",
+          "timezone": "UTC",
+          "deadline": "2026-12-21T08:00:00Z",
+          "start_cash": "120.00",
+          "ending_equity": "128.04",
+          "net": "8.04",
+          "fees": "1.48",
+          "restarted": false,
+          "start_massaged": false,
+          "cash": "128.04",
+          "events": [
+            {
+              "kind": "book_opened",
+              "sequence": 1,
+              "book_id": "ms-win",
+              "clock": null,
+              "cash": "120.00",
+              "venue": "coinbase",
+              "policy_version": "1"
+            },
+            {
+              "kind": "observation",
+              "sequence": 2,
+              "book_id": "ms-win",
+              "clock": "2026-12-21T00:00:00Z",
+              "symbol": "TEST-USD",
+              "bid": "9.99",
+              "ask": "10.00",
+              "event_time": "2026-12-21T00:00:00Z",
+              "receipt_time": "2026-12-21T00:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "ms-win-buy",
+              "symbol": "TEST-USD",
+              "action": "buy",
+              "reason": "moonshot entry",
+              "outcome": "accepted",
+              "risk_outcome": "accepted",
+              "policy_version": "1",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-21T00:00:01Z",
+              "completed_at": "2026-12-21T00:00:01Z",
+              "available_through": "2026-12-21T00:00:01Z",
+              "order_id": "ord-ms-win-buy",
+              "quantity": "11.90",
+              "weight": null,
+              "raw_reply": null,
+              "cash": "120.00",
+              "sequence": 3,
+              "book_id": "ms-win"
+            },
+            {
+              "kind": "observation",
+              "sequence": 4,
+              "book_id": "ms-win",
+              "clock": "2026-12-21T00:00:02Z",
+              "symbol": "TEST-USD",
+              "bid": "10.00",
+              "ask": "10.00",
+              "event_time": "2026-12-21T00:00:02Z",
+              "receipt_time": "2026-12-21T00:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "fill",
+              "sequence": 5,
+              "book_id": "ms-win",
+              "clock": "2026-12-21T00:00:02Z",
+              "order_id": "ord-ms-win-buy",
+              "decision_id": "ms-win-buy",
+              "symbol": "TEST-USD",
+              "side": "buy",
+              "quantity": "11.90",
+              "price": "10.00",
+              "fee": "0.71",
+              "cash": "0.29",
+              "partial": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 6,
+              "book_id": "ms-win",
+              "clock": "2026-12-21T08:00:00Z",
+              "symbol": "TEST-USD",
+              "bid": "10.80",
+              "ask": "10.81",
+              "event_time": "2026-12-21T08:00:00Z",
+              "receipt_time": "2026-12-21T08:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "ms-win-sell",
+              "symbol": "TEST-USD",
+              "action": "sell",
+              "reason": "moonshot exit",
+              "outcome": "accepted",
+              "risk_outcome": "accepted",
+              "policy_version": "1",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-21T08:00:00Z",
+              "completed_at": "2026-12-21T08:00:00Z",
+              "available_through": "2026-12-21T08:00:00Z",
+              "order_id": "ord-ms-win-sell",
+              "quantity": "11.90",
+              "weight": null,
+              "raw_reply": null,
+              "cash": "0.29",
+              "sequence": 7,
+              "book_id": "ms-win"
+            },
+            {
+              "kind": "observation",
+              "sequence": 8,
+              "book_id": "ms-win",
+              "clock": "2026-12-21T08:00:02Z",
+              "symbol": "TEST-USD",
+              "bid": "10.80",
+              "ask": "10.81",
+              "event_time": "2026-12-21T08:00:02Z",
+              "receipt_time": "2026-12-21T08:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "fill",
+              "sequence": 9,
+              "book_id": "ms-win",
+              "clock": "2026-12-21T08:00:02Z",
+              "order_id": "ord-ms-win-sell",
+              "decision_id": "ms-win-sell",
+              "symbol": "TEST-USD",
+              "side": "sell",
+              "quantity": "11.90",
+              "price": "10.80",
+              "fee": "0.77",
+              "cash": "128.04",
+              "partial": false
+            }
+          ],
+          "score": {
+            "opening_cash": "120.00",
+            "ending_cash": "128.04",
+            "net": "8.04",
+            "fees": "1.48",
+            "closes": 1,
+            "buys": 1,
+            "wins": 1,
+            "losses": 0,
+            "profit_factor": null,
+            "profit_factor_status": "undefined",
+            "max_drawdown_pct": -0.5978,
+            "sample_size": 1,
+            "approval": "insufficient_evidence",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "120.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T00:00:00Z",
+                "equity": "120.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T00:00:02Z",
+                "equity": "120.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T00:00:02Z",
+                "equity": "119.29",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T08:00:00Z",
+                "equity": "128.81",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T08:00:02Z",
+                "equity": "128.81",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T08:00:02Z",
+                "equity": "128.04",
+                "status": "flat"
+              }
+            ]
+          },
+          "label": "Moonshot win"
+        },
+        {
+          "id": "ms-loss",
+          "kind": "loss",
+          "outcome": "loss",
+          "scheduled_start": "2026-12-21T08:00:00Z",
+          "scheduled_end": "2026-12-21T16:00:00Z",
+          "timezone": "UTC",
+          "deadline": "2026-12-21T16:00:00Z",
+          "start_cash": "120.00",
+          "ending_equity": "106.75",
+          "net": "-13.25",
+          "fees": "1.35",
+          "restarted": false,
+          "start_massaged": false,
+          "cash": "106.75",
+          "events": [
+            {
+              "kind": "book_opened",
+              "sequence": 1,
+              "book_id": "ms-loss",
+              "clock": null,
+              "cash": "120.00",
+              "venue": "coinbase",
+              "policy_version": "1"
+            },
+            {
+              "kind": "observation",
+              "sequence": 2,
+              "book_id": "ms-loss",
+              "clock": "2026-12-21T08:00:00Z",
+              "symbol": "TEST-USD",
+              "bid": "9.99",
+              "ask": "10.00",
+              "event_time": "2026-12-21T08:00:00Z",
+              "receipt_time": "2026-12-21T08:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "ms-loss-buy",
+              "symbol": "TEST-USD",
+              "action": "buy",
+              "reason": "moonshot entry",
+              "outcome": "accepted",
+              "risk_outcome": "accepted",
+              "policy_version": "1",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-21T08:00:01Z",
+              "completed_at": "2026-12-21T08:00:01Z",
+              "available_through": "2026-12-21T08:00:01Z",
+              "order_id": "ord-ms-loss-buy",
+              "quantity": "11.90",
+              "weight": null,
+              "raw_reply": null,
+              "cash": "120.00",
+              "sequence": 3,
+              "book_id": "ms-loss"
+            },
+            {
+              "kind": "observation",
+              "sequence": 4,
+              "book_id": "ms-loss",
+              "clock": "2026-12-21T08:00:02Z",
+              "symbol": "TEST-USD",
+              "bid": "10.00",
+              "ask": "10.00",
+              "event_time": "2026-12-21T08:00:02Z",
+              "receipt_time": "2026-12-21T08:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "fill",
+              "sequence": 5,
+              "book_id": "ms-loss",
+              "clock": "2026-12-21T08:00:02Z",
+              "order_id": "ord-ms-loss-buy",
+              "decision_id": "ms-loss-buy",
+              "symbol": "TEST-USD",
+              "side": "buy",
+              "quantity": "11.90",
+              "price": "10.00",
+              "fee": "0.71",
+              "cash": "0.29",
+              "partial": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 6,
+              "book_id": "ms-loss",
+              "clock": "2026-12-21T16:00:00Z",
+              "symbol": "TEST-USD",
+              "bid": "9.00",
+              "ask": "9.01",
+              "event_time": "2026-12-21T16:00:00Z",
+              "receipt_time": "2026-12-21T16:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "ms-loss-sell",
+              "symbol": "TEST-USD",
+              "action": "sell",
+              "reason": "moonshot stop",
+              "outcome": "accepted",
+              "risk_outcome": "accepted",
+              "policy_version": "1",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-21T16:00:00Z",
+              "completed_at": "2026-12-21T16:00:00Z",
+              "available_through": "2026-12-21T16:00:00Z",
+              "order_id": "ord-ms-loss-sell",
+              "quantity": "11.90",
+              "weight": null,
+              "raw_reply": null,
+              "cash": "0.29",
+              "sequence": 7,
+              "book_id": "ms-loss"
+            },
+            {
+              "kind": "observation",
+              "sequence": 8,
+              "book_id": "ms-loss",
+              "clock": "2026-12-21T16:00:02Z",
+              "symbol": "TEST-USD",
+              "bid": "9.00",
+              "ask": "9.01",
+              "event_time": "2026-12-21T16:00:02Z",
+              "receipt_time": "2026-12-21T16:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "fill",
+              "sequence": 9,
+              "book_id": "ms-loss",
+              "clock": "2026-12-21T16:00:02Z",
+              "order_id": "ord-ms-loss-sell",
+              "decision_id": "ms-loss-sell",
+              "symbol": "TEST-USD",
+              "side": "sell",
+              "quantity": "11.90",
+              "price": "9.00",
+              "fee": "0.64",
+              "cash": "106.75",
+              "partial": false
+            }
+          ],
+          "score": {
+            "opening_cash": "120.00",
+            "ending_cash": "106.75",
+            "net": "-13.25",
+            "fees": "1.35",
+            "closes": 1,
+            "buys": 1,
+            "wins": 0,
+            "losses": 1,
+            "profit_factor": 0.0,
+            "profit_factor_status": "defined",
+            "max_drawdown_pct": -11.0417,
+            "sample_size": 1,
+            "approval": "scored",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "120.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T08:00:00Z",
+                "equity": "120.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T08:00:02Z",
+                "equity": "120.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T08:00:02Z",
+                "equity": "119.29",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T16:00:00Z",
+                "equity": "107.39",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T16:00:02Z",
+                "equity": "107.39",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T16:00:02Z",
+                "equity": "106.75",
+                "status": "flat"
+              }
+            ]
+          },
+          "label": "Moonshot loss"
+        },
+        {
+          "id": "ms-flat",
+          "kind": "no_trade",
+          "outcome": "no_trade",
+          "scheduled_start": "2026-12-21T16:00:00Z",
+          "scheduled_end": "2026-12-22T00:00:00Z",
+          "timezone": "UTC",
+          "deadline": "2026-12-22T00:00:00Z",
+          "start_cash": "120.00",
+          "ending_equity": "120.00",
+          "net": "0.00",
+          "fees": "0.00",
+          "restarted": false,
+          "start_massaged": false,
+          "cash": "120.00",
+          "events": [
+            {
+              "kind": "book_opened",
+              "sequence": 1,
+              "book_id": "ms-flat",
+              "clock": null,
+              "cash": "120.00",
+              "venue": "coinbase",
+              "policy_version": "1"
+            },
+            {
+              "kind": "observation",
+              "sequence": 2,
+              "book_id": "ms-flat",
+              "clock": "2026-12-21T16:00:00Z",
+              "symbol": "TEST-USD",
+              "bid": "9.99",
+              "ask": "10.00",
+              "event_time": "2026-12-21T16:00:00Z",
+              "receipt_time": "2026-12-21T16:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "ms-flat-hold",
+              "symbol": "TEST-USD",
+              "action": "hold",
+              "reason": "no opportunity inside the deadline",
+              "outcome": "hold",
+              "risk_outcome": "no_order",
+              "policy_version": "1",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-21T16:00:01Z",
+              "completed_at": "2026-12-21T16:00:01Z",
+              "available_through": "2026-12-21T16:00:01Z",
+              "order_id": null,
+              "quantity": null,
+              "weight": null,
+              "raw_reply": null,
+              "cash": "120.00",
+              "sequence": 3,
+              "book_id": "ms-flat"
+            },
+            {
+              "kind": "observation",
+              "sequence": 4,
+              "book_id": "ms-flat",
+              "clock": "2026-12-22T00:00:00Z",
+              "symbol": "TEST-USD",
+              "bid": "10.00",
+              "ask": "10.01",
+              "event_time": "2026-12-22T00:00:00Z",
+              "receipt_time": "2026-12-22T00:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            }
+          ],
+          "score": {
+            "opening_cash": "120.00",
+            "ending_cash": "120.00",
+            "net": "0.00",
+            "fees": "0.00",
+            "closes": 0,
+            "buys": 0,
+            "wins": 0,
+            "losses": 0,
+            "profit_factor": null,
+            "profit_factor_status": "undefined",
+            "max_drawdown_pct": 0.0,
+            "sample_size": 0,
+            "approval": "insufficient_evidence",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "120.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T16:00:00Z",
+                "equity": "120.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-22T00:00:00Z",
+                "equity": "120.00",
+                "status": "flat"
+              }
+            ]
+          },
+          "label": "Moonshot no_trade"
+        },
+        {
+          "id": "ms-zero",
+          "kind": "zero",
+          "outcome": "zero",
+          "scheduled_start": "2026-12-22T00:00:00Z",
+          "scheduled_end": "2026-12-22T08:00:00Z",
+          "timezone": "UTC",
+          "deadline": "2026-12-22T08:00:00Z",
+          "start_cash": "120.00",
+          "ending_equity": "1.47",
+          "net": "-118.53",
+          "fees": "0.72",
+          "restarted": false,
+          "start_massaged": false,
+          "cash": "1.47",
+          "events": [
+            {
+              "kind": "book_opened",
+              "sequence": 1,
+              "book_id": "ms-zero",
+              "clock": null,
+              "cash": "120.00",
+              "venue": "coinbase",
+              "policy_version": "1"
+            },
+            {
+              "kind": "observation",
+              "sequence": 2,
+              "book_id": "ms-zero",
+              "clock": "2026-12-22T00:00:00Z",
+              "symbol": "TEST-USD",
+              "bid": "9.99",
+              "ask": "10.00",
+              "event_time": "2026-12-22T00:00:00Z",
+              "receipt_time": "2026-12-22T00:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "ms-zero-buy",
+              "symbol": "TEST-USD",
+              "action": "buy",
+              "reason": "concentrated moonshot entry",
+              "outcome": "accepted",
+              "risk_outcome": "accepted",
+              "policy_version": "1",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-22T00:00:01Z",
+              "completed_at": "2026-12-22T00:00:01Z",
+              "available_through": "2026-12-22T00:00:01Z",
+              "order_id": "ord-ms-zero-buy",
+              "quantity": "11.90",
+              "weight": null,
+              "raw_reply": null,
+              "cash": "120.00",
+              "sequence": 3,
+              "book_id": "ms-zero"
+            },
+            {
+              "kind": "observation",
+              "sequence": 4,
+              "book_id": "ms-zero",
+              "clock": "2026-12-22T00:00:02Z",
+              "symbol": "TEST-USD",
+              "bid": "10.00",
+              "ask": "10.00",
+              "event_time": "2026-12-22T00:00:02Z",
+              "receipt_time": "2026-12-22T00:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "fill",
+              "sequence": 5,
+              "book_id": "ms-zero",
+              "clock": "2026-12-22T00:00:02Z",
+              "order_id": "ord-ms-zero-buy",
+              "decision_id": "ms-zero-buy",
+              "symbol": "TEST-USD",
+              "side": "buy",
+              "quantity": "11.90",
+              "price": "10.00",
+              "fee": "0.71",
+              "cash": "0.29",
+              "partial": false
+            },
+            {
+              "kind": "observation",
+              "sequence": 6,
+              "book_id": "ms-zero",
+              "clock": "2026-12-22T08:00:00Z",
+              "symbol": "TEST-USD",
+              "bid": "0.10",
+              "ask": "0.11",
+              "event_time": "2026-12-22T08:00:00Z",
+              "receipt_time": "2026-12-22T08:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "ms-zero-sell",
+              "symbol": "TEST-USD",
+              "action": "sell",
+              "reason": "bankrupt exit",
+              "outcome": "accepted",
+              "risk_outcome": "accepted",
+              "policy_version": "1",
+              "snapshot_id": "snap-qs05-1",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-22T08:00:00Z",
+              "completed_at": "2026-12-22T08:00:00Z",
+              "available_through": "2026-12-22T08:00:00Z",
+              "order_id": "ord-ms-zero-sell",
+              "quantity": "11.90",
+              "weight": null,
+              "raw_reply": null,
+              "cash": "0.29",
+              "sequence": 7,
+              "book_id": "ms-zero"
+            },
+            {
+              "kind": "observation",
+              "sequence": 8,
+              "book_id": "ms-zero",
+              "clock": "2026-12-22T08:00:02Z",
+              "symbol": "TEST-USD",
+              "bid": "0.10",
+              "ask": "0.11",
+              "event_time": "2026-12-22T08:00:02Z",
+              "receipt_time": "2026-12-22T08:00:02Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "fill",
+              "sequence": 9,
+              "book_id": "ms-zero",
+              "clock": "2026-12-22T08:00:02Z",
+              "order_id": "ord-ms-zero-sell",
+              "decision_id": "ms-zero-sell",
+              "symbol": "TEST-USD",
+              "side": "sell",
+              "quantity": "11.90",
+              "price": "0.10",
+              "fee": "0.01",
+              "cash": "1.47",
+              "partial": false
+            }
+          ],
+          "score": {
+            "opening_cash": "120.00",
+            "ending_cash": "1.47",
+            "net": "-118.53",
+            "fees": "0.72",
+            "closes": 1,
+            "buys": 1,
+            "wins": 0,
+            "losses": 1,
+            "profit_factor": 0.0,
+            "profit_factor_status": "defined",
+            "max_drawdown_pct": -98.775,
+            "sample_size": 1,
+            "approval": "scored",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "120.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-22T00:00:00Z",
+                "equity": "120.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-22T00:00:02Z",
+                "equity": "120.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-22T00:00:02Z",
+                "equity": "119.29",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-22T08:00:00Z",
+                "equity": "1.48",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-22T08:00:02Z",
+                "equity": "1.48",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-22T08:00:02Z",
+                "equity": "1.47",
+                "status": "flat"
+              }
+            ]
+          },
+          "label": "Moonshot zero"
+        },
+        {
+          "id": "ms-timeout",
+          "kind": "timeout",
+          "outcome": "timeout",
+          "scheduled_start": "2026-12-22T08:00:00Z",
+          "scheduled_end": "2026-12-22T16:00:00Z",
+          "timezone": "UTC",
+          "deadline": "2026-12-22T16:00:00Z",
+          "start_cash": "120.00",
+          "ending_equity": "120.00",
+          "net": "0.00",
+          "fees": "0.00",
+          "restarted": false,
+          "start_massaged": false,
+          "cash": "120.00",
+          "events": [
+            {
+              "kind": "book_opened",
+              "sequence": 1,
+              "book_id": "ms-timeout",
+              "clock": null,
+              "cash": "120.00",
+              "venue": "coinbase",
+              "policy_version": "1"
+            },
+            {
+              "kind": "observation",
+              "sequence": 2,
+              "book_id": "ms-timeout",
+              "clock": "2026-12-22T08:00:00Z",
+              "symbol": "TEST-USD",
+              "bid": "9.99",
+              "ask": "10.00",
+              "event_time": "2026-12-22T08:00:00Z",
+              "receipt_time": "2026-12-22T08:00:00Z",
+              "stale": false,
+              "halted": false,
+              "session_open": true,
+              "missing_book": false
+            },
+            {
+              "kind": "decision",
+              "decision_id": "ms-timeout-timeout",
+              "symbol": "TEST-USD",
+              "action": "hold",
+              "reason": "scripted provider timeout at the true deadline",
+              "outcome": "hold",
+              "risk_outcome": "no_order",
+              "policy_version": "1",
+              "snapshot_id": "ms-timeout",
+              "model": "scripted",
+              "next_review": "",
+              "latency_ms": 0,
+              "decided_at": "2026-12-22T16:00:00Z",
+              "completed_at": "2026-12-22T16:00:00Z",
+              "available_through": "2026-12-22T16:00:00Z",
+              "order_id": null,
+              "quantity": null,
+              "weight": null,
+              "raw_reply": null,
+              "cash": "120.00",
+              "sequence": 3,
+              "book_id": "ms-timeout"
+            }
+          ],
+          "score": {
+            "opening_cash": "120.00",
+            "ending_cash": "120.00",
+            "net": "0.00",
+            "fees": "0.00",
+            "closes": 0,
+            "buys": 0,
+            "wins": 0,
+            "losses": 0,
+            "profit_factor": null,
+            "profit_factor_status": "undefined",
+            "max_drawdown_pct": 0.0,
+            "sample_size": 0,
+            "approval": "insufficient_evidence",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "120.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-22T08:00:00Z",
+                "equity": "120.00",
+                "status": "flat"
+              }
+            ]
+          },
+          "label": "Moonshot timeout"
+        }
+      ],
+      "session_count": 5,
+      "kept_every_session": true,
+      "best_only": false,
+      "distribution": {
+        "median_net": "0.00",
+        "best_net": "8.04",
+        "worst_net": "-118.53",
+        "best_session": "ms-win",
+        "worst_session": "ms-zero",
+        "fraction_profitable": 0.2,
+        "no_trade_sessions": 1,
+        "bankruptcies": 1,
+        "endings": [
+          "128.04",
+          "106.75",
+          "120.00",
+          "1.47",
+          "120.00"
+        ],
+        "loss_distribution": [
+          "-13.25",
+          "-118.53"
+        ]
+      },
+      "headline_session": null,
+      "replay_accelerates_information": false,
+      "authority_conferred": false
+    },
+    "arena": {
+      "mode": "simulation",
+      "sample": true,
+      "paid_calls": false,
+      "protocol": {
+        "id": "qs05-coinbase-spot-1",
+        "venue": "coinbase",
+        "per_side_bps": 60,
+        "start": "2026-12-21T10:00:00Z",
+        "end": "2026-12-21T18:00:00Z",
+        "snapshot_id": "snap-qs05-1",
+        "initial_cash": "10000.00",
+        "symbols": [
+          "TEST-USD",
+          "BTC-USD"
+        ],
+        "side": "long_or_cash",
+        "model": "scripted",
+        "budget_version": "budget-1"
+      },
+      "providers": [
+        "openai",
+        "claude",
+        "gemini",
+        "grok",
+        "local",
+        "house",
+        "btc",
+        "cash"
+      ],
+      "seed_1": [
+        {
+          "provider": "openai",
+          "seed": 1,
+          "model_id": "scripted-openai",
+          "version": "openai-fixture-1",
+          "available": true,
+          "paid_connection": false,
+          "tool_access": "scripted",
+          "calls": [
+            {
+              "provider": "openai",
+              "model_id": "scripted-openai",
+              "version": "openai-fixture-1",
+              "available": true,
+              "paid_connection": false,
+              "latency_ms": 42,
+              "outcome": "ok",
+              "cost": "0.25",
+              "tools": "scripted"
+            }
+          ],
+          "failures": [],
+          "latency_ms": 42,
+          "inference": "0.25",
+          "gross": "-1.03",
+          "net": "-1.03",
+          "net_after_inference": "-1.28",
+          "budget_version": "budget-1",
+          "cash": "9998.97",
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "9998.97",
+            "net": "-1.03",
+            "fees": "6.03",
+            "closes": 1,
+            "buys": 1,
+            "wins": 0,
+            "losses": 1,
+            "profit_factor": 0.0,
+            "profit_factor_status": "defined",
+            "max_drawdown_pct": -0.0303,
+            "sample_size": 1,
+            "approval": "scored",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T12:00:01Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "9999.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10002.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              }
+            ]
+          },
+          "start_cash": "10000.00"
+        },
+        {
+          "provider": "claude",
+          "seed": 1,
+          "model_id": "scripted-claude",
+          "version": "claude-fixture-1",
+          "available": true,
+          "paid_connection": false,
+          "tool_access": "scripted",
+          "calls": [
+            {
+              "provider": "claude",
+              "model_id": "scripted-claude",
+              "version": "claude-fixture-1",
+              "available": true,
+              "paid_connection": false,
+              "latency_ms": 42,
+              "outcome": "ok",
+              "cost": "0.25",
+              "tools": "scripted"
+            }
+          ],
+          "failures": [],
+          "latency_ms": 42,
+          "inference": "0.25",
+          "gross": "-1.03",
+          "net": "-1.03",
+          "net_after_inference": "-1.28",
+          "budget_version": "budget-1",
+          "cash": "9998.97",
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "9998.97",
+            "net": "-1.03",
+            "fees": "6.03",
+            "closes": 1,
+            "buys": 1,
+            "wins": 0,
+            "losses": 1,
+            "profit_factor": 0.0,
+            "profit_factor_status": "defined",
+            "max_drawdown_pct": -0.0303,
+            "sample_size": 1,
+            "approval": "scored",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T12:00:01Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "9999.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10002.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              }
+            ]
+          },
+          "start_cash": "10000.00"
+        },
+        {
+          "provider": "gemini",
+          "seed": 1,
+          "model_id": "scripted-gemini",
+          "version": "gemini-fixture-1",
+          "available": false,
+          "paid_connection": false,
+          "tool_access": "scripted",
+          "calls": [
+            {
+              "provider": "gemini",
+              "model_id": "scripted-gemini",
+              "version": "gemini-fixture-1",
+              "available": false,
+              "paid_connection": false,
+              "latency_ms": 250,
+              "outcome": "unavailable",
+              "cost": "0.00",
+              "tools": "scripted"
+            }
+          ],
+          "failures": [
+            {
+              "provider": "gemini",
+              "model_id": "scripted-gemini",
+              "version": "gemini-fixture-1",
+              "available": false,
+              "paid_connection": false,
+              "latency_ms": 250,
+              "outcome": "unavailable",
+              "cost": "0.00",
+              "tools": "scripted"
+            }
+          ],
+          "latency_ms": 250,
+          "inference": "0.00",
+          "gross": "0.00",
+          "net": "0.00",
+          "net_after_inference": "0.00",
+          "budget_version": "budget-1",
+          "cash": "10000.00",
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "10000.00",
+            "net": "0.00",
+            "fees": "0.00",
+            "closes": 0,
+            "buys": 0,
+            "wins": 0,
+            "losses": 0,
+            "profit_factor": null,
+            "profit_factor_status": "undefined",
+            "max_drawdown_pct": 0.0,
+            "sample_size": 0,
+            "approval": "insufficient_evidence",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              }
+            ]
+          },
+          "start_cash": "10000.00"
+        },
+        {
+          "provider": "grok",
+          "seed": 1,
+          "model_id": "scripted-grok",
+          "version": "grok-fixture-1",
+          "available": true,
+          "paid_connection": false,
+          "tool_access": "scripted",
+          "calls": [
+            {
+              "provider": "grok",
+              "model_id": "scripted-grok",
+              "version": "grok-fixture-1",
+              "available": true,
+              "paid_connection": false,
+              "latency_ms": 42,
+              "outcome": "ok",
+              "cost": "0.80",
+              "tools": "scripted"
+            }
+          ],
+          "failures": [],
+          "latency_ms": 42,
+          "inference": "0.80",
+          "gross": "-1.03",
+          "net": "-1.03",
+          "net_after_inference": "-1.83",
+          "budget_version": "budget-1",
+          "cash": "9998.97",
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "9998.97",
+            "net": "-1.03",
+            "fees": "6.03",
+            "closes": 1,
+            "buys": 1,
+            "wins": 0,
+            "losses": 1,
+            "profit_factor": 0.0,
+            "profit_factor_status": "defined",
+            "max_drawdown_pct": -0.0303,
+            "sample_size": 1,
+            "approval": "scored",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T12:00:01Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "9999.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10002.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              }
+            ]
+          },
+          "start_cash": "10000.00"
+        },
+        {
+          "provider": "local",
+          "seed": 1,
+          "model_id": "scripted-local",
+          "version": "local-fixture-1",
+          "available": true,
+          "paid_connection": false,
+          "tool_access": "scripted",
+          "calls": [
+            {
+              "provider": "local",
+              "model_id": "scripted-local",
+              "version": "local-fixture-1",
+              "available": true,
+              "paid_connection": false,
+              "latency_ms": 42,
+              "outcome": "ok",
+              "cost": "0.25",
+              "tools": "scripted"
+            }
+          ],
+          "failures": [],
+          "latency_ms": 42,
+          "inference": "0.25",
+          "gross": "-1.03",
+          "net": "-1.03",
+          "net_after_inference": "-1.28",
+          "budget_version": "budget-1",
+          "cash": "9998.97",
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "9998.97",
+            "net": "-1.03",
+            "fees": "6.03",
+            "closes": 1,
+            "buys": 1,
+            "wins": 0,
+            "losses": 1,
+            "profit_factor": 0.0,
+            "profit_factor_status": "defined",
+            "max_drawdown_pct": -0.0303,
+            "sample_size": 1,
+            "approval": "scored",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T12:00:01Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "9999.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10002.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              }
+            ]
+          },
+          "start_cash": "10000.00"
+        },
+        {
+          "provider": "house",
+          "seed": 1,
+          "model_id": "scripted-house",
+          "version": "house-fixture-1",
+          "available": true,
+          "paid_connection": false,
+          "tool_access": "scripted",
+          "calls": [],
+          "failures": [],
+          "latency_ms": 0,
+          "inference": "0.00",
+          "gross": "-5.50",
+          "net": "-5.50",
+          "net_after_inference": "-5.50",
+          "budget_version": "budget-1",
+          "cash": "9497.00",
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "9497.00",
+            "net": "-5.50",
+            "fees": "3.00",
+            "closes": 0,
+            "buys": 1,
+            "wins": 0,
+            "losses": 0,
+            "profit_factor": null,
+            "profit_factor_status": "undefined",
+            "max_drawdown_pct": -0.05,
+            "sample_size": 0,
+            "approval": "insufficient_evidence",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "9999.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10002.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "10002.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "10002.50",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9997.50",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9997.50",
+                "status": "marked"
+              }
+            ]
+          },
+          "start_cash": "10000.00"
+        },
+        {
+          "provider": "btc",
+          "seed": 1,
+          "model_id": "scripted-btc",
+          "version": "btc-fixture-1",
+          "available": true,
+          "paid_connection": false,
+          "tool_access": "scripted",
+          "calls": [],
+          "failures": [],
+          "latency_ms": 0,
+          "inference": "0.00",
+          "gross": "-44.46",
+          "net": "-44.46",
+          "net_after_inference": "-44.46",
+          "budget_version": "budget-1",
+          "cash": "5772.79",
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "5772.79",
+            "net": "-44.46",
+            "fees": "25.21",
+            "closes": 0,
+            "buys": 1,
+            "wins": 0,
+            "losses": 0,
+            "profit_factor": null,
+            "profit_factor_status": "undefined",
+            "max_drawdown_pct": -0.2721,
+            "sample_size": 0,
+            "approval": "insufficient_evidence",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9982.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9982.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9980.79",
+                "status": "marked"
+              }
+            ]
+          },
+          "start_cash": "10000.00"
+        },
+        {
+          "provider": "cash",
+          "seed": 1,
+          "model_id": "scripted-cash",
+          "version": "cash-fixture-1",
+          "available": true,
+          "paid_connection": false,
+          "tool_access": "scripted",
+          "calls": [],
+          "failures": [],
+          "latency_ms": 0,
+          "inference": "0.00",
+          "gross": "0.00",
+          "net": "0.00",
+          "net_after_inference": "0.00",
+          "budget_version": "budget-1",
+          "cash": "10000.00",
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "10000.00",
+            "net": "0.00",
+            "fees": "0.00",
+            "closes": 0,
+            "buys": 0,
+            "wins": 0,
+            "losses": 0,
+            "profit_factor": null,
+            "profit_factor_status": "undefined",
+            "max_drawdown_pct": 0.0,
+            "sample_size": 0,
+            "approval": "insufficient_evidence",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              }
+            ]
+          },
+          "start_cash": "10000.00"
+        }
+      ],
+      "seed_2": [
+        {
+          "provider": "openai",
+          "seed": 2,
+          "model_id": "scripted-openai",
+          "version": "openai-fixture-1",
+          "available": true,
+          "paid_connection": false,
+          "tool_access": "scripted",
+          "calls": [
+            {
+              "provider": "openai",
+              "model_id": "scripted-openai",
+              "version": "openai-fixture-1",
+              "available": true,
+              "paid_connection": false,
+              "latency_ms": 55,
+              "outcome": "ok",
+              "cost": "0.25",
+              "tools": "scripted"
+            }
+          ],
+          "failures": [],
+          "latency_ms": 55,
+          "inference": "0.25",
+          "gross": "-1.03",
+          "net": "-1.03",
+          "net_after_inference": "-1.28",
+          "budget_version": "budget-1",
+          "cash": "9998.97",
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "9998.97",
+            "net": "-1.03",
+            "fees": "6.03",
+            "closes": 1,
+            "buys": 1,
+            "wins": 0,
+            "losses": 1,
+            "profit_factor": 0.0,
+            "profit_factor_status": "defined",
+            "max_drawdown_pct": -0.0303,
+            "sample_size": 1,
+            "approval": "scored",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T12:00:01Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "9999.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10002.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              }
+            ]
+          },
+          "start_cash": "10000.00"
+        },
+        {
+          "provider": "claude",
+          "seed": 2,
+          "model_id": "scripted-claude",
+          "version": "claude-fixture-1",
+          "available": true,
+          "paid_connection": false,
+          "tool_access": "scripted",
+          "calls": [
+            {
+              "provider": "claude",
+              "model_id": "scripted-claude",
+              "version": "claude-fixture-1",
+              "available": true,
+              "paid_connection": false,
+              "latency_ms": 55,
+              "outcome": "ok",
+              "cost": "0.25",
+              "tools": "scripted"
+            }
+          ],
+          "failures": [],
+          "latency_ms": 55,
+          "inference": "0.25",
+          "gross": "-1.03",
+          "net": "-1.03",
+          "net_after_inference": "-1.28",
+          "budget_version": "budget-1",
+          "cash": "9998.97",
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "9998.97",
+            "net": "-1.03",
+            "fees": "6.03",
+            "closes": 1,
+            "buys": 1,
+            "wins": 0,
+            "losses": 1,
+            "profit_factor": 0.0,
+            "profit_factor_status": "defined",
+            "max_drawdown_pct": -0.0303,
+            "sample_size": 1,
+            "approval": "scored",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T12:00:01Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "9999.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10002.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              }
+            ]
+          },
+          "start_cash": "10000.00"
+        },
+        {
+          "provider": "gemini",
+          "seed": 2,
+          "model_id": "scripted-gemini",
+          "version": "gemini-fixture-1",
+          "available": false,
+          "paid_connection": false,
+          "tool_access": "scripted",
+          "calls": [
+            {
+              "provider": "gemini",
+              "model_id": "scripted-gemini",
+              "version": "gemini-fixture-1",
+              "available": false,
+              "paid_connection": false,
+              "latency_ms": 250,
+              "outcome": "unavailable",
+              "cost": "0.00",
+              "tools": "scripted"
+            }
+          ],
+          "failures": [
+            {
+              "provider": "gemini",
+              "model_id": "scripted-gemini",
+              "version": "gemini-fixture-1",
+              "available": false,
+              "paid_connection": false,
+              "latency_ms": 250,
+              "outcome": "unavailable",
+              "cost": "0.00",
+              "tools": "scripted"
+            }
+          ],
+          "latency_ms": 250,
+          "inference": "0.00",
+          "gross": "0.00",
+          "net": "0.00",
+          "net_after_inference": "0.00",
+          "budget_version": "budget-1",
+          "cash": "10000.00",
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "10000.00",
+            "net": "0.00",
+            "fees": "0.00",
+            "closes": 0,
+            "buys": 0,
+            "wins": 0,
+            "losses": 0,
+            "profit_factor": null,
+            "profit_factor_status": "undefined",
+            "max_drawdown_pct": 0.0,
+            "sample_size": 0,
+            "approval": "insufficient_evidence",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              }
+            ]
+          },
+          "start_cash": "10000.00"
+        },
+        {
+          "provider": "grok",
+          "seed": 2,
+          "model_id": "scripted-grok",
+          "version": "grok-fixture-1",
+          "available": true,
+          "paid_connection": false,
+          "tool_access": "scripted",
+          "calls": [
+            {
+              "provider": "grok",
+              "model_id": "scripted-grok",
+              "version": "grok-fixture-1",
+              "available": true,
+              "paid_connection": false,
+              "latency_ms": 55,
+              "outcome": "ok",
+              "cost": "0.80",
+              "tools": "scripted"
+            }
+          ],
+          "failures": [],
+          "latency_ms": 55,
+          "inference": "0.80",
+          "gross": "-1.03",
+          "net": "-1.03",
+          "net_after_inference": "-1.83",
+          "budget_version": "budget-1",
+          "cash": "9998.97",
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "9998.97",
+            "net": "-1.03",
+            "fees": "6.03",
+            "closes": 1,
+            "buys": 1,
+            "wins": 0,
+            "losses": 1,
+            "profit_factor": 0.0,
+            "profit_factor_status": "defined",
+            "max_drawdown_pct": -0.0303,
+            "sample_size": 1,
+            "approval": "scored",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T12:00:01Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "9999.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10002.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              }
+            ]
+          },
+          "start_cash": "10000.00"
+        },
+        {
+          "provider": "local",
+          "seed": 2,
+          "model_id": "scripted-local",
+          "version": "local-fixture-1",
+          "available": true,
+          "paid_connection": false,
+          "tool_access": "scripted",
+          "calls": [
+            {
+              "provider": "local",
+              "model_id": "scripted-local",
+              "version": "local-fixture-1",
+              "available": true,
+              "paid_connection": false,
+              "latency_ms": 55,
+              "outcome": "ok",
+              "cost": "0.25",
+              "tools": "scripted"
+            },
+            {
+              "provider": "local",
+              "model_id": "scripted-local",
+              "version": "local-fixture-1",
+              "available": true,
+              "paid_connection": false,
+              "latency_ms": 61,
+              "outcome": "ok",
+              "cost": "0.25",
+              "tools": "scripted"
+            }
+          ],
+          "failures": [],
+          "latency_ms": 61,
+          "inference": "0.50",
+          "gross": "-1.03",
+          "net": "-1.03",
+          "net_after_inference": "-1.53",
+          "budget_version": "budget-1",
+          "cash": "9998.97",
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "9998.97",
+            "net": "-1.03",
+            "fees": "6.03",
+            "closes": 1,
+            "buys": 1,
+            "wins": 0,
+            "losses": 1,
+            "profit_factor": 0.0,
+            "profit_factor_status": "defined",
+            "max_drawdown_pct": -0.0303,
+            "sample_size": 1,
+            "approval": "scored",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T12:00:01Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "9999.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10002.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9998.97",
+                "status": "flat"
+              }
+            ]
+          },
+          "start_cash": "10000.00"
+        },
+        {
+          "provider": "house",
+          "seed": 2,
+          "model_id": "scripted-house",
+          "version": "house-fixture-1",
+          "available": true,
+          "paid_connection": false,
+          "tool_access": "scripted",
+          "calls": [],
+          "failures": [],
+          "latency_ms": 0,
+          "inference": "0.00",
+          "gross": "-5.50",
+          "net": "-5.50",
+          "net_after_inference": "-5.50",
+          "budget_version": "budget-1",
+          "cash": "9497.00",
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "9497.00",
+            "net": "-5.50",
+            "fees": "3.00",
+            "closes": 0,
+            "buys": 1,
+            "wins": 0,
+            "losses": 0,
+            "profit_factor": null,
+            "profit_factor_status": "undefined",
+            "max_drawdown_pct": -0.05,
+            "sample_size": 0,
+            "approval": "insufficient_evidence",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "9997.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "9999.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10002.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "10002.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "10002.50",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9998.00",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9997.50",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9997.50",
+                "status": "marked"
+              }
+            ]
+          },
+          "start_cash": "10000.00"
+        },
+        {
+          "provider": "btc",
+          "seed": 2,
+          "model_id": "scripted-btc",
+          "version": "btc-fixture-1",
+          "available": true,
+          "paid_connection": false,
+          "tool_access": "scripted",
+          "calls": [],
+          "failures": [],
+          "latency_ms": 0,
+          "inference": "0.00",
+          "gross": "-44.46",
+          "net": "-44.46",
+          "net_after_inference": "-44.46",
+          "budget_version": "budget-1",
+          "cash": "5772.79",
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "5772.79",
+            "net": "-44.46",
+            "fees": "25.21",
+            "closes": 0,
+            "buys": 1,
+            "wins": 0,
+            "losses": 0,
+            "profit_factor": null,
+            "profit_factor_status": "undefined",
+            "max_drawdown_pct": -0.2721,
+            "sample_size": 0,
+            "approval": "insufficient_evidence",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9972.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "9982.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9982.79",
+                "status": "marked"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "9980.79",
+                "status": "marked"
+              }
+            ]
+          },
+          "start_cash": "10000.00"
+        },
+        {
+          "provider": "cash",
+          "seed": 2,
+          "model_id": "scripted-cash",
+          "version": "cash-fixture-1",
+          "available": true,
+          "paid_connection": false,
+          "tool_access": "scripted",
+          "calls": [],
+          "failures": [],
+          "latency_ms": 0,
+          "inference": "0.00",
+          "gross": "0.00",
+          "net": "0.00",
+          "net_after_inference": "0.00",
+          "budget_version": "budget-1",
+          "cash": "10000.00",
+          "score": {
+            "opening_cash": "10000.00",
+            "ending_cash": "10000.00",
+            "net": "0.00",
+            "fees": "0.00",
+            "closes": 0,
+            "buys": 0,
+            "wins": 0,
+            "losses": 0,
+            "profit_factor": null,
+            "profit_factor_status": "undefined",
+            "max_drawdown_pct": 0.0,
+            "sample_size": 0,
+            "approval": "insufficient_evidence",
+            "curve": [
+              {
+                "t": "open",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T09:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T10:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T11:00:00Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T12:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:00Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T13:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T14:00:02Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              },
+              {
+                "t": "2026-12-21T17:59:59Z",
+                "equity": "10000.00",
+                "status": "flat"
+              }
+            ]
+          },
+          "start_cash": "10000.00"
+        }
+      ],
+      "timeout": {
+        "provider": "gemini",
+        "seed": 1,
+        "model_id": "scripted-gemini",
+        "version": "gemini-fixture-1",
+        "available": false,
+        "paid_connection": false,
+        "tool_access": "scripted",
+        "calls": [
+          {
+            "provider": "gemini",
+            "model_id": "scripted-gemini",
+            "version": "gemini-fixture-1",
+            "available": false,
+            "paid_connection": false,
+            "latency_ms": 250,
+            "outcome": "unavailable",
+            "cost": "0.00",
+            "tools": "scripted"
+          }
+        ],
+        "failures": [
+          {
+            "provider": "gemini",
+            "model_id": "scripted-gemini",
+            "version": "gemini-fixture-1",
+            "available": false,
+            "paid_connection": false,
+            "latency_ms": 250,
+            "outcome": "unavailable",
+            "cost": "0.00",
+            "tools": "scripted"
+          }
+        ],
+        "latency_ms": 250,
+        "inference": "0.00",
+        "gross": "0.00",
+        "net": "0.00",
+        "net_after_inference": "0.00",
+        "budget_version": "budget-1",
+        "cash": "10000.00",
+        "score": {
+          "opening_cash": "10000.00",
+          "ending_cash": "10000.00",
+          "net": "0.00",
+          "fees": "0.00",
+          "closes": 0,
+          "buys": 0,
+          "wins": 0,
+          "losses": 0,
+          "profit_factor": null,
+          "profit_factor_status": "undefined",
+          "max_drawdown_pct": 0.0,
+          "sample_size": 0,
+          "approval": "insufficient_evidence",
+          "curve": [
+            {
+              "t": "open",
+              "equity": "10000.00",
+              "status": "flat"
+            },
+            {
+              "t": "2026-12-21T09:59:59Z",
+              "equity": "10000.00",
+              "status": "flat"
+            },
+            {
+              "t": "2026-12-21T09:59:59Z",
+              "equity": "10000.00",
+              "status": "flat"
+            },
+            {
+              "t": "2026-12-21T10:00:02Z",
+              "equity": "10000.00",
+              "status": "flat"
+            },
+            {
+              "t": "2026-12-21T10:00:02Z",
+              "equity": "10000.00",
+              "status": "flat"
+            },
+            {
+              "t": "2026-12-21T11:00:00Z",
+              "equity": "10000.00",
+              "status": "flat"
+            },
+            {
+              "t": "2026-12-21T12:00:02Z",
+              "equity": "10000.00",
+              "status": "flat"
+            },
+            {
+              "t": "2026-12-21T13:00:00Z",
+              "equity": "10000.00",
+              "status": "flat"
+            },
+            {
+              "t": "2026-12-21T13:00:02Z",
+              "equity": "10000.00",
+              "status": "flat"
+            },
+            {
+              "t": "2026-12-21T14:00:02Z",
+              "equity": "10000.00",
+              "status": "flat"
+            },
+            {
+              "t": "2026-12-21T14:00:02Z",
+              "equity": "10000.00",
+              "status": "flat"
+            },
+            {
+              "t": "2026-12-21T17:59:59Z",
+              "equity": "10000.00",
+              "status": "flat"
+            },
+            {
+              "t": "2026-12-21T17:59:59Z",
+              "equity": "10000.00",
+              "status": "flat"
+            }
+          ]
+        },
+        "start_cash": "10000.00"
+      },
+      "expensive_winner": {
+        "provider": "grok",
+        "gross": "-1.03",
+        "net": "-1.03",
+        "inference": "0.80",
+        "net_after_inference": "-1.83",
+        "budget_difference": true
+      },
+      "variability": {
+        "note": "Repeated seeds measure scripted model variability, not independent market evidence.",
+        "local_seed_gap": "0.25"
+      },
+      "ranking_after_costs": [
+        "cash",
+        "openai",
+        "claude",
+        "local",
+        "grok",
+        "house",
+        "btc"
+      ],
+      "unequal_resources_disclosed": true,
+      "authority_conferred": false
+    },
+    "pilot": {
+      "mode": "simulation",
+      "sample": true,
+      "enrollment": {
+        "kind": "prospective_feasibility",
+        "days": 30,
+        "start": "2026-12-24T00:00:00Z",
+        "end": "2027-01-23T00:00:00Z",
+        "holdout_start": "2027-01-23T00:00:00Z",
+        "holdout_end": "2027-02-22T00:00:00Z",
+        "frozen_before_enrollment": true,
+        "manufactured_trades": false,
+        "objectives": "adaptive minus frozen net return after costs",
+        "evaluator": "score_book",
+        "model": "scripted",
+        "budget_version": "budget-1",
+        "protocol_id": "qs05-coinbase-spot-1",
+        "snapshot_id": "snap-qs05-1",
+        "enrolled_at": "2026-12-23T22:00:00Z",
+        "holdout_open_during_selection": false
+      },
+      "feasibility_only": true,
+      "replication_required": true,
+      "manufactured_trades": false,
+      "trade_quota": null,
+      "ingestion": {
+        "read_only": true,
+        "visible": {
+          "allowed": true,
+          "symbol": "TEST-USD",
+          "read_only": true
+        },
+        "future_quote": {
+          "allowed": false,
+          "reason": "future_quote",
+          "symbol": "TEST-USD"
+        },
+        "order_attempt": {
+          "allowed": false,
+          "reason": "ingestion_cannot_order"
+        },
+        "broker_import": false
+      },
+      "holdout": {
+        "allowed": false,
+        "reason": "holdout_closed",
+        "holdout_start": "2027-01-23T00:00:00Z"
+      },
+      "architect_revise": {
+        "allowed": false,
+        "reason": "frozen_arm"
+      },
+      "autonomous_revise": {
+        "allowed": true,
+        "effective": "subsequent_events"
+      },
+      "model_knowledge_warning": "Historical simulations can be contaminated by model knowledge. This fixture is not independent market evidence.",
+      "authority_conferred": false
+    },
+    "leaderboard": {
+      "equal_start": [
+        {
+          "book": "cash",
+          "net": "0.00",
+          "protocol": "qs05-coinbase-spot-1"
+        },
+        {
+          "book": "classic",
+          "net": "-1.03",
+          "protocol": "qs05-coinbase-spot-1"
+        },
+        {
+          "book": "autonomous",
+          "net": "-1.03",
+          "protocol": "qs05-coinbase-spot-1"
+        },
+        {
+          "book": "house",
+          "net": "-5.50",
+          "protocol": "qs05-coinbase-spot-1"
+        },
+        {
+          "book": "architect",
+          "net": "-12.08",
+          "protocol": "qs05-coinbase-spot-1"
+        },
+        {
+          "book": "btc",
+          "net": "-44.46",
+          "protocol": "qs05-coinbase-spot-1"
+        }
+      ],
+      "moonshot": {
+        "protocol": "moonshot-120-8h",
+        "median_net": "0.00",
+        "best_only": false
+      },
+      "arena": {
+        "protocol": "arena-scripted-1",
+        "ranking_after_costs": [
+          "cash",
+          "openai",
+          "claude",
+          "local",
+          "grok",
+          "house",
+          "btc"
+        ]
+      },
+      "authority_conferred": false
+    }
+  },
+  "governance": {
+    "mode": "simulation",
+    "sample": true,
+    "realCapital": false,
+    "clock": "2026-12-23T18:00:00Z",
+    "components": {
+      "classic@1": {
+        "id": "classic",
+        "version": "1",
+        "parent": null,
+        "component_type": "strategy",
+        "authoring_model": "scripted",
+        "author": "labs-research",
+        "source_experiment": "qs05-classic",
+        "hypothesis": "R-15",
+        "implementation_revision": "local",
+        "parameters": {
+          "entry": "classic",
+          "hold_bars": 1
+        },
+        "tools": [
+          "historical_slice"
+        ],
+        "model": "scripted",
+        "scope": {
+          "venue": "coinbase",
+          "book": "lab",
+          "capital_mode": "simulation"
+        },
+        "venue": "coinbase",
+        "risk_envelope": {
+          "max_positions": 1,
+          "shorts": false
+        },
+        "known_failure_regimes": [],
+        "digest": "a11d17a3cd98f9c54fb75cd6427348720d216d34c7936593851b03dd3ab91f74",
+        "status": "approved",
+        "stage": "approved",
+        "sample": {
+          "net": "-4.51",
+          "closes": 1,
+          "profit_factor": 0.0,
+          "label": "Classic champion sample"
+        },
+        "validation": {
+          "status": "validated",
+          "outcome": "pass",
+          "actor": "independent-evaluator",
+          "closes": 120,
+          "holdout_open": true,
+          "independent": true
+        },
+        "reviews": [
+          {
+            "component": "classic@1",
+            "actor": "reviewer-a",
+            "outcome": "approve",
+            "digest": "a11d17a3cd98f9c54fb75cd6427348720d216d34c7936593851b03dd3ab91f74",
+            "clock": "2026-12-23T18:00:00Z"
+          }
+        ],
+        "approval_id": "apr-classic-1-6",
+        "installed": true,
+        "role": "champion"
+      },
+      "184@1": {
+        "id": "184",
+        "version": "1",
+        "parent": "classic@1",
+        "component_type": "strategy",
+        "authoring_model": "scripted",
+        "author": "labs-research",
+        "source_experiment": "qs04-autonomous",
+        "hypothesis": "R-17",
+        "implementation_revision": "local",
+        "parameters": {
+          "entry": "volume_breakout",
+          "hold_bars": 1
+        },
+        "tools": [
+          "historical_slice"
+        ],
+        "model": "scripted",
+        "scope": {
+          "venue": "coinbase",
+          "book": "lab",
+          "capital_mode": "simulation"
+        },
+        "venue": "coinbase",
+        "risk_envelope": {
+          "max_positions": 1,
+          "shorts": false
+        },
+        "known_failure_regimes": [
+          "thin_depth"
+        ],
+        "digest": "9af4d8dc3440d7496b919ddaeaa843224f97e5df455a014dbbdd9dcf1d965d80",
+        "status": "independent_validation_pending",
+        "stage": "candidate",
+        "sample": {
+          "net": "3.44",
+          "closes": 1,
+          "profit_factor": null,
+          "label": "Candidate 184 attractive sample"
+        },
+        "validation": {
+          "status": "pending",
+          "outcome": "insufficient_evidence",
+          "actor": "independent-evaluator",
+          "closes": 1,
+          "holdout_open": false,
+          "independent": true
+        },
+        "reviews": [],
+        "approval_id": null,
+        "installed": false,
+        "role": "challenger"
+      }
+    },
+    "events": [
+      {
+        "sequence": 1,
+        "kind": "registered",
+        "clock": "2026-12-23T18:00:00Z",
+        "component": "classic@1",
+        "digest": "a11d17a3cd98f9c54fb75cd6427348720d216d34c7936593851b03dd3ab91f74",
+        "actor": "labs-research"
+      },
+      {
+        "sequence": 2,
+        "kind": "registered",
+        "clock": "2026-12-23T18:00:00Z",
+        "component": "184@1",
+        "digest": "9af4d8dc3440d7496b919ddaeaa843224f97e5df455a014dbbdd9dcf1d965d80",
+        "actor": "labs-research"
+      },
+      {
+        "sequence": 3,
+        "kind": "validated",
+        "clock": "2026-12-23T18:00:00Z",
+        "component": "184@1",
+        "actor": "independent-evaluator",
+        "outcome": "insufficient_evidence",
+        "status": "pending"
+      },
+      {
+        "sequence": 4,
+        "kind": "validated",
+        "clock": "2026-12-23T18:00:00Z",
+        "component": "classic@1",
+        "actor": "independent-evaluator",
+        "outcome": "pass",
+        "status": "validated"
+      },
+      {
+        "sequence": 5,
+        "kind": "reviewed",
+        "clock": "2026-12-23T18:00:00Z",
+        "component": "classic@1",
+        "actor": "reviewer-a",
+        "outcome": "approve",
+        "digest": "a11d17a3cd98f9c54fb75cd6427348720d216d34c7936593851b03dd3ab91f74"
+      },
+      {
+        "sequence": 6,
+        "kind": "approved",
+        "clock": "2026-12-23T18:00:00Z",
+        "approval_id": "apr-classic-1-6",
+        "actor": "owner",
+        "digest": "a11d17a3cd98f9c54fb75cd6427348720d216d34c7936593851b03dd3ab91f74"
+      },
+      {
+        "sequence": 7,
+        "kind": "champion_installed",
+        "clock": "2026-12-23T18:00:00Z",
+        "component": "classic@1",
+        "actor": "owner"
+      },
+      {
+        "sequence": 8,
+        "kind": "challenger_deploy_denied",
+        "clock": "2026-12-23T18:00:00Z",
+        "challenger": "184@1",
+        "silent": true
+      }
+    ],
+    "reviews": [
+      {
+        "component": "classic@1",
+        "actor": "reviewer-a",
+        "outcome": "approve",
+        "digest": "a11d17a3cd98f9c54fb75cd6427348720d216d34c7936593851b03dd3ab91f74",
+        "clock": "2026-12-23T18:00:00Z"
+      }
+    ],
+    "approvals": [
+      {
+        "approval_id": "apr-classic-1-6",
+        "actor": "owner",
+        "bound": {
+          "id": "classic",
+          "version": "1",
+          "digest": "a11d17a3cd98f9c54fb75cd6427348720d216d34c7936593851b03dd3ab91f74",
+          "parameters": {
+            "entry": "classic",
+            "hold_bars": 1
+          },
+          "tools": [
+            "historical_slice"
+          ],
+          "model": "scripted",
+          "scope": {
+            "venue": "coinbase",
+            "book": "lab",
+            "capital_mode": "simulation"
+          },
+          "venue": "coinbase",
+          "capital_mode": "simulation",
+          "expires_at": "2026-12-30T00:00:00Z"
+        },
+        "revoked": false,
+        "clock": "2026-12-23T18:00:00Z"
+      }
+    ],
+    "champion": "classic@1",
+    "challenger": "184@1",
+    "rollback_target": null,
+    "candidate": {
+      "id": "184",
+      "version": "1",
+      "digest": "9af4d8dc3440d7496b919ddaeaa843224f97e5df455a014dbbdd9dcf1d965d80",
+      "status": "independent_validation_pending",
+      "stage": "candidate",
+      "sample": {
+        "net": "3.44",
+        "closes": 1,
+        "profit_factor": null,
+        "label": "Candidate 184 attractive sample"
+      },
+      "attractive_sample": true,
+      "validation": {
+        "status": "pending",
+        "outcome": "insufficient_evidence",
+        "actor": "independent-evaluator",
+        "closes": 1,
+        "holdout_open": false,
+        "independent": true
+      },
+      "reviews": [],
+      "approval_id": null,
+      "eligible_for_shadow": false,
+      "eligible_for_paper": false,
+      "eligible_for_live": false,
+      "eligible_for_command": false,
+      "authority_conferred": false
+    },
+    "comparison": {
+      "champion": "classic@1",
+      "challenger": "184@1",
+      "champion_net": "-4.51",
+      "challenger_net": "3.44",
+      "same_fees": true,
+      "same_risk": true,
+      "challenger_ahead": true,
+      "challenger_suitable": false,
+      "silent_deploy": false,
+      "authority_conferred": false,
+      "note": "A challenger can win a comparison and still be unsuitable."
+    },
+    "operating": {
+      "champion": "classic@1",
+      "paused": false,
+      "operator": null,
+      "health": "ok",
+      "cash": "9496.50",
+      "positions": [
+        {
+          "symbol": "TEST-USD",
+          "qty": "5",
+          "entry": "100.10",
+          "side": "long",
+          "exit_owner": "classic@1",
+          "mark": "100.00",
+          "mark_status": "fresh"
+        }
+      ],
+      "pending": [
+        {
+          "order_id": "ord-champ-buy-2",
+          "symbol": "TEST-USD",
+          "action": "buy",
+          "quantity": "1",
+          "policy_version": "classic@1"
+        }
+      ],
+      "exit_owner": "classic@1",
+      "challenger_installed": false
+    },
+    "authority_conferred": false,
+    "access": {
+      "shadow": {
+        "allowed": false,
+        "reason": "independent_validation_pending"
+      },
+      "paper": {
+        "allowed": false,
+        "reason": "independent_validation_pending"
+      },
+      "live": {
+        "allowed": false,
+        "reason": "live_capital_out_of_scope"
+      },
+      "command": {
+        "allowed": false,
+        "reason": "independent_validation_pending"
+      }
+    },
+    "silent_deploy": {
+      "allowed": false,
+      "reason": "no_silent_deployment_of_a_challenger",
+      "champion": "classic@1",
+      "challenger": "184@1"
+    },
+    "diff": {
+      "left": "classic@1",
+      "right": "184@1",
+      "changed": [
+        "digest",
+        "parameters"
+      ],
+      "left_digest": "a11d17a3cd98f9c54fb75cd6427348720d216d34c7936593851b03dd3ab91f74",
+      "right_digest": "9af4d8dc3440d7496b919ddaeaa843224f97e5df455a014dbbdd9dcf1d965d80",
+      "same_artifact": false
+    },
+    "rejection": {
+      "status": "rejected",
+      "next_experiment": {
+        "id": "E-185",
+        "parent_candidate": "184@1",
+        "reason": "insufficient_evidence",
+        "hypothesis": "R-17"
+      },
+      "rewrote_evidence": false
+    },
+    "command_denial": {
+      "allowed": false,
+      "reason": "independent_validation_pending"
+    }
+  },
   "candidate": {
     "id": "184",
     "status": "independent_validation_pending",
     "eligibleForCommand": false
   },
-  "generated_at": "2026-12-23T16:49:17Z"
+  "generated_at": "2026-12-23T23:01:51Z"
 }

@@ -133,6 +133,161 @@ export type ResearchPair = {
   };
 };
 
+export type ExperimentBook = {
+  book: string;
+  feature: string;
+  start_cash: string;
+  cash: string;
+  equity: string;
+  score: { net: string; closes: number; fees: string };
+  trade_count: number;
+  adaptive?: boolean;
+  policy_version?: string;
+};
+
+export type MoonshotSession = {
+  id: string;
+  kind: string;
+  outcome: string;
+  scheduled_start: string;
+  scheduled_end: string;
+  deadline: string;
+  start_cash: string;
+  ending_equity: string;
+  net: string;
+  fees: string;
+};
+
+export type ArenaRow = {
+  provider: string;
+  model_id: string;
+  version: string;
+  available: boolean;
+  paid_connection: boolean;
+  inference: string;
+  gross: string;
+  net: string;
+  net_after_inference: string;
+  latency_ms: number;
+  failures: Array<Record<string, string | number | boolean>>;
+};
+
+export type ExperimentsBundle = {
+  equal_start: {
+    protocol: { id: string; start: string; end: string; initial_cash: string };
+    books: Record<string, ExperimentBook>;
+    ranking: string[];
+    classic_isolates_adaptation: boolean;
+    authority_conferred: boolean;
+    smaller_loss_is_still_a_loss: boolean;
+    primary_pair: { paired_difference: string; authority_conferred: boolean };
+  };
+  moonshot: {
+    start_cash: string;
+    horizon_hours: number;
+    sessions: MoonshotSession[];
+    kept_every_session: boolean;
+    best_only: boolean;
+    distribution: {
+      median_net: string;
+      best_net: string;
+      worst_net: string;
+      fraction_profitable: number;
+      no_trade_sessions: number;
+      bankruptcies: number;
+    };
+  };
+  arena: {
+    paid_calls: boolean;
+    seed_1: ArenaRow[];
+    timeout: ArenaRow;
+    expensive_winner: {
+      provider: string;
+      gross: string;
+      net: string;
+      inference: string;
+      net_after_inference: string;
+      budget_difference: boolean;
+    };
+    ranking_after_costs: string[];
+    variability: { note: string };
+    unequal_resources_disclosed: boolean;
+  };
+  pilot: {
+    enrollment: {
+      days: number;
+      start: string;
+      end: string;
+      frozen_before_enrollment: boolean;
+      holdout_start: string;
+    };
+    holdout: { allowed: boolean; reason: string };
+    ingestion: {
+      read_only: boolean;
+      future_quote: { allowed: boolean; reason: string };
+      order_attempt: { allowed: boolean; reason: string };
+    };
+    model_knowledge_warning: string;
+  };
+  leaderboard: {
+    equal_start: Array<{ book: string; net: string; protocol: string }>;
+    moonshot: { protocol: string; median_net: string; best_only: boolean };
+    arena: { protocol: string; ranking_after_costs: string[] };
+    authority_conferred: boolean;
+  };
+};
+
+export type GovernanceComponent = {
+  id: string;
+  version: string;
+  digest: string;
+  role: string;
+  status: string;
+  sample: { net: string; closes: number; label: string };
+};
+
+export type GovernanceBundle = {
+  champion: string | null;
+  challenger: string | null;
+  rollback_target: string | null;
+  authority_conferred: boolean;
+  components: Record<string, GovernanceComponent>;
+  candidate: {
+    id: string;
+    status: string;
+    attractive_sample: boolean;
+    sample: { net: string; closes: number };
+    validation: { status: string; outcome: string };
+    eligible_for_shadow: boolean;
+    eligible_for_paper: boolean;
+    eligible_for_live: boolean;
+    eligible_for_command: boolean;
+  };
+  access: Record<string, { allowed: boolean; reason: string }>;
+  comparison: {
+    champion: string;
+    challenger: string;
+    champion_net: string;
+    challenger_net: string;
+    same_fees: boolean;
+    same_risk: boolean;
+    challenger_ahead: boolean;
+    challenger_suitable: boolean;
+    note: string;
+  } | null;
+  silent_deploy: { allowed: boolean; reason: string };
+  diff: { changed: string[] };
+  rejection: { next_experiment: { id: string } };
+  operating: {
+    champion: string | null;
+    paused: boolean;
+    health: string;
+    exit_owner: string;
+    positions: Array<Record<string, string | null>>;
+    pending: Array<Record<string, string>>;
+  } | null;
+};
+
 export type DemoBundle = {
   mode: string;
   sample: boolean;
@@ -145,6 +300,8 @@ export type DemoBundle = {
     authority_conferred: boolean;
   };
   research: ResearchPair;
+  experiments: ExperimentsBundle;
+  governance: GovernanceBundle;
   candidate: {
     id: string;
     status: string;

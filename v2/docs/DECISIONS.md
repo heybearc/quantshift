@@ -31,3 +31,15 @@
 - Decision: QS-04 uses a scripted model, a frozen research charter, and tools that see only the run clock. Architect and Autonomous start from the same AI-authored policy. Only Autonomous may revise, and only for later events.
 - Why: The first research comparison has to isolate adaptation from a changed model, budget, snapshot, or fill engine.
 - Do not: Call a paid provider, leak sibling memory, or treat a smaller loss as authority.
+
+## D-V2-007: Scripted experiment slate
+
+- Decision: QS-05 runs six equal-start $10,000 Coinbase books, a separate $120 Moonshot, and scripted Arena adapters. Market ingestion is read-only fixture data. The prospective pilot freezes the protocol before enrollment and keeps the holdout closed.
+- Why: The first experiment slate has to keep ledgers, protocols, and provider costs separate. A rank cannot authorize Command.
+- Do not: Call a paid provider, mix Moonshot into the $10,000 rank, restart a Moonshot session, or treat a Classic comparison as proof of adaptation.
+
+## D-V2-008: Scripted governance registry
+
+- Decision: QS-06 keeps an immutable component registry. Candidate 184 can show an attractive sample and still stay blocked until independent validation and scoped owner approval. Approvals bind to digest, parameters, tools, model, scope, and version. A suspended champion pauses new exposure, keeps exit ownership, and cannot be replaced by a silent challenger.
+- Why: Eligibility is distinct from activation, and a research actor cannot validate or approve its own work.
+- Do not: Grant shadow, paper, live, or Command access from sample rank. Do not treat a challenger lead as suitability. Do not enable live capital.

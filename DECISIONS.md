@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-046: QuantShift ship and sync release v2 Labs
+- **Decision:** `/ship` and `/sync` release QuantShift v2 Labs on CT209/CT210. The site root is `v2/apps/web`. The release gate is `scripts/release-test.sh gate|labs`. Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and the recovery folder. Full v1 offboarding waits until v2 is confirmed.
+- **Why:** v1 is retired from LIVE. The release pipeline still described the parked dashboard until this change.
+- **When:** 2026-12-24
+- **Do not:** Deploy parked v1 onto CT209/CT210. Do not start live capital. Do not delete v1 containers or the old database in this release.
+
 ## D-QS-037: AI crypto holds through the fill cost, and equity decides after the close
 - **Decision:** Crypto AI opens at most two names on one 15-minute bar and holds a name for at least an hour unless the daily trend has turned. Equity AI judges the last finished daily bar after the close, including the weekend. A restart does not trade a bar that is already journaled.
 - **Why:** Coinbase and Kraken fill costs are 40–60 bp each way, so a 15-minute scalp loses after costs. The weekend equity cycle used to refresh only the regime, so Friday's finished bar never reached the model.

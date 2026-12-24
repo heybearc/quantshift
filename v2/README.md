@@ -1,6 +1,6 @@
 # QuantShift v2
 
-Local, simulation-only rebuild. Labs researches, Governance validates, Command later operates inside owner mandates.
+Simulation-only Labs on CT209/CT210. Labs researches, Governance validates, Command later operates inside owner mandates.
 
 This tree does not talk to brokers, paid model APIs, or v1 ledgers.
 
@@ -25,4 +25,4 @@ npm install
 npm run dev
 ```
 
-Open `http://127.0.0.1:3012/labs`. Research, Architect, and Autonomous are at `/labs/research`, `/labs/portfolios/architect`, and `/labs/portfolios/autonomous`.
+Open `http://127.0.0.1:3012/labs`. Research, Architect, and Autonomous are at `/labs/research`, `/labs/portfolios/architect`, and `/labs/portfolios/autonomous`. Experiments, Moonshot, Arena, and the leaderboard are at `/labs/experiments`, `/labs/moonshot`, `/labs/arena`, and `/labs/leaderboard`. Governance, candidate 184, validation, the registry, and promotions are at `/governance`, `/labs/candidates/184`, `/labs/validation`, `/strategies/registry`, and `/promotions`.

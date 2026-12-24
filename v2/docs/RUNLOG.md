@@ -13,3 +13,11 @@
 - QS-04 research loop: charter, clocked tools, isolated memories, frozen Architect v15 versus adaptive Autonomous v16, versioned budget, invalid replies, and denied secret requests.
 - Offline pytest: 38 passed.
 - Playwright covered `/labs/research`, Architect, Autonomous, compare, costs, nav, Labs reset, and a 390px research viewport.
+- QS-05 experiments: six equal-start books, Moonshot sessions for win/loss/no-trade/zero/timeout, scripted Arena adapters, read-only ingestion, and a frozen 30-day prospective pilot.
+- Offline pytest: 46 passed.
+- Labs pages at `/labs/experiments`, `/labs/compare`, `/labs/moonshot`, `/labs/arena`, and `/labs/leaderboard` read the exported fixture.
+- Chrome and Playwright covered those pages, Reset to $10000.00, Replay to $9998.97, and a 390px Moonshot viewport.
+- QS-06 governance: immutable registry, candidate 184 report, version diff, independent validation, scoped approval, champion/challenger, suspend, and rollback.
+- Offline pytest: 58 passed.
+- Governance pages at `/governance`, `/labs/candidates/184`, `/labs/validation`, `/strategies/registry`, and `/promotions` read the exported fixture.
+- Playwright covered those pages, Command denial, Reset to $10000.00, Replay to $9998.97, and a 390px Governance viewport.

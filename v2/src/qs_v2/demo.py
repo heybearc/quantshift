@@ -7,6 +7,8 @@ from .clock import parse_time
 from .engine import Engine
 from .evaluate import compare_books, robustness_report, score_book
 from .models import DecisionRequest, Quote
+from .experiments import run_experiments
+from .governance import run_governance
 from .research import InferenceBudget, ResearchSession, UniverseMember
 from .store import MemoryStore
 
@@ -291,6 +293,8 @@ def demo_bundle() -> dict:
         },
         "comparison": compare_books(coinbase, kraken),
         "research": run_research_pair(),
+        "experiments": run_experiments(),
+        "governance": run_governance(),
         "candidate": {
             "id": "184",
             "status": "independent_validation_pending",

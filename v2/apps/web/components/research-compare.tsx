@@ -8,9 +8,21 @@ export function ResearchCompare() {
   if (error) return <p className="p-6 text-loss">Fixture failed to load: {error}</p>;
   if (!bundle) return <p className="p-6 text-mute">Loading comparison fixture…</p>;
   const research = bundle.research;
+  const equal = bundle.experiments.equal_start;
 
   return (
     <ResearchShell path="/labs/compare" title="Compare portfolios">
+      <section className="overflow-x-auto rounded-xl border border-line bg-panel p-5">
+        <h2 className="text-sm font-semibold">Six equal-start books</h2>
+        <ul className="mt-3 space-y-2 text-sm">
+          {equal.ranking.map((name) => (
+            <li key={name}>
+              {name === "btc" ? "BTC" : name} · net {equal.books[name].score.net} · closes {equal.books[name].score.closes}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-sm text-mute">Classic changes more than adaptation. Moonshot stays on its own $120 protocol.</p>
+      </section>
       <section className="grid gap-4 md:grid-cols-2">
         <article className="rounded-xl border border-line bg-panel p-5">
           <h2 className="text-sm font-semibold">Architect frozen v{research.architect.policy_version}</h2>
