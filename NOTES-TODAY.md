@@ -10,9 +10,9 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 
 ### Discoveries / Notes
 - 2026-12-24: QS-08 Operations deployed to STANDBY GREEN CT210 at `f945850`. Pytest 82. STANDBY Playwright 38/38. Chrome showed https://green.quantshift.io/ops. LIVE stays BLUE CT209. Live path stays disabled.
-- 2026-12-24: PLAN.md is now the v2 rebuild handoff (D-QS-048). The old v1 production roadmap is archived. QS-08 remains next.
+- 2026-12-24: PLAN.md is now the v2 rebuild handoff (D-QS-048). The old v1 production roadmap is archived. QS-08 is on STANDBY.
 - 2026-12-24: QS-07 Command deployed to STANDBY GREEN CT210 at `c7010db`. Pytest 74 passed. Labs Playwright 29/29 on https://green.quantshift.io. LIVE stays BLUE CT209. Chrome showed mandate grant, arbitration, interventions, request 472, Labs Reset to $10000.00, and candidate 184 still blocked.
-- 2026-12-24: Checkpoint `007fdce` is the current STANDBY hash. Chrome confirmed https://green.quantshift.io/command. LIVE was not switched.
+- 2026-12-24: Checkpoint `29e02f5` is the current STANDBY hash. Chrome confirmed https://green.quantshift.io/ops. LIVE was not switched.
 - 2026-12-24: `/ship` and `/sync` released v2.0.0 from `main` `3b3ffdb`. LIVE BLUE CT209. STANDBY GREEN CT210. Apex `/api/version` is `quantshift-v2` 2.0.0 simulation.
 - 2026-12-24: qa-01 Labs gate passed 18/18 plus 4 generated tests on STANDBY before the bump.
 - 2026-12-24: MCP and Cloudy-Work now pull `main` into `/opt/quantshift/v2/apps/web`. Parked v1 stays on `archive/v1` and `v1-final`.
