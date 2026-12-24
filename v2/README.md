@@ -2,14 +2,14 @@
 
 **Current Version:** v2.0.0
 
-Simulation-only Labs on CT209/CT210. Labs researches, Governance validates, Command later operates inside owner mandates. Experiments, Moonshot, Arena, the leaderboard, and Governance are on this release.
+Simulation-only Labs on CT209/CT210. Labs researches, Governance validates, and Command operates inside owner mandates. Experiments, Moonshot, Arena, the leaderboard, Governance, and Command are on this tree.
 
 This tree does not talk to brokers, paid model APIs, or v1 ledgers.
 
 ## Offline tests
 
 ```bash
-cd /Users/cory/Projects/quantshift-v2/v2
+cd /Users/cory/Projects/quantshift/v2
 PYTHONPATH=src /Users/cory/Projects/quantshift/.venv/bin/python -m pytest -q
 ```
 
@@ -27,4 +27,4 @@ npm install
 npm run dev
 ```
 
-Open `http://127.0.0.1:3012/labs`. Research, Architect, and Autonomous are at `/labs/research`, `/labs/portfolios/architect`, and `/labs/portfolios/autonomous`. Experiments, Moonshot, Arena, and the leaderboard are at `/labs/experiments`, `/labs/moonshot`, `/labs/arena`, and `/labs/leaderboard`. Governance, candidate 184, validation, the registry, and promotions are at `/governance`, `/labs/candidates/184`, `/labs/validation`, `/strategies/registry`, and `/promotions`.
+Open `http://127.0.0.1:3012/labs`. Research, Architect, and Autonomous are at `/labs/research`, `/labs/portfolios/architect`, and `/labs/portfolios/autonomous`. Experiments, Moonshot, Arena, and the leaderboard are at `/labs/experiments`, `/labs/moonshot`, `/labs/arena`, and `/labs/leaderboard`. Governance, candidate 184, validation, the registry, and promotions are at `/governance`, `/labs/candidates/184`, `/labs/validation`, `/strategies/registry`, and `/promotions`. Command, mandates, interventions, and briefings are at `/command`, `/command/mandates`, `/command/interventions`, and `/command/briefings`.

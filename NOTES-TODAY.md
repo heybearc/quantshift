@@ -6,15 +6,17 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 ## Today
 
 ### Focus
-- QS-07 Command. Stay simulation-only.
+- QS-07 Command on STANDBY. Stay simulation-only.
 
 ### Discoveries / Notes
+- 2026-12-24: QS-07 Command implemented locally. Pytest 74 passed. Local Playwright 29/29 on port 3013. Chrome showed mandate grant, arbitration, interventions, request 472, Labs Reset to $10000.00, and candidate 184 still blocked.
 - 2026-12-24: `/ship` and `/sync` released v2.0.0 from `main` `3b3ffdb`. LIVE BLUE CT209. STANDBY GREEN CT210. Apex `/api/version` is `quantshift-v2` 2.0.0 simulation.
 - 2026-12-24: qa-01 Labs gate passed 18/18 plus 4 generated tests on STANDBY before the bump.
 - 2026-12-24: MCP and Cloudy-Work now pull `main` into `/opt/quantshift/v2/apps/web`. Parked v1 stays on `archive/v1` and `v1-final`.
 - 2026-12-24: D-QS-046 records that `/ship` and `/sync` release v2 Labs. Full v1 offboarding waits until v2 is confirmed.
 
 ### Decisions to Promote
+- Promoted: D-QS-047. QS-07 Command stays scripted and simulation-only.
 - Promoted: D-QS-046. QuantShift ship and sync release v2 Labs.
 
 ### Blockers / Risks

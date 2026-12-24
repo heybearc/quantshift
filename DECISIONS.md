@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-047: QS-07 Command stays scripted and simulation-only
+- **Decision:** QS-07 runs Command in shadow, then paper. Mandates default deny, bind to exact approved versions, and keep max live capital at 0.00. Arbitration nets correlated exposure and opposite orders. Independent risk veto overrides the allocator. Request 472 can open Labs research and cannot replace Command policy. Candidate 184 stays blocked while validation is pending.
+- **Why:** Command has to operate inside owner mandates without treating a research result as authority.
+- **When:** 2026-12-24
+- **Do not:** Start live capital. Do not let Labs promote or rewrite an operating strategy. Do not deploy parked v1 onto CT209/CT210.
+
 ## D-QS-046: QuantShift ship and sync release v2 Labs
 - **Decision:** `/ship` and `/sync` release QuantShift v2 Labs on CT209/CT210. The site root is `v2/apps/web`. The release gate is `scripts/release-test.sh gate|labs`. Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and the recovery folder. Full v1 offboarding waits until v2 is confirmed.
 - **Why:** v1 is retired from LIVE. The release pipeline still described the parked dashboard until this change.

@@ -21,3 +21,11 @@
 - Offline pytest: 58 passed.
 - Governance pages at `/governance`, `/labs/candidates/184`, `/labs/validation`, `/strategies/registry`, and `/promotions` read the exported fixture.
 - Playwright covered those pages, Command denial, Reset to $10000.00, Replay to $9998.97, and a 390px Governance viewport.
+
+## 2026-12-24
+
+- QS-07 Command: simulation mandate, portfolio arbitration, agent roster, interventions, briefing, and research request 472.
+- Offline pytest: 74 passed.
+- Command pages at `/command`, `/command/portfolio`, `/command/agents`, `/command/strategies`, `/command/decisions`, `/command/mandates`, `/command/approvals`, `/command/interventions`, and `/command/briefings` read the exported fixture.
+- Local Playwright covered the Labs gate, Command pages, Reset, and request 472. Candidate 184 stays blocked. Live capital stays 0.00.
+- Chrome on port 3013 showed Command overview, portfolio, mandates, interventions, briefings, Labs Reset to $10000.00, and Governance still blocking candidate 184.

@@ -12,6 +12,14 @@ const PAGES: Array<[string, string]> = [
   ['/strategies/registry', 'Strategy registry'],
   ['/promotions', 'Promotions'],
   ['/command', 'Command'],
+  ['/command/portfolio', 'Command portfolio'],
+  ['/command/agents', 'Command agents'],
+  ['/command/strategies', 'Command strategies'],
+  ['/command/decisions', 'Command decisions'],
+  ['/command/mandates', 'Mandates'],
+  ['/command/approvals', 'Command approvals'],
+  ['/command/interventions', 'Interventions'],
+  ['/command/briefings', 'Briefings'],
 ];
 
 for (const [path, heading] of PAGES) {

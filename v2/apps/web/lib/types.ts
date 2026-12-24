@@ -288,6 +288,66 @@ export type GovernanceBundle = {
   } | null;
 };
 
+export type CommandBundle = {
+  mode: string;
+  sample: boolean;
+  realCapital: boolean;
+  denial_line: string;
+  mandate: {
+    id: string;
+    version: string;
+    state: string;
+    maxLiveCapital: string;
+    defaultDecision: string;
+    approvedVersionIds: string[];
+    canExecute: boolean;
+  };
+  draft_mandate: {
+    id: string;
+    state: string;
+    maxLiveCapital: string;
+    defaultDecision: string;
+  };
+  agents: Array<{ id: string; role: string; status: string; model: string; running: boolean }>;
+  strategies: Record<string, { id: string; status: string; allocation: string; rationale: string }>;
+  portfolio: {
+    cash: string;
+    positions: Record<string, { quantity: string; mark: string }>;
+    reservations: Array<{ intent: string; notional: string }>;
+    residual_risk: { exposure: string; reserved: string; cash: string };
+  };
+  candidate_184_command: { allowed: boolean; reason: string };
+  live_access: { allowed: boolean; reason: string };
+  arbitration: {
+    correlated: { allowed: boolean; nets: Array<{ action: string; quantity: string; sources: Array<{ strategy: string }> }> };
+    opposite: { nets: Array<{ action: string; quantity: string }> };
+    capped: { allowed: boolean; veto: { reason: string; by: string } | null };
+  };
+  shadow: { mode: string; hypothetical: boolean; cash: string };
+  paper: { mode: string; cash: string };
+  revocation: { dispatch: { allowed: boolean; reason: string } };
+  stop: { stop: boolean; cancelled: Array<{ id: string }>; residual_risk: { exposure: string }; protective_exits_allowed: boolean };
+  research_request: {
+    id: string;
+    status: string;
+    question: string;
+    outOfScope: string[];
+    evidence: { claim: string; cost_share: string; feed: string };
+    policy_replaced: boolean;
+  };
+  briefing: {
+    mandate_status: string;
+    market_conditions: string;
+    active: string;
+    research_request: string | null;
+    live_capital: string;
+    pause_visible: boolean;
+    drill: Record<string, string>;
+  };
+  isolation: { blocked_imports: string[]; credentials_in_export: boolean };
+  binding: { before: boolean; mutations: Record<string, boolean> };
+};
+
 export type DemoBundle = {
   mode: string;
   sample: boolean;
@@ -302,6 +362,7 @@ export type DemoBundle = {
   research: ResearchPair;
   experiments: ExperimentsBundle;
   governance: GovernanceBundle;
+  command: CommandBundle;
   candidate: {
     id: string;
     status: string;

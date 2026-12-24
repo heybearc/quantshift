@@ -43,3 +43,9 @@
 - Decision: QS-06 keeps an immutable component registry. Candidate 184 can show an attractive sample and still stay blocked until independent validation and scoped owner approval. Approvals bind to digest, parameters, tools, model, scope, and version. A suspended champion pauses new exposure, keeps exit ownership, and cannot be replaced by a silent challenger.
 - Why: Eligibility is distinct from activation, and a research actor cannot validate or approve its own work.
 - Do not: Grant shadow, paper, live, or Command access from sample rank. Do not treat a challenger lead as suitability. Do not enable live capital.
+
+## D-V2-009: Scripted Command desk
+
+- Decision: QS-07 runs a simulation Command desk. A draft mandate is default deny with max live capital 0.00. Approved Classic and momentum versions can enter shadow, then paper. Arbitration nets correlated and opposite proposals. Independent risk veto overrides the allocator. Revoked or expired mandates fail at dispatch. Request 472 can ask Labs for research and cannot replace Command policy.
+- Why: Command operates inside owner mandates. Eligibility is still distinct from live capital.
+- Do not: Allocate candidate 184 while validation is pending. Do not start live capital. Do not let Labs rewrite the strategy Command runs.

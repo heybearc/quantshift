@@ -396,8 +396,6 @@ class Registry:
         authorized = self.approval_authorizes(component_id, version)
         if not authorized["allowed"]:
             return authorized
-        if mode == "command":
-            return {"allowed": False, "reason": "command_starts_in_qs07"}
         return {"allowed": True, "reason": "scoped_approval", "mode": mode}
 
     def reject(

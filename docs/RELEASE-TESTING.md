@@ -8,7 +8,7 @@ QuantShift v2 is the simulation Labs site on CT209/CT210. Parked v1 login, dashb
 RELEASE_BASE_URL=https://<standby-host> bash scripts/release-test.sh gate
 ```
 
-The gate checks `/labs`, Reset and Replay, `/api/version`, and that Command still refuses live capital.
+The gate checks `/labs`, Reset and Replay, `/api/version`, and that Command stays simulation-only.
 
 Then run the area the change touched:
 
@@ -28,4 +28,4 @@ Run this on a schedule, and before a release that changes routing or the fixture
 
 ## What a green gate does not prove
 
-A passing gate means STANDBY Labs loads and the current simulation pages render. It does not prove QS-07 Command operation, and it does not start live capital.
+A passing gate means STANDBY Labs loads and the current simulation pages render. Command stays in shadow and paper. It does not start live capital.

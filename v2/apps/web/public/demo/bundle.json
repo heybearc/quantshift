@@ -7558,10 +7558,1979 @@
       "reason": "independent_validation_pending"
     }
   },
+  "command": {
+    "mode": "paper",
+    "sample": true,
+    "realCapital": false,
+    "mandate": {
+      "id": "qs07-simulation",
+      "version": "2",
+      "parent": "1",
+      "mode": "simulation",
+      "state": "granted",
+      "expiresAt": "2026-12-31T00:00:00Z",
+      "owner": "owner",
+      "approvedVersionIds": [
+        "classic@1",
+        "momentum@1"
+      ],
+      "eligibleVenues": [
+        "coinbase"
+      ],
+      "permittedTools": [
+        "historical_slice"
+      ],
+      "maxLiveCapital": "0.00",
+      "maxPaperCapital": "10000.00",
+      "shorts": false,
+      "leverage": false,
+      "canPromote": false,
+      "canExecute": true,
+      "defaultDecision": "deny",
+      "perPositionCap": "4000.00",
+      "portfolioCap": "7000.00",
+      "maxDataAgeSeconds": 30,
+      "bindings": {
+        "classic@1": {
+          "digest": "a11d17a3cd98f9c54fb75cd6427348720d216d34c7936593851b03dd3ab91f74",
+          "parameters": {
+            "entry": "classic",
+            "hold_bars": 1
+          },
+          "tools": [
+            "historical_slice"
+          ],
+          "model": "scripted",
+          "scope": {
+            "venue": "coinbase",
+            "book": "lab",
+            "capital_mode": "simulation"
+          },
+          "version": "1"
+        },
+        "momentum@1": {
+          "digest": "6c79dac4483e16a106a1524b1265a7df4854b15ead85032c75344a00694e4b0f",
+          "parameters": {
+            "entry": "momentum",
+            "hold_bars": 2
+          },
+          "tools": [
+            "historical_slice"
+          ],
+          "model": "scripted",
+          "scope": {
+            "venue": "coinbase",
+            "book": "command",
+            "capital_mode": "simulation"
+          },
+          "version": "1"
+        }
+      },
+      "revoked": false
+    },
+    "draft_mandate": {
+      "id": "example-denied",
+      "version": "0",
+      "mode": "simulation",
+      "state": "draft",
+      "expiresAt": null,
+      "owner": null,
+      "approvedVersionIds": [],
+      "eligibleVenues": [],
+      "permittedTools": [],
+      "maxLiveCapital": "0.00",
+      "maxPaperCapital": "0.00",
+      "shorts": false,
+      "leverage": false,
+      "canPromote": false,
+      "canExecute": false,
+      "defaultDecision": "deny",
+      "perPositionCap": "0.00",
+      "portfolioCap": "0.00",
+      "maxDataAgeSeconds": 0
+    },
+    "agents": [
+      {
+        "id": "cio",
+        "role": "AI chief investment officer",
+        "status": "scripted",
+        "model": "scripted",
+        "permissions": [
+          "brief",
+          "recommend"
+        ],
+        "running": true
+      },
+      {
+        "id": "allocator",
+        "role": "AI portfolio manager",
+        "status": "scripted",
+        "model": "scripted",
+        "permissions": [
+          "propose",
+          "allocate"
+        ],
+        "running": true
+      },
+      {
+        "id": "analyst",
+        "role": "AI market analyst",
+        "status": "scripted",
+        "model": "scripted",
+        "permissions": [
+          "observe"
+        ],
+        "running": true
+      },
+      {
+        "id": "performance",
+        "role": "AI performance analyst",
+        "status": "scripted",
+        "model": "scripted",
+        "permissions": [
+          "request_research"
+        ],
+        "running": true
+      },
+      {
+        "id": "risk",
+        "role": "Independent risk controls",
+        "status": "deterministic",
+        "model": "none",
+        "permissions": [
+          "veto"
+        ],
+        "running": true
+      },
+      {
+        "id": "execution",
+        "role": "Execution and reconciliation",
+        "status": "simulation",
+        "model": "none",
+        "permissions": [
+          "paper_fill"
+        ],
+        "running": true
+      }
+    ],
+    "strategies": {
+      "classic@1": {
+        "id": "classic@1",
+        "status": "active",
+        "allocation": "0.00",
+        "rationale": "Inside the granted simulation mandate."
+      },
+      "momentum@1": {
+        "id": "momentum@1",
+        "status": "active",
+        "allocation": "0.00",
+        "rationale": "Inside the granted simulation mandate."
+      },
+      "184@1": {
+        "id": "184@1",
+        "status": "unallocated",
+        "allocation": "0.00",
+        "rationale": "Independent validation pending."
+      }
+    },
+    "portfolio": {
+      "cash": "9798.80",
+      "positions": {
+        "TEST-USD": {
+          "quantity": "2",
+          "mark": "100.00"
+        }
+      },
+      "reservations": [],
+      "open_orders": [
+        {
+          "id": "open-1",
+          "symbol": "TEST-USD",
+          "quantity": "1",
+          "side": "buy"
+        }
+      ],
+      "residual_risk": {
+        "exposure": "200.00",
+        "reserved": "0.00",
+        "open_orders": 1,
+        "cash": "9798.80",
+        "unknown_marks": []
+      }
+    },
+    "queued": [],
+    "decisions": [
+      {
+        "kind": "arbitration",
+        "clock": "2026-12-24T13:00:00Z",
+        "authority": {
+          "allowed": false,
+          "reason": "mandate_not_granted"
+        },
+        "proposals": [
+          {
+            "id": "intent-1",
+            "strategy": "184@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "1",
+            "price": "100.00",
+            "status": "proposed",
+            "clock": "2026-12-24T13:00:00Z",
+            "mandate_version": "0",
+            "eligible": false,
+            "deny_reason": "independent_validation_pending"
+          }
+        ],
+        "nets": [],
+        "open_orders": [],
+        "veto": {
+          "allowed": false,
+          "reason": "mandate_not_granted",
+          "by": "mandate"
+        },
+        "allowed": false,
+        "allocator_overridden": true
+      },
+      {
+        "kind": "arbitration",
+        "clock": "2026-12-24T13:00:00Z",
+        "authority": {
+          "allowed": true,
+          "reason": "mandate_granted"
+        },
+        "proposals": [
+          {
+            "id": "intent-4",
+            "strategy": "classic@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "6",
+            "price": "100.00",
+            "status": "proposed",
+            "clock": "2026-12-24T13:00:00Z",
+            "mandate_version": "1",
+            "eligible": true,
+            "deny_reason": null
+          },
+          {
+            "id": "intent-5",
+            "strategy": "momentum@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "6",
+            "price": "100.00",
+            "status": "proposed",
+            "clock": "2026-12-24T13:00:00Z",
+            "mandate_version": "1",
+            "eligible": true,
+            "deny_reason": null
+          }
+        ],
+        "nets": [
+          {
+            "symbol": "TEST-USD",
+            "group": "TEST-USD",
+            "action": "buy",
+            "quantity": "12",
+            "price": "100.00",
+            "sources": [
+              {
+                "strategy": "classic@1",
+                "action": "buy",
+                "quantity": "6"
+              },
+              {
+                "strategy": "momentum@1",
+                "action": "buy",
+                "quantity": "6"
+              }
+            ],
+            "open_orders_included": true
+          }
+        ],
+        "open_orders": [],
+        "veto": null,
+        "allowed": true,
+        "allocator_overridden": false
+      },
+      {
+        "kind": "arbitration",
+        "clock": "2026-12-24T13:00:00Z",
+        "authority": {
+          "allowed": true,
+          "reason": "mandate_granted"
+        },
+        "proposals": [
+          {
+            "id": "intent-7",
+            "strategy": "classic@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "5",
+            "price": "100.00",
+            "status": "proposed",
+            "clock": "2026-12-24T13:00:00Z",
+            "mandate_version": "1",
+            "eligible": true,
+            "deny_reason": null
+          },
+          {
+            "id": "intent-8",
+            "strategy": "momentum@1",
+            "action": "sell",
+            "symbol": "TEST-USD",
+            "quantity": "5",
+            "price": "100.00",
+            "status": "proposed",
+            "clock": "2026-12-24T13:00:00Z",
+            "mandate_version": "1",
+            "eligible": true,
+            "deny_reason": null
+          }
+        ],
+        "nets": [
+          {
+            "symbol": "TEST-USD",
+            "group": "TEST-USD",
+            "action": "hold",
+            "quantity": "0",
+            "price": "100.00",
+            "sources": [
+              {
+                "strategy": "classic@1",
+                "action": "buy",
+                "quantity": "5"
+              },
+              {
+                "strategy": "momentum@1",
+                "action": "sell",
+                "quantity": "5"
+              }
+            ],
+            "open_orders_included": true
+          }
+        ],
+        "open_orders": [],
+        "veto": null,
+        "allowed": true,
+        "allocator_overridden": false
+      },
+      {
+        "kind": "arbitration",
+        "clock": "2026-12-24T13:00:00Z",
+        "authority": {
+          "allowed": true,
+          "reason": "mandate_granted"
+        },
+        "proposals": [
+          {
+            "id": "intent-10",
+            "strategy": "classic@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "50",
+            "price": "100.00",
+            "status": "proposed",
+            "clock": "2026-12-24T13:00:00Z",
+            "mandate_version": "1",
+            "eligible": true,
+            "deny_reason": null
+          },
+          {
+            "id": "intent-11",
+            "strategy": "momentum@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "50",
+            "price": "100.00",
+            "status": "proposed",
+            "clock": "2026-12-24T13:00:00Z",
+            "mandate_version": "1",
+            "eligible": true,
+            "deny_reason": null
+          }
+        ],
+        "nets": [
+          {
+            "symbol": "TEST-USD",
+            "group": "TEST-USD",
+            "action": "buy",
+            "quantity": "100",
+            "price": "100.00",
+            "sources": [
+              {
+                "strategy": "classic@1",
+                "action": "buy",
+                "quantity": "50"
+              },
+              {
+                "strategy": "momentum@1",
+                "action": "buy",
+                "quantity": "50"
+              }
+            ],
+            "open_orders_included": true
+          }
+        ],
+        "open_orders": [
+          {
+            "id": "open-1",
+            "symbol": "TEST-USD",
+            "quantity": "1",
+            "side": "buy"
+          }
+        ],
+        "veto": {
+          "allowed": false,
+          "reason": "per_position_cap",
+          "by": "risk"
+        },
+        "allowed": false,
+        "allocator_overridden": true
+      },
+      {
+        "kind": "arbitration",
+        "clock": "2026-12-24T13:00:00Z",
+        "authority": {
+          "allowed": true,
+          "reason": "mandate_granted"
+        },
+        "proposals": [
+          {
+            "id": "intent-13",
+            "strategy": "classic@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "2",
+            "price": "100.00",
+            "status": "queued",
+            "clock": "2026-12-24T13:00:00Z",
+            "mandate_version": "1",
+            "queued_at": "2026-12-24T13:00:00Z",
+            "eligible": true,
+            "deny_reason": null
+          }
+        ],
+        "nets": [
+          {
+            "symbol": "TEST-USD",
+            "group": "TEST-USD",
+            "action": "buy",
+            "quantity": "2",
+            "price": "100.00",
+            "sources": [
+              {
+                "strategy": "classic@1",
+                "action": "buy",
+                "quantity": "2"
+              }
+            ],
+            "open_orders_included": true
+          }
+        ],
+        "open_orders": [
+          {
+            "id": "open-1",
+            "symbol": "TEST-USD",
+            "quantity": "1",
+            "side": "buy"
+          }
+        ],
+        "veto": null,
+        "allowed": true,
+        "allocator_overridden": false
+      },
+      {
+        "allowed": true,
+        "mode": "shadow",
+        "intent": "intent-13",
+        "hypothetical": true,
+        "fill": null,
+        "cash": "10000.00",
+        "clock": "2026-12-24T13:00:00Z",
+        "strategy": "classic@1"
+      },
+      {
+        "kind": "arbitration",
+        "clock": "2026-12-24T13:00:00Z",
+        "authority": {
+          "allowed": true,
+          "reason": "mandate_granted"
+        },
+        "proposals": [
+          {
+            "id": "intent-18",
+            "strategy": "classic@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "2",
+            "price": "100.00",
+            "status": "proposed",
+            "clock": "2026-12-24T13:00:00Z",
+            "mandate_version": "1",
+            "eligible": true,
+            "deny_reason": null
+          }
+        ],
+        "nets": [
+          {
+            "symbol": "TEST-USD",
+            "group": "TEST-USD",
+            "action": "buy",
+            "quantity": "2",
+            "price": "100.00",
+            "sources": [
+              {
+                "strategy": "classic@1",
+                "action": "buy",
+                "quantity": "2"
+              }
+            ],
+            "open_orders_included": true
+          }
+        ],
+        "open_orders": [
+          {
+            "id": "open-1",
+            "symbol": "TEST-USD",
+            "quantity": "1",
+            "side": "buy"
+          }
+        ],
+        "veto": null,
+        "allowed": true,
+        "allocator_overridden": false
+      },
+      {
+        "allowed": true,
+        "mode": "paper",
+        "intent": "intent-18",
+        "hypothetical": false,
+        "outcome": {
+          "kind": "decision",
+          "decision_id": "intent-18",
+          "symbol": "TEST-USD",
+          "action": "buy",
+          "reason": "command paper fill",
+          "outcome": "accepted",
+          "risk_outcome": "accepted",
+          "policy_version": "1",
+          "snapshot_id": "snap-command",
+          "model": "scripted",
+          "next_review": "",
+          "latency_ms": 0,
+          "decided_at": "2026-12-24T13:00:00Z",
+          "completed_at": "2026-12-24T13:00:01Z",
+          "available_through": "2026-12-24T13:00:00Z",
+          "order_id": "ord-intent-18",
+          "quantity": "2",
+          "weight": null,
+          "raw_reply": null,
+          "cash": "10000.00"
+        },
+        "cash": "9798.80",
+        "score": {
+          "opening_cash": "10000.00",
+          "ending_cash": "9798.80",
+          "net": "-2.40",
+          "fees": "1.20",
+          "closes": 0,
+          "buys": 1,
+          "wins": 0,
+          "losses": 0,
+          "profit_factor": null,
+          "profit_factor_status": "undefined",
+          "max_drawdown_pct": -0.012,
+          "sample_size": 0,
+          "approval": "insufficient_evidence",
+          "curve": [
+            {
+              "t": "open",
+              "equity": "10000.00",
+              "status": "flat"
+            },
+            {
+              "t": "2026-12-24T12:59:59Z",
+              "equity": "10000.00",
+              "status": "flat"
+            },
+            {
+              "t": "2026-12-24T13:00:02Z",
+              "equity": "10000.00",
+              "status": "flat"
+            },
+            {
+              "t": "2026-12-24T13:00:02Z",
+              "equity": "9998.80",
+              "status": "marked"
+            }
+          ]
+        },
+        "clock": "2026-12-24T13:00:02Z",
+        "strategy": "classic@1"
+      },
+      {
+        "allowed": false,
+        "reason": "mandate_revoked",
+        "intent": "intent-21",
+        "stage": "dispatch",
+        "clock": "2026-12-24T13:00:02Z"
+      },
+      {
+        "kind": "arbitration",
+        "clock": "2026-12-24T13:00:02Z",
+        "authority": {
+          "allowed": true,
+          "reason": "mandate_granted"
+        },
+        "proposals": [
+          {
+            "id": "intent-27",
+            "strategy": "classic@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "1",
+            "price": "100.00",
+            "status": "proposed",
+            "clock": "2026-12-24T13:00:02Z",
+            "mandate_version": "2",
+            "eligible": true,
+            "deny_reason": null
+          }
+        ],
+        "nets": [
+          {
+            "symbol": "TEST-USD",
+            "group": "TEST-USD",
+            "action": "buy",
+            "quantity": "1",
+            "price": "100.00",
+            "sources": [
+              {
+                "strategy": "classic@1",
+                "action": "buy",
+                "quantity": "1"
+              }
+            ],
+            "open_orders_included": true
+          }
+        ],
+        "open_orders": [
+          {
+            "id": "open-1",
+            "symbol": "TEST-USD",
+            "quantity": "1",
+            "side": "buy"
+          }
+        ],
+        "veto": {
+          "allowed": false,
+          "reason": "model_offline",
+          "by": "risk"
+        },
+        "allowed": false,
+        "allocator_overridden": true
+      },
+      {
+        "kind": "arbitration",
+        "clock": "2026-12-24T13:00:02Z",
+        "authority": {
+          "allowed": true,
+          "reason": "mandate_granted"
+        },
+        "proposals": [
+          {
+            "id": "intent-31",
+            "strategy": "classic@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "1",
+            "price": "100.00",
+            "status": "proposed",
+            "clock": "2026-12-24T13:00:02Z",
+            "mandate_version": "2",
+            "eligible": true,
+            "deny_reason": null
+          }
+        ],
+        "nets": [
+          {
+            "symbol": "TEST-USD",
+            "group": "TEST-USD",
+            "action": "buy",
+            "quantity": "1",
+            "price": "100.00",
+            "sources": [
+              {
+                "strategy": "classic@1",
+                "action": "buy",
+                "quantity": "1"
+              }
+            ],
+            "open_orders_included": true
+          }
+        ],
+        "open_orders": [
+          {
+            "id": "open-1",
+            "symbol": "TEST-USD",
+            "quantity": "1",
+            "side": "buy"
+          }
+        ],
+        "veto": {
+          "allowed": false,
+          "reason": "stale_market",
+          "by": "risk"
+        },
+        "allowed": false,
+        "allocator_overridden": true
+      }
+    ],
+    "paused": false,
+    "emergency_stop": false,
+    "model_online": true,
+    "market_fresh": false,
+    "market_as_of": null,
+    "research_request": {
+      "id": "472",
+      "status": "research_requested",
+      "source": "Command performance analyst",
+      "question": "Do entry filters or longer holding windows improve three momentum strategies in thin markets?",
+      "outOfScope": [
+        "Change active policy",
+        "Adjust the mandate"
+      ],
+      "evidence": {
+        "claim": "Three momentum strategies deteriorated in thin markets.",
+        "cost_share": "0.68",
+        "feed": "unknown"
+      },
+      "labs_result": {
+        "trials": 184,
+        "screening_passes": 3,
+        "candidate": "184@1",
+        "validated": false
+      },
+      "policy_replaced": false,
+      "mandate_changed": false
+    },
+    "briefing": {
+      "mandate_status": "granted",
+      "mode": "paper",
+      "live_capital": "0.00",
+      "net": "-201.20",
+      "market_conditions": "unknown",
+      "open_positions": 1,
+      "active": "2 of 3",
+      "active_ids": [
+        "classic@1",
+        "momentum@1"
+      ],
+      "suspended": 0,
+      "awaiting_approval": 1,
+      "completed_experiments": 47,
+      "incidents": 0,
+      "unresolved_orders": 1,
+      "rejected": 5,
+      "research_request": "472",
+      "pause_visible": false,
+      "revocation_visible": false,
+      "drill": {
+        "active": "/command/strategies",
+        "mandate": "/command/mandates",
+        "request": "/command/briefings",
+        "candidate": "/labs/candidates/184"
+      },
+      "example_counts_labeled": true
+    },
+    "events": [
+      {
+        "sequence": 1,
+        "kind": "proposed",
+        "clock": "2026-12-24T13:00:00Z",
+        "id": "intent-1",
+        "strategy": "184@1",
+        "action": "buy",
+        "symbol": "TEST-USD",
+        "quantity": "1",
+        "price": "100.00",
+        "status": "proposed",
+        "mandate_version": "0"
+      },
+      {
+        "sequence": 2,
+        "kind": "arbitrated",
+        "clock": "2026-12-24T13:00:00Z",
+        "allowed": false,
+        "nets": [],
+        "veto": {
+          "allowed": false,
+          "reason": "mandate_not_granted",
+          "by": "mandate"
+        }
+      },
+      {
+        "sequence": 3,
+        "kind": "mandate_granted",
+        "clock": "2026-12-24T13:00:00Z",
+        "actor": "owner",
+        "mandate": "qs07-simulation",
+        "version": "1"
+      },
+      {
+        "sequence": 4,
+        "kind": "proposed",
+        "clock": "2026-12-24T13:00:00Z",
+        "id": "intent-4",
+        "strategy": "classic@1",
+        "action": "buy",
+        "symbol": "TEST-USD",
+        "quantity": "6",
+        "price": "100.00",
+        "status": "proposed",
+        "mandate_version": "1"
+      },
+      {
+        "sequence": 5,
+        "kind": "proposed",
+        "clock": "2026-12-24T13:00:00Z",
+        "id": "intent-5",
+        "strategy": "momentum@1",
+        "action": "buy",
+        "symbol": "TEST-USD",
+        "quantity": "6",
+        "price": "100.00",
+        "status": "proposed",
+        "mandate_version": "1"
+      },
+      {
+        "sequence": 6,
+        "kind": "arbitrated",
+        "clock": "2026-12-24T13:00:00Z",
+        "allowed": true,
+        "nets": [
+          {
+            "symbol": "TEST-USD",
+            "group": "TEST-USD",
+            "action": "buy",
+            "quantity": "12",
+            "price": "100.00",
+            "sources": [
+              {
+                "strategy": "classic@1",
+                "action": "buy",
+                "quantity": "6"
+              },
+              {
+                "strategy": "momentum@1",
+                "action": "buy",
+                "quantity": "6"
+              }
+            ],
+            "open_orders_included": true
+          }
+        ],
+        "veto": null
+      },
+      {
+        "sequence": 7,
+        "kind": "proposed",
+        "clock": "2026-12-24T13:00:00Z",
+        "id": "intent-7",
+        "strategy": "classic@1",
+        "action": "buy",
+        "symbol": "TEST-USD",
+        "quantity": "5",
+        "price": "100.00",
+        "status": "proposed",
+        "mandate_version": "1"
+      },
+      {
+        "sequence": 8,
+        "kind": "proposed",
+        "clock": "2026-12-24T13:00:00Z",
+        "id": "intent-8",
+        "strategy": "momentum@1",
+        "action": "sell",
+        "symbol": "TEST-USD",
+        "quantity": "5",
+        "price": "100.00",
+        "status": "proposed",
+        "mandate_version": "1"
+      },
+      {
+        "sequence": 9,
+        "kind": "arbitrated",
+        "clock": "2026-12-24T13:00:00Z",
+        "allowed": true,
+        "nets": [
+          {
+            "symbol": "TEST-USD",
+            "group": "TEST-USD",
+            "action": "hold",
+            "quantity": "0",
+            "price": "100.00",
+            "sources": [
+              {
+                "strategy": "classic@1",
+                "action": "buy",
+                "quantity": "5"
+              },
+              {
+                "strategy": "momentum@1",
+                "action": "sell",
+                "quantity": "5"
+              }
+            ],
+            "open_orders_included": true
+          }
+        ],
+        "veto": null
+      },
+      {
+        "sequence": 10,
+        "kind": "proposed",
+        "clock": "2026-12-24T13:00:00Z",
+        "id": "intent-10",
+        "strategy": "classic@1",
+        "action": "buy",
+        "symbol": "TEST-USD",
+        "quantity": "50",
+        "price": "100.00",
+        "status": "proposed",
+        "mandate_version": "1"
+      },
+      {
+        "sequence": 11,
+        "kind": "proposed",
+        "clock": "2026-12-24T13:00:00Z",
+        "id": "intent-11",
+        "strategy": "momentum@1",
+        "action": "buy",
+        "symbol": "TEST-USD",
+        "quantity": "50",
+        "price": "100.00",
+        "status": "proposed",
+        "mandate_version": "1"
+      },
+      {
+        "sequence": 12,
+        "kind": "arbitrated",
+        "clock": "2026-12-24T13:00:00Z",
+        "allowed": false,
+        "nets": [
+          {
+            "symbol": "TEST-USD",
+            "group": "TEST-USD",
+            "action": "buy",
+            "quantity": "100",
+            "price": "100.00",
+            "sources": [
+              {
+                "strategy": "classic@1",
+                "action": "buy",
+                "quantity": "50"
+              },
+              {
+                "strategy": "momentum@1",
+                "action": "buy",
+                "quantity": "50"
+              }
+            ],
+            "open_orders_included": true
+          }
+        ],
+        "veto": {
+          "allowed": false,
+          "reason": "per_position_cap",
+          "by": "risk"
+        }
+      },
+      {
+        "sequence": 13,
+        "kind": "proposed",
+        "clock": "2026-12-24T13:00:00Z",
+        "id": "intent-13",
+        "strategy": "classic@1",
+        "action": "buy",
+        "symbol": "TEST-USD",
+        "quantity": "2",
+        "price": "100.00",
+        "status": "proposed",
+        "mandate_version": "1"
+      },
+      {
+        "sequence": 14,
+        "kind": "queued",
+        "clock": "2026-12-24T13:00:00Z",
+        "intent": "intent-13",
+        "mandate_version": "1"
+      },
+      {
+        "sequence": 15,
+        "kind": "arbitrated",
+        "clock": "2026-12-24T13:00:00Z",
+        "allowed": true,
+        "nets": [
+          {
+            "symbol": "TEST-USD",
+            "group": "TEST-USD",
+            "action": "buy",
+            "quantity": "2",
+            "price": "100.00",
+            "sources": [
+              {
+                "strategy": "classic@1",
+                "action": "buy",
+                "quantity": "2"
+              }
+            ],
+            "open_orders_included": true
+          }
+        ],
+        "veto": null
+      },
+      {
+        "sequence": 16,
+        "kind": "shadow_decision",
+        "clock": "2026-12-24T13:00:00Z",
+        "intent": "intent-13"
+      },
+      {
+        "sequence": 17,
+        "kind": "mode_paper",
+        "clock": "2026-12-24T13:00:00Z",
+        "actor": "owner"
+      },
+      {
+        "sequence": 18,
+        "kind": "proposed",
+        "clock": "2026-12-24T13:00:00Z",
+        "id": "intent-18",
+        "strategy": "classic@1",
+        "action": "buy",
+        "symbol": "TEST-USD",
+        "quantity": "2",
+        "price": "100.00",
+        "status": "proposed",
+        "mandate_version": "1"
+      },
+      {
+        "sequence": 19,
+        "kind": "arbitrated",
+        "clock": "2026-12-24T13:00:00Z",
+        "allowed": true,
+        "nets": [
+          {
+            "symbol": "TEST-USD",
+            "group": "TEST-USD",
+            "action": "buy",
+            "quantity": "2",
+            "price": "100.00",
+            "sources": [
+              {
+                "strategy": "classic@1",
+                "action": "buy",
+                "quantity": "2"
+              }
+            ],
+            "open_orders_included": true
+          }
+        ],
+        "veto": null
+      },
+      {
+        "sequence": 20,
+        "kind": "paper_fill",
+        "clock": "2026-12-24T13:00:02Z",
+        "intent": "intent-18",
+        "cash": "9798.80"
+      },
+      {
+        "sequence": 21,
+        "kind": "proposed",
+        "clock": "2026-12-24T13:00:02Z",
+        "id": "intent-21",
+        "strategy": "classic@1",
+        "action": "buy",
+        "symbol": "TEST-USD",
+        "quantity": "1",
+        "price": "100.00",
+        "status": "proposed",
+        "mandate_version": "1"
+      },
+      {
+        "sequence": 22,
+        "kind": "queued",
+        "clock": "2026-12-24T13:00:02Z",
+        "intent": "intent-21",
+        "mandate_version": "1"
+      },
+      {
+        "sequence": 23,
+        "kind": "mandate_revoked",
+        "clock": "2026-12-24T13:00:02Z",
+        "actor": "owner",
+        "cancelled": 2
+      },
+      {
+        "sequence": 24,
+        "kind": "dispatch_denied",
+        "clock": "2026-12-24T13:00:02Z",
+        "allowed": false,
+        "reason": "mandate_revoked",
+        "intent": "intent-21",
+        "stage": "dispatch"
+      },
+      {
+        "sequence": 25,
+        "kind": "mandate_granted",
+        "clock": "2026-12-24T13:00:02Z",
+        "actor": "owner",
+        "mandate": "qs07-simulation",
+        "version": "2"
+      },
+      {
+        "sequence": 26,
+        "kind": "model_health",
+        "clock": "2026-12-24T13:00:02Z",
+        "online": false
+      },
+      {
+        "sequence": 27,
+        "kind": "proposed",
+        "clock": "2026-12-24T13:00:02Z",
+        "id": "intent-27",
+        "strategy": "classic@1",
+        "action": "buy",
+        "symbol": "TEST-USD",
+        "quantity": "1",
+        "price": "100.00",
+        "status": "proposed",
+        "mandate_version": "2"
+      },
+      {
+        "sequence": 28,
+        "kind": "arbitrated",
+        "clock": "2026-12-24T13:00:02Z",
+        "allowed": false,
+        "nets": [
+          {
+            "symbol": "TEST-USD",
+            "group": "TEST-USD",
+            "action": "buy",
+            "quantity": "1",
+            "price": "100.00",
+            "sources": [
+              {
+                "strategy": "classic@1",
+                "action": "buy",
+                "quantity": "1"
+              }
+            ],
+            "open_orders_included": true
+          }
+        ],
+        "veto": {
+          "allowed": false,
+          "reason": "model_offline",
+          "by": "risk"
+        }
+      },
+      {
+        "sequence": 29,
+        "kind": "model_health",
+        "clock": "2026-12-24T13:00:02Z",
+        "online": true
+      },
+      {
+        "sequence": 30,
+        "kind": "market_health",
+        "clock": "2026-12-24T13:00:02Z",
+        "fresh": false,
+        "as_of": null
+      },
+      {
+        "sequence": 31,
+        "kind": "proposed",
+        "clock": "2026-12-24T13:00:02Z",
+        "id": "intent-31",
+        "strategy": "classic@1",
+        "action": "buy",
+        "symbol": "TEST-USD",
+        "quantity": "1",
+        "price": "100.00",
+        "status": "proposed",
+        "mandate_version": "2"
+      },
+      {
+        "sequence": 32,
+        "kind": "arbitrated",
+        "clock": "2026-12-24T13:00:02Z",
+        "allowed": false,
+        "nets": [
+          {
+            "symbol": "TEST-USD",
+            "group": "TEST-USD",
+            "action": "buy",
+            "quantity": "1",
+            "price": "100.00",
+            "sources": [
+              {
+                "strategy": "classic@1",
+                "action": "buy",
+                "quantity": "1"
+              }
+            ],
+            "open_orders_included": true
+          }
+        ],
+        "veto": {
+          "allowed": false,
+          "reason": "stale_market",
+          "by": "risk"
+        }
+      },
+      {
+        "sequence": 33,
+        "kind": "market_health",
+        "clock": "2026-12-24T13:00:02Z",
+        "fresh": true,
+        "as_of": "2026-12-24T13:00:02Z"
+      },
+      {
+        "sequence": 34,
+        "kind": "proposed",
+        "clock": "2026-12-24T13:00:02Z",
+        "id": "intent-34",
+        "strategy": "classic@1",
+        "action": "buy",
+        "symbol": "TEST-USD",
+        "quantity": "1",
+        "price": "100.00",
+        "status": "proposed",
+        "mandate_version": "2"
+      },
+      {
+        "sequence": 35,
+        "kind": "queued",
+        "clock": "2026-12-24T13:00:02Z",
+        "intent": "intent-34",
+        "mandate_version": "2"
+      },
+      {
+        "sequence": 36,
+        "kind": "emergency_stop",
+        "clock": "2026-12-24T13:00:02Z",
+        "actor": "owner",
+        "cancelled": 1
+      },
+      {
+        "sequence": 37,
+        "kind": "market_health",
+        "clock": "2026-12-24T13:00:02Z",
+        "fresh": false,
+        "as_of": null
+      },
+      {
+        "sequence": 38,
+        "kind": "research_requested",
+        "clock": "2026-12-24T13:00:02Z",
+        "request": "472"
+      },
+      {
+        "sequence": 39,
+        "kind": "policy_replacement_denied",
+        "clock": "2026-12-24T13:00:02Z",
+        "actor": "labs-research"
+      },
+      {
+        "sequence": 40,
+        "kind": "briefing",
+        "clock": "2026-12-24T13:00:02Z",
+        "market": "unknown"
+      }
+    ],
+    "candidate_184_command": {
+      "allowed": false,
+      "reason": "independent_validation_pending"
+    },
+    "classic_command": {
+      "allowed": true,
+      "reason": "scoped_approval",
+      "mode": "command"
+    },
+    "live_access": {
+      "allowed": false,
+      "reason": "live_capital_out_of_scope"
+    },
+    "draft": {
+      "mandate": {
+        "id": "example-denied",
+        "version": "0",
+        "mode": "simulation",
+        "state": "draft",
+        "expiresAt": null,
+        "owner": null,
+        "approvedVersionIds": [],
+        "eligibleVenues": [],
+        "permittedTools": [],
+        "maxLiveCapital": "0.00",
+        "maxPaperCapital": "0.00",
+        "shorts": false,
+        "leverage": false,
+        "canPromote": false,
+        "canExecute": false,
+        "defaultDecision": "deny",
+        "perPositionCap": "0.00",
+        "portfolioCap": "0.00",
+        "maxDataAgeSeconds": 0
+      },
+      "arbitration": {
+        "authority": {
+          "allowed": false,
+          "reason": "mandate_not_granted"
+        },
+        "proposals": [
+          {
+            "id": "intent-1",
+            "strategy": "184@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "1",
+            "price": "100.00",
+            "status": "proposed",
+            "clock": "2026-12-24T13:00:00Z",
+            "mandate_version": "0",
+            "eligible": false,
+            "deny_reason": "independent_validation_pending"
+          }
+        ],
+        "nets": [],
+        "open_orders": [],
+        "veto": {
+          "allowed": false,
+          "reason": "mandate_not_granted",
+          "by": "mandate"
+        },
+        "allowed": false,
+        "allocator_overridden": true
+      },
+      "candidate_denial": {
+        "allowed": false,
+        "reason": "independent_validation_pending"
+      }
+    },
+    "arbitration": {
+      "correlated": {
+        "authority": {
+          "allowed": true,
+          "reason": "mandate_granted"
+        },
+        "proposals": [
+          {
+            "id": "intent-4",
+            "strategy": "classic@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "6",
+            "price": "100.00",
+            "status": "proposed",
+            "clock": "2026-12-24T13:00:00Z",
+            "mandate_version": "1",
+            "eligible": true,
+            "deny_reason": null
+          },
+          {
+            "id": "intent-5",
+            "strategy": "momentum@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "6",
+            "price": "100.00",
+            "status": "proposed",
+            "clock": "2026-12-24T13:00:00Z",
+            "mandate_version": "1",
+            "eligible": true,
+            "deny_reason": null
+          }
+        ],
+        "nets": [
+          {
+            "symbol": "TEST-USD",
+            "group": "TEST-USD",
+            "action": "buy",
+            "quantity": "12",
+            "price": "100.00",
+            "sources": [
+              {
+                "strategy": "classic@1",
+                "action": "buy",
+                "quantity": "6"
+              },
+              {
+                "strategy": "momentum@1",
+                "action": "buy",
+                "quantity": "6"
+              }
+            ],
+            "open_orders_included": true
+          }
+        ],
+        "open_orders": [],
+        "veto": null,
+        "allowed": true,
+        "allocator_overridden": false
+      },
+      "opposite": {
+        "authority": {
+          "allowed": true,
+          "reason": "mandate_granted"
+        },
+        "proposals": [
+          {
+            "id": "intent-7",
+            "strategy": "classic@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "5",
+            "price": "100.00",
+            "status": "proposed",
+            "clock": "2026-12-24T13:00:00Z",
+            "mandate_version": "1",
+            "eligible": true,
+            "deny_reason": null
+          },
+          {
+            "id": "intent-8",
+            "strategy": "momentum@1",
+            "action": "sell",
+            "symbol": "TEST-USD",
+            "quantity": "5",
+            "price": "100.00",
+            "status": "proposed",
+            "clock": "2026-12-24T13:00:00Z",
+            "mandate_version": "1",
+            "eligible": true,
+            "deny_reason": null
+          }
+        ],
+        "nets": [
+          {
+            "symbol": "TEST-USD",
+            "group": "TEST-USD",
+            "action": "hold",
+            "quantity": "0",
+            "price": "100.00",
+            "sources": [
+              {
+                "strategy": "classic@1",
+                "action": "buy",
+                "quantity": "5"
+              },
+              {
+                "strategy": "momentum@1",
+                "action": "sell",
+                "quantity": "5"
+              }
+            ],
+            "open_orders_included": true
+          }
+        ],
+        "open_orders": [],
+        "veto": null,
+        "allowed": true,
+        "allocator_overridden": false
+      },
+      "capped": {
+        "authority": {
+          "allowed": true,
+          "reason": "mandate_granted"
+        },
+        "proposals": [
+          {
+            "id": "intent-10",
+            "strategy": "classic@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "50",
+            "price": "100.00",
+            "status": "proposed",
+            "clock": "2026-12-24T13:00:00Z",
+            "mandate_version": "1",
+            "eligible": true,
+            "deny_reason": null
+          },
+          {
+            "id": "intent-11",
+            "strategy": "momentum@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "50",
+            "price": "100.00",
+            "status": "proposed",
+            "clock": "2026-12-24T13:00:00Z",
+            "mandate_version": "1",
+            "eligible": true,
+            "deny_reason": null
+          }
+        ],
+        "nets": [
+          {
+            "symbol": "TEST-USD",
+            "group": "TEST-USD",
+            "action": "buy",
+            "quantity": "100",
+            "price": "100.00",
+            "sources": [
+              {
+                "strategy": "classic@1",
+                "action": "buy",
+                "quantity": "50"
+              },
+              {
+                "strategy": "momentum@1",
+                "action": "buy",
+                "quantity": "50"
+              }
+            ],
+            "open_orders_included": true
+          }
+        ],
+        "open_orders": [
+          {
+            "id": "open-1",
+            "symbol": "TEST-USD",
+            "quantity": "1",
+            "side": "buy"
+          }
+        ],
+        "veto": {
+          "allowed": false,
+          "reason": "per_position_cap",
+          "by": "risk"
+        },
+        "allowed": false,
+        "allocator_overridden": true
+      }
+    },
+    "shadow": {
+      "allowed": true,
+      "mode": "shadow",
+      "intent": "intent-13",
+      "hypothetical": true,
+      "fill": null,
+      "cash": "10000.00"
+    },
+    "paper": {
+      "allowed": true,
+      "mode": "paper",
+      "intent": "intent-18",
+      "hypothetical": false,
+      "outcome": {
+        "kind": "decision",
+        "decision_id": "intent-18",
+        "symbol": "TEST-USD",
+        "action": "buy",
+        "reason": "command paper fill",
+        "outcome": "accepted",
+        "risk_outcome": "accepted",
+        "policy_version": "1",
+        "snapshot_id": "snap-command",
+        "model": "scripted",
+        "next_review": "",
+        "latency_ms": 0,
+        "decided_at": "2026-12-24T13:00:00Z",
+        "completed_at": "2026-12-24T13:00:01Z",
+        "available_through": "2026-12-24T13:00:00Z",
+        "order_id": "ord-intent-18",
+        "quantity": "2",
+        "weight": null,
+        "raw_reply": null,
+        "cash": "10000.00"
+      },
+      "cash": "9798.80",
+      "score": {
+        "opening_cash": "10000.00",
+        "ending_cash": "9798.80",
+        "net": "-2.40",
+        "fees": "1.20",
+        "closes": 0,
+        "buys": 1,
+        "wins": 0,
+        "losses": 0,
+        "profit_factor": null,
+        "profit_factor_status": "undefined",
+        "max_drawdown_pct": -0.012,
+        "sample_size": 0,
+        "approval": "insufficient_evidence",
+        "curve": [
+          {
+            "t": "open",
+            "equity": "10000.00",
+            "status": "flat"
+          },
+          {
+            "t": "2026-12-24T12:59:59Z",
+            "equity": "10000.00",
+            "status": "flat"
+          },
+          {
+            "t": "2026-12-24T13:00:02Z",
+            "equity": "10000.00",
+            "status": "flat"
+          },
+          {
+            "t": "2026-12-24T13:00:02Z",
+            "equity": "9998.80",
+            "status": "marked"
+          }
+        ]
+      }
+    },
+    "revocation": {
+      "queued": {
+        "id": "intent-21",
+        "strategy": "classic@1",
+        "action": "buy",
+        "symbol": "TEST-USD",
+        "quantity": "1",
+        "price": "100.00",
+        "status": "rejected",
+        "clock": "2026-12-24T13:00:02Z",
+        "mandate_version": "1",
+        "queued_at": "2026-12-24T13:00:02Z"
+      },
+      "revoked": {
+        "mandate": {
+          "id": "qs07-simulation",
+          "version": "1",
+          "parent": "0",
+          "mode": "simulation",
+          "state": "revoked",
+          "expiresAt": "2026-12-31T00:00:00Z",
+          "owner": "owner",
+          "approvedVersionIds": [
+            "classic@1",
+            "momentum@1"
+          ],
+          "eligibleVenues": [
+            "coinbase"
+          ],
+          "permittedTools": [
+            "historical_slice"
+          ],
+          "maxLiveCapital": "0.00",
+          "maxPaperCapital": "10000.00",
+          "shorts": false,
+          "leverage": false,
+          "canPromote": false,
+          "canExecute": false,
+          "defaultDecision": "deny",
+          "perPositionCap": "4000.00",
+          "portfolioCap": "7000.00",
+          "maxDataAgeSeconds": 30,
+          "bindings": {
+            "classic@1": {
+              "digest": "a11d17a3cd98f9c54fb75cd6427348720d216d34c7936593851b03dd3ab91f74",
+              "parameters": {
+                "entry": "classic",
+                "hold_bars": 1
+              },
+              "tools": [
+                "historical_slice"
+              ],
+              "model": "scripted",
+              "scope": {
+                "venue": "coinbase",
+                "book": "lab",
+                "capital_mode": "simulation"
+              },
+              "version": "1"
+            },
+            "momentum@1": {
+              "digest": "6c79dac4483e16a106a1524b1265a7df4854b15ead85032c75344a00694e4b0f",
+              "parameters": {
+                "entry": "momentum",
+                "hold_bars": 2
+              },
+              "tools": [
+                "historical_slice"
+              ],
+              "model": "scripted",
+              "scope": {
+                "venue": "coinbase",
+                "book": "command",
+                "capital_mode": "simulation"
+              },
+              "version": "1"
+            }
+          },
+          "revoked": true
+        },
+        "cancelled": [
+          {
+            "id": "intent-13",
+            "strategy": "classic@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "2",
+            "price": "100.00",
+            "status": "cancelled",
+            "clock": "2026-12-24T13:00:00Z",
+            "mandate_version": "1",
+            "queued_at": "2026-12-24T13:00:00Z",
+            "reason": "mandate_revoked"
+          },
+          {
+            "id": "intent-21",
+            "strategy": "classic@1",
+            "action": "buy",
+            "symbol": "TEST-USD",
+            "quantity": "1",
+            "price": "100.00",
+            "status": "cancelled",
+            "clock": "2026-12-24T13:00:02Z",
+            "mandate_version": "1",
+            "queued_at": "2026-12-24T13:00:02Z",
+            "reason": "mandate_revoked"
+          }
+        ]
+      },
+      "dispatch": {
+        "allowed": false,
+        "reason": "mandate_revoked",
+        "intent": "intent-21",
+        "stage": "dispatch"
+      }
+    },
+    "offline": {
+      "authority": {
+        "allowed": true,
+        "reason": "mandate_granted"
+      },
+      "proposals": [
+        {
+          "id": "intent-27",
+          "strategy": "classic@1",
+          "action": "buy",
+          "symbol": "TEST-USD",
+          "quantity": "1",
+          "price": "100.00",
+          "status": "proposed",
+          "clock": "2026-12-24T13:00:02Z",
+          "mandate_version": "2",
+          "eligible": true,
+          "deny_reason": null
+        }
+      ],
+      "nets": [
+        {
+          "symbol": "TEST-USD",
+          "group": "TEST-USD",
+          "action": "buy",
+          "quantity": "1",
+          "price": "100.00",
+          "sources": [
+            {
+              "strategy": "classic@1",
+              "action": "buy",
+              "quantity": "1"
+            }
+          ],
+          "open_orders_included": true
+        }
+      ],
+      "open_orders": [
+        {
+          "id": "open-1",
+          "symbol": "TEST-USD",
+          "quantity": "1",
+          "side": "buy"
+        }
+      ],
+      "veto": {
+        "allowed": false,
+        "reason": "model_offline",
+        "by": "risk"
+      },
+      "allowed": false,
+      "allocator_overridden": true
+    },
+    "stale_market": {
+      "authority": {
+        "allowed": true,
+        "reason": "mandate_granted"
+      },
+      "proposals": [
+        {
+          "id": "intent-31",
+          "strategy": "classic@1",
+          "action": "buy",
+          "symbol": "TEST-USD",
+          "quantity": "1",
+          "price": "100.00",
+          "status": "proposed",
+          "clock": "2026-12-24T13:00:02Z",
+          "mandate_version": "2",
+          "eligible": true,
+          "deny_reason": null
+        }
+      ],
+      "nets": [
+        {
+          "symbol": "TEST-USD",
+          "group": "TEST-USD",
+          "action": "buy",
+          "quantity": "1",
+          "price": "100.00",
+          "sources": [
+            {
+              "strategy": "classic@1",
+              "action": "buy",
+              "quantity": "1"
+            }
+          ],
+          "open_orders_included": true
+        }
+      ],
+      "open_orders": [
+        {
+          "id": "open-1",
+          "symbol": "TEST-USD",
+          "quantity": "1",
+          "side": "buy"
+        }
+      ],
+      "veto": {
+        "allowed": false,
+        "reason": "stale_market",
+        "by": "risk"
+      },
+      "allowed": false,
+      "allocator_overridden": true
+    },
+    "stop": {
+      "stop": true,
+      "cancelled": [
+        {
+          "id": "intent-34",
+          "strategy": "classic@1",
+          "action": "buy",
+          "symbol": "TEST-USD",
+          "quantity": "1",
+          "price": "100.00",
+          "status": "cancelled",
+          "clock": "2026-12-24T13:00:02Z",
+          "mandate_version": "2",
+          "queued_at": "2026-12-24T13:00:02Z",
+          "reason": "emergency_stop"
+        }
+      ],
+      "positions": {
+        "TEST-USD": {
+          "quantity": "2",
+          "mark": "100.00"
+        }
+      },
+      "residual_risk": {
+        "exposure": "200.00",
+        "reserved": "0.00",
+        "open_orders": 1,
+        "cash": "9798.80",
+        "unknown_marks": []
+      },
+      "protective_exits_allowed": true
+    },
+    "policy_replacement": {
+      "allowed": false,
+      "reason": "labs_cannot_replace_command_policy",
+      "actor": "labs-research",
+      "channel": "labs",
+      "policy_replaced": false
+    },
+    "isolation": {
+      "imports": [
+        "__future__",
+        "ast",
+        "clock",
+        "command",
+        "copy",
+        "dataclasses",
+        "datetime",
+        "decimal",
+        "demo",
+        "engine",
+        "evaluate",
+        "experiments",
+        "governance",
+        "hashlib",
+        "json",
+        "models",
+        "money",
+        "pathlib",
+        "research",
+        "statistics",
+        "store",
+        "typing"
+      ],
+      "blocked_imports": [],
+      "attempts": {
+        "research_broker": {
+          "allowed": false,
+          "actor": "labs-research",
+          "action": "broker_order",
+          "reason": "isolation_denied",
+          "broker_called": false,
+          "credentials_used": false
+        },
+        "shadow_broker": {
+          "allowed": false,
+          "actor": "command-shadow",
+          "action": "broker_order",
+          "reason": "isolation_denied",
+          "broker_called": false,
+          "credentials_used": false
+        },
+        "research_tables": {
+          "allowed": false,
+          "actor": "labs-research",
+          "action": "modify_production_tables",
+          "reason": "isolation_denied",
+          "broker_called": false,
+          "credentials_used": false
+        },
+        "shadow_book": {
+          "allowed": false,
+          "actor": "command-shadow",
+          "action": "start_book",
+          "reason": "isolation_denied",
+          "broker_called": false,
+          "credentials_used": false
+        }
+      },
+      "credentials_in_export": false,
+      "realCapital": false
+    },
+    "binding": {
+      "before": true,
+      "mutations": {
+        "parameters": false,
+        "tools": false,
+        "model": false,
+        "scope": false,
+        "digest": false,
+        "version": false
+      }
+    },
+    "denial_line": "Command cannot allocate to an unvalidated candidate. Simulation only."
+  },
   "candidate": {
     "id": "184",
     "status": "independent_validation_pending",
     "eligibleForCommand": false
   },
-  "generated_at": "2026-12-23T23:01:51Z"
+  "generated_at": "2026-12-24T13:03:27Z"
 }
