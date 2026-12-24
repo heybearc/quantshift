@@ -6,11 +6,11 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
-## D-QS-050: QS-03B combined Labs restoration stays on hold
-- **Decision:** QS-03B restores the Labs terminal as one product: A default Terminal, B Journal/Ledger, and C Observation. Shared identity, deterministic ledger, selected run, and synchronized replay cursor. Event 5 must show cash $9,497 + holdings $500 = equity $9,997, net −$3. Image timestamps, labels, charts, and agent states are illustrative. Event records govern values. On 2026-12-24 Cory authorized the QS-03B build. Visual sign-off is still required before release. Live capital stays 0.00.
+## D-QS-050: QS-03B combined Labs restoration shipped in v2.2.0
+- **Decision:** QS-03B restores the Labs terminal as one product: A default Terminal, B Journal/Ledger, and C Observation. Shared identity, deterministic ledger, selected run, and synchronized replay cursor. Event 5 must show cash $9,497 + holdings $500 = equity $9,997, net −$3. Image timestamps, labels, charts, and agent states are illustrative. Event records govern values. Cory authorized the build, then `/ship` and `/sync` released v2.2.0. Live capital stays 0.00.
 - **Why:** QS-03 passed smoke checks and missed T13–T14 visual acceptance. Cash-only Net showed −$503 at the Coinbase fill.
 - **When:** 2026-12-24
-- **Do not:** Ship QS-03B or switch LIVE without Cory’s visual sign-off. Do not copy private mockups or prototype sample results into the repo. Do not invent workers or market data.
+- **Do not:** Copy private mockups or prototype sample results into the repo. Do not invent workers or market data. Do not start live capital.
 
 ## D-QS-049: QS-08 operations stays scripted and simulation-only
 - **Decision:** QS-08 records security boundaries, restore drills, reliability, v2 rollout targets, and a retirement rehearsal. Runtime identities fail closed. A web rollback cannot rewrite the ledger. Live capital stays 0.00. Passing CI cannot authorize capital. Deploy targets stay CT209/CT210.
