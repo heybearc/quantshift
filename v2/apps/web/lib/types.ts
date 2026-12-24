@@ -17,7 +17,14 @@ export type LabEvent = {
   bid?: string | null;
   ask?: string | null;
   event_time?: string;
+  receipt_time?: string;
   policy_version?: string;
+  stale?: boolean;
+  missing_book?: boolean;
+  halted?: boolean;
+  session_open?: boolean;
+  risk_outcome?: string;
+  venue?: string;
 };
 
 export type LabRun = {

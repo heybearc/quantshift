@@ -1,5 +1,5 @@
-import { LabsTerminal } from "@/components/labs-terminal";
+import { LabsJournal } from "@/components/labs-journal";
 
 export default function JournalPage() {
-  return <LabsTerminal />;
+  return <LabsJournal />;
 }

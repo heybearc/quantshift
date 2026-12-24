@@ -1,0 +1,169 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { ledgerAt, LedgerSnapshot } from "@/lib/ledger";
+import { DemoBundle, LabRun } from "@/lib/types";
+
+export const LABS_RUNS = [
+  ["coinbase", "Coinbase fixture"],
+  ["kraken", "Kraken counterfactual"],
+  ["delayed", "Delayed quote"],
+  ["rejected", "Rejected short"],
+] as const;
+
+const CURSOR_PATHS = new Set(["/labs", "/labs/journal", "/labs/replay", "/labs/observe"]);
+
+type LabsSessionValue = {
+  bundle: DemoBundle | null;
+  error: string | null;
+  runKey: string;
+  run: LabRun | undefined;
+  cursor: number;
+  maxSeq: number;
+  playing: boolean;
+  ledger: LedgerSnapshot | null;
+  setRunKey: (key: string) => void;
+  setCursor: (value: number) => void;
+  setPlaying: (value: boolean | ((current: boolean) => boolean)) => void;
+  reset: () => void;
+  hrefFor: (path: string) => string;
+};
+
+const LabsSessionContext = createContext<LabsSessionValue | null>(null);
+
+export function LabsSessionProvider({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const [bundle, setBundle] = useState<DemoBundle | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [runKey, setRunKeyState] = useState(searchParams.get("run") || "coinbase");
+  const [cursor, setCursorState] = useState(Number(searchParams.get("cursor") || "0"));
+  const [playing, setPlaying] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    fetch("/demo/bundle.json")
+      .then((response) => {
+        if (!response.ok) throw new Error("fixture unavailable");
+        return response.json();
+      })
+      .then((data: DemoBundle) => {
+        const requestedRun = searchParams.get("run") || "coinbase";
+        const nextRunKey = data.runs[requestedRun] ? requestedRun : "coinbase";
+        const run = data.runs[nextRunKey];
+        const max = run?.events.at(-1)?.sequence ?? 0;
+        const requestedCursor = searchParams.get("cursor");
+        setBundle(data);
+        setRunKeyState(nextRunKey);
+        setCursorState(requestedCursor === null ? max : Math.min(Math.max(Number(requestedCursor) || 0, 0), max));
+        setReady(true);
+      })
+      .catch((err: Error) => setError(err.message));
+  }, []);
+
+  useEffect(() => {
+    if (!bundle) return;
+    const requestedRun = searchParams.get("run") || runKey;
+    const nextRunKey = bundle.runs[requestedRun] ? requestedRun : "coinbase";
+    const run = bundle.runs[nextRunKey];
+    const max = run?.events.at(-1)?.sequence ?? 0;
+    const requestedCursor = searchParams.get("cursor");
+    setRunKeyState(nextRunKey);
+    if (requestedCursor === null) {
+      setCursorState((current) => (current === 0 ? max : Math.min(current, max)));
+    } else {
+      setCursorState(Math.min(Math.max(Number(requestedCursor) || 0, 0), max));
+    }
+  }, [bundle, searchParams]);
+
+  const run = bundle?.runs[runKey];
+  const maxSeq = run?.events.at(-1)?.sequence ?? 0;
+  const ledger = run ? ledgerAt(run, cursor) : null;
+
+  const syncUrl = useCallback(
+    (nextRun: string, nextCursor: number) => {
+      if (!CURSOR_PATHS.has(pathname)) return;
+      const params = new URLSearchParams(searchParams.toString());
+      params.set("run", nextRun);
+      params.set("cursor", String(nextCursor));
+      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+    },
+    [pathname, router, searchParams],
+  );
+
+  useEffect(() => {
+    if (!playing || !run) return;
+    const timer = window.setInterval(() => {
+      setCursorState((value) => {
+        if (value >= maxSeq) {
+          setPlaying(false);
+          return maxSeq;
+        }
+        const next = value + 1;
+        syncUrl(runKey, next);
+        return next;
+      });
+    }, 350);
+    return () => window.clearInterval(timer);
+  }, [playing, run, maxSeq, runKey, syncUrl]);
+
+  const setRunKey = (key: string) => {
+    const nextRun = bundle?.runs[key];
+    const max = nextRun?.events.at(-1)?.sequence ?? 0;
+    setRunKeyState(key);
+    setCursorState(max);
+    setPlaying(false);
+    syncUrl(key, max);
+  };
+
+  const setCursor = (value: number) => {
+    const next = Math.min(Math.max(value, 0), maxSeq);
+    setPlaying(false);
+    setCursorState(next);
+    syncUrl(runKey, next);
+  };
+
+  const reset = () => {
+    setPlaying(false);
+    setCursorState(0);
+    syncUrl(runKey, 0);
+  };
+
+  const hrefFor = (path: string) => `${path}?run=${encodeURIComponent(runKey)}&cursor=${cursor}`;
+
+  const value = useMemo<LabsSessionValue>(
+    () => ({
+      bundle,
+      error,
+      runKey,
+      run,
+      cursor,
+      maxSeq,
+      playing,
+      ledger,
+      setRunKey,
+      setCursor,
+      setPlaying,
+      reset,
+      hrefFor,
+    }),
+    [bundle, error, runKey, run, cursor, maxSeq, playing, ledger],
+  );
+
+  if (error) return <p className="p-6 text-loss">Fixture failed to load: {error}</p>;
+  if (!ready || !bundle) return <p className="p-6 text-mute">Loading simulation fixture…</p>;
+
+  return <LabsSessionContext.Provider value={value}>{children}</LabsSessionContext.Provider>;
+}
+
+export function useLabsSession() {
+  const value = useContext(LabsSessionContext);
+  if (!value) throw new Error("Labs session is missing");
+  return value;
+}
+
+export function useOptionalLabsSession() {
+  return useContext(LabsSessionContext);
+}

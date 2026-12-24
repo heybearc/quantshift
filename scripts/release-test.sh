@@ -53,6 +53,7 @@ for AREA in "$@"; do
     labs)
       PATHS+=(
         v2/apps/web/tests/labs-pages.spec.ts
+        v2/apps/web/tests/qs03b-labs.spec.ts
         v2/apps/web/tests/generated-release-labs-experiments.spec.ts
         v2/apps/web/tests/generated-release-labs-governance.spec.ts
         v2/apps/web/tests/generated-release-labs-command.spec.ts
