@@ -4,7 +4,7 @@
 **Branch:** `main`  
 **Worktree:** `/Users/cory/Projects/quantshift`  
 **Mode:** simulation only  
-**LIVE / STANDBY:** v2.0.0 on CT209/CT210. QS-07 deploys to STANDBY after this slice.
+**LIVE / STANDBY:** LIVE BLUE CT209 is v2.0.0. STANDBY GREEN CT210 is QS-07 at `c7010db`.
 
 | ID | Status | Evidence |
 |---|---|---|
@@ -15,7 +15,7 @@
 | QS-04 | Done | Research loop, T09–T12 and T15 |
 | QS-05 | Done | Six equal-start books, Moonshot T16, scripted Arena |
 | QS-06 | Done | Registry, candidate 184 T17, approval binding T18, suspend/rollback T19 |
-| QS-07 | Done locally | Mandate, arbitration T20, dispatch T21, isolation T22, briefing and request 472 T23. Pytest 74. Playwright 29/29. |
+| QS-07 | On STANDBY | Mandate, arbitration T20, dispatch T21, isolation T22, briefing and request 472 T23. Pytest 74. STANDBY Playwright 29/29. |
 | QS-08 | Not started | |
 | QS-09 | Out of current scope | T26 negative live-path proof later |
 

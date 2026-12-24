@@ -29,3 +29,4 @@
 - Command pages at `/command`, `/command/portfolio`, `/command/agents`, `/command/strategies`, `/command/decisions`, `/command/mandates`, `/command/approvals`, `/command/interventions`, and `/command/briefings` read the exported fixture.
 - Local Playwright covered the Labs gate, Command pages, Reset, and request 472. Candidate 184 stays blocked. Live capital stays 0.00.
 - Chrome on port 3013 showed Command overview, portfolio, mandates, interventions, briefings, Labs Reset to $10000.00, and Governance still blocking candidate 184.
+- Deployed `c7010db` to STANDBY GREEN CT210. Labs Playwright 29/29 against https://green.quantshift.io. LIVE stayed BLUE CT209.
