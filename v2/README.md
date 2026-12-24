@@ -1,6 +1,6 @@
 # QuantShift v2
 
-**Current Version:** v2.0.0
+**Current Version:** v2.1.0
 
 Simulation-only Labs on CT209/CT210. Labs researches, Governance validates, and Command operates inside owner mandates. Experiments, Moonshot, Arena, the leaderboard, Governance, Command, and Operations are on this tree.
 
