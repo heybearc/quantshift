@@ -4,7 +4,7 @@
 **Branch:** `main`  
 **Worktree:** `/Users/cory/Projects/quantshift`  
 **Mode:** simulation only  
-**LIVE / STANDBY:** LIVE BLUE CT209 is v2.6.0 `e866e74`. STANDBY GREEN CT210 is `d040a66` with the 100-pair live feed.
+**LIVE / STANDBY:** LIVE BLUE CT209 is v2.6.0 `e866e74`. STANDBY GREEN CT210 is `d6a3b06` with the 100-pair live feed and payload/discovery fixes.
 
 | ID | Status | Evidence |
 |---|---|---|
@@ -15,7 +15,7 @@
 | QS-03B | Done | Combined Terminal, Journal/Ledger, and Observation. Event 5 ledger: cash $9,497 + holdings $500 = equity $9,997, net −$3. Pytest 85. qa-01 Labs 46/46. Shipped in v2.2.0. |
 | QS-03C | Done | Event-linked roles, one-shot motion, speed, keyboard, reduced motion, Engine Performance. Shipped in v2.5.0. qa-01 Labs 58/58. |
 | QS-04 | Done | Research loop, T09–T12 and T15 |
-| QS-04B | Done | Live and recorded discovery screens shipped in v2.6.0. 100-pair live universe on STANDBY. qa-01 Labs 65/65. |
+| QS-04B | Done | Live and recorded discovery screens shipped in v2.6.0. 100-pair live universe plus payload/discovery fixes on STANDBY. qa-01 Labs 66/66. |
 | QS-05 | Done | Six equal-start books, Moonshot T16, scripted Arena |
 | QS-06 | Done | Registry, candidate 184 T17, approval binding T18, suspend/rollback T19 |
 | QS-07 | Done | Mandate, arbitration T20, dispatch T21, isolation T22, briefing and request 472 T23. Shipped in v2.1.0. |
@@ -33,4 +33,4 @@
 
 ## Next
 
-Scaled 100-pair live feed is on STANDBY. Switch LIVE only on explicit `/ship`. Stay simulation-only. QS-09 stays out of scope. Do not start live capital.
+Live payload and discovery accounting fixes are on STANDBY. Switch LIVE only on explicit `/ship`. LIVE Labs live feed stays 503 until that ship. Stay simulation-only. QS-09 stays out of scope. Do not start live capital.
