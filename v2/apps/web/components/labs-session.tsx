@@ -66,36 +66,43 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
   }, []);
 
   useEffect(() => {
-    Promise.all([
-      fetch("/demo/bundle.json").then((response) => {
+    const requestedRun = searchParams.get("run") || DEFAULT_RUN;
+    const requestedCursor = searchParams.get("cursor");
+    const applyBundle = (data: DemoBundle, live: LivePayload) => {
+      const merged = mergeLive(data, live);
+      const nextRunKey = merged.runs[requestedRun] ? requestedRun : LIVE_RUNS.has(requestedRun) ? requestedRun : DEFAULT_RUN;
+      if (LIVE_RUNS.has(nextRunKey) && !merged.runs[nextRunKey]) {
+        throw new Error(live.error || "Coinbase public feed unavailable");
+      }
+      const run = merged.runs[nextRunKey] || merged.runs[DEFAULT_RUN] || merged.runs.paper;
+      const resolvedKey = merged.runs[nextRunKey] ? nextRunKey : run === merged.runs.paper ? "paper" : DEFAULT_RUN;
+      const max = run?.events.at(-1)?.sequence ?? 0;
+      setBundle(merged);
+      setRunKeyState(resolvedKey);
+      setCursorState(requestedCursor === null ? max : Math.min(Math.max(Number(requestedCursor) || 0, 0), max));
+      setReady(true);
+    };
+
+    const livePromise = fetch("/api/labs/live")
+      .then(async (response) => {
+        const payload = await response.json();
+        if (!response.ok) {
+          return { error: payload.error || "live feed unavailable" };
+        }
+        return payload as LivePayload;
+      })
+      .catch(() => ({ error: "live feed unavailable" }));
+
+    fetch("/demo/bundle.json")
+      .then((response) => {
         if (!response.ok) throw new Error("fixture unavailable");
         return response.json() as Promise<DemoBundle>;
-      }),
-      fetch("/api/labs/live")
-        .then(async (response) => {
-          const payload = await response.json();
-          if (!response.ok) {
-            return { error: payload.error || "live feed unavailable" };
-          }
-          return payload as LivePayload;
-        })
-        .catch(() => ({ error: "live feed unavailable" })),
-    ])
-      .then(([data, live]) => {
-        const merged = mergeLive(data, live);
-        const requestedRun = searchParams.get("run") || DEFAULT_RUN;
-        const nextRunKey = merged.runs[requestedRun] ? requestedRun : LIVE_RUNS.has(requestedRun) ? requestedRun : DEFAULT_RUN;
-        if (LIVE_RUNS.has(nextRunKey) && !merged.runs[nextRunKey]) {
-          throw new Error(live.error || "Coinbase public feed unavailable");
+      })
+      .then((data) => {
+        if (!LIVE_RUNS.has(requestedRun) && data.runs[requestedRun]) {
+          applyBundle(data, {});
         }
-        const run = merged.runs[nextRunKey] || merged.runs[DEFAULT_RUN] || merged.runs.paper;
-        const resolvedKey = merged.runs[nextRunKey] ? nextRunKey : run === merged.runs.paper ? "paper" : DEFAULT_RUN;
-        const max = run?.events.at(-1)?.sequence ?? 0;
-        const requestedCursor = searchParams.get("cursor");
-        setBundle(merged);
-        setRunKeyState(resolvedKey);
-        setCursorState(requestedCursor === null ? max : Math.min(Math.max(Number(requestedCursor) || 0, 0), max));
-        setReady(true);
+        return livePromise.then((live) => applyBundle(data, live));
       })
       .catch((err: Error) => setError(err.message));
   }, [mergeLive]);

@@ -89,10 +89,15 @@ def _keep_quotes(root: Path, quotes: list[dict[str, Any]], now: datetime) -> Non
         for line in path.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 rows.append(json.loads(line))
-    rows.extend(quotes)
     cutoff = now - timedelta(days=KEEP_DAYS)
-    kept = [row for row in rows if parse_time(row["receipt_time"]) >= cutoff]
-    path.write_text("".join(json.dumps(row, default=str) + "\n" for row in kept), encoding="utf-8")
+    if rows and parse_time(rows[0]["receipt_time"]) < cutoff:
+        kept = [row for row in rows if parse_time(row["receipt_time"]) >= cutoff]
+        kept.extend(quotes)
+        path.write_text("".join(json.dumps(row, default=str) + "\n" for row in kept), encoding="utf-8")
+        return
+    with path.open("a", encoding="utf-8") as handle:
+        for row in quotes:
+            handle.write(json.dumps(row, default=str) + "\n")
 
 
 def _window(root: Path, discover: Engine, now: datetime) -> dict[str, Any]:
@@ -185,7 +190,7 @@ def _load_cached(root: Path) -> dict[str, Any] | None:
 def _write_snapshot(root: Path, payload: dict[str, Any]) -> None:
     root.mkdir(parents=True, exist_ok=True)
     tmp = root / "snapshot.tmp"
-    tmp.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+    tmp.write_text(json.dumps(payload, default=str), encoding="utf-8")
     tmp.replace(root / "snapshot.json")
 
 

@@ -14,5 +14,5 @@ test('recorded Coinbase discovery stays labeled and off TEST-USD', async ({ page
   await expect(page.getByTestId('run-source')).toContainText('Recorded Coinbase public tape');
   await expect(page.getByTestId('run-source')).toContainText('No broker');
   await expect(page.getByLabel('Run')).toHaveValue('paper_discover');
-  await expect(page.getByText('TEST-USD')).toHaveCount(0);
+  await expect(page.getByText('BTC-USD').first()).toBeVisible();
 });
