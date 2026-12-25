@@ -6,7 +6,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 ## Today
 
 ### Focus
-- Live payload and discovery accounting fixes are on STANDBY GREEN CT210. LIVE remains v2.6.0 on BLUE CT209. LIVE Labs live feed is 503 until `/ship`. Stay simulation-only. QS-09 stays out of scope.
+- v2.7.0 is LIVE on GREEN CT210. BLUE CT209 is STANDBY on the same release. Stay simulation-only. QS-09 stays out of scope.
 
 ### Discoveries / Notes
 - 2026-12-25: `/ship` and `/sync` released v2.5.0. qa-01 Labs gate 58/58 plus 6 generated tests. LIVE GREEN CT210 `fe9e4e4`. Apex `/api/version` is 2.5.0 simulation.
@@ -30,6 +30,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - 2026-12-25: Scaled live Coinbase feed is on STANDBY GREEN CT210 `d040a66`. Pytest 111. qa-01 Labs 65/65. LIVE remains BLUE CT209 v2.6.0. STANDBY polled 100 USD pairs. Discovery stayed in cash at $10,000.00. Recorded tape remains 8 pairs.
 - 2026-12-25: Live payload and discovery accounting fixes are on STANDBY GREEN CT210 `d6a3b06`. Pytest 116. qa-01 Labs 66/66. LIVE remains BLUE CT209 v2.6.0. LIVE `/api/labs/live` is 503. STANDBY discovery window restarted after the zero-entry book was archived.
 - 2026-12-25: `/checkpoint` recorded LIVE BLUE CT209 `e866e74` v2.6.0 and STANDBY GREEN CT210 `20869aa`. STANDBY live API is 200 with 100 pairs. LIVE `/api/labs/live` remains 503 until `/ship`.
+- 2026-12-25: `/ship` and `/sync` released v2.7.0. qa-01 Labs gate 68/68 plus 8 generated tests. LIVE GREEN CT210 `2ca7e24`. Apex `/api/version` is 2.7.0 simulation. Apex `/api/labs/live` is 200 with 100 pairs.
 
 ### Decisions to Promote
 - Promoted: D-QS-051. R3 planning only; QS-03C and QS-04B stay unauthorized.
@@ -44,10 +45,10 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - Promoted: D-QS-060. v2.6.0 ships the discovery paper book.
 - Promoted: D-QS-061. STANDBY Labs scales the live Coinbase paper feed toward 100 USD pairs.
 - Promoted: D-QS-062. STANDBY Labs keeps the live paper payload readable and discovery entries precise.
+- Promoted: D-QS-063. v2.7.0 ships the 100-pair live feed and discovery accounting fixes.
 
 ### Blockers / Risks
-- v2.6.0 is LIVE on BLUE CT209. GREEN CT210 is STANDBY with the payload and discovery fixes.
-- LIVE `/api/labs/live` returns 503 until `/ship` puts the 8 MB buffer on BLUE.
+- v2.7.0 is LIVE on GREEN CT210. BLUE CT209 is STANDBY on the same release.
 - Live paper books pause if Labs and `/api/labs/live` are idle.
 - Do not start paid Arena until keys and a spend cap exist.
 - Do not start live capital.
@@ -57,7 +58,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - Do not run the Level B archive script; it archives the whole GitHub repo.
 
 ### Links / Commands
-- LIVE: `https://quantshift.io/labs` (BLUE CT209, v2.6.0 `e866e74`)
-- STANDBY: `https://green.quantshift.io/labs?run=live` (GREEN CT210, `20869aa`)
-- Release: `https://github.com/heybearc/quantshift/releases/tag/v2.6.0`
+- LIVE: `https://quantshift.io/labs` (GREEN CT210, v2.7.0 `2ca7e24`)
+- STANDBY: `https://blue.quantshift.io/labs?run=live` (BLUE CT209, `2ca7e24`)
+- Release: `https://github.com/heybearc/quantshift/releases/tag/v2.7.0`
 - Private motion prototype: `/Users/cory/Documents/ChatGPT/Chief Architect/QuantShift-Motion.html`

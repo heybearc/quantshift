@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-063: v2.7.0 ships the 100-pair live feed and discovery accounting fixes
+- **Decision:** `/ship` and `/sync` released v2.7.0. LIVE Labs polls up to 100 liquid Coinbase USD pairs. Discovery waits for a pending buy and keeps sub-cent entries. LIVE is GREEN CT210. Live capital stays 0.00. QS-09 stays out of scope.
+- **Why:** The Labs gate passed on STANDBY and Cory asked to `/ship` and `/sync`.
+- **When:** 2026-12-25
+- **Do not:** Treat a wider universe or a discovery fill as authority. Do not start paid Arena. Do not place orders. Do not start live capital.
+
 ## D-QS-062: STANDBY Labs keeps the live paper payload readable and discovery entries precise
 - **Decision:** Labs on STANDBY reads live paper stdout with an 8 MB buffer, trims discovery decisions older than two hours unless they filled, fills pending discovery orders before the next screen, keeps sub-cent entry prices, and restarts a discovery book whose entry rounded to zero. Ranking cannot promote. No paid calls. No broker. LIVE remains v2.6.0 until `/ship`. Live capital stays 0.00. QS-09 stays out of scope.
 - **Why:** The 100-pair live payload and unbounded discovery decisions crossed Node's 1 MB stdout default. LIVE `/api/labs/live` returned 503. The wider universe also bought a sub-cent name twice and stored entry 0.00.
