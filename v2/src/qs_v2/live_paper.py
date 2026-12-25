@@ -77,12 +77,23 @@ def _trim(engine: Engine, now: datetime) -> None:
         kept_quotes.append(quote)
     engine.quotes = list(reversed(kept_quotes))
     kept_stamps = {(quote.symbol, iso(quote.receipt_time), iso(quote.event_time)) for quote in engine.quotes}
+    filled_decision_ids = {
+        event.get("decision_id")
+        for event in engine.events
+        if event["kind"] == "fill" and event.get("decision_id")
+    }
     kept_events = []
     for event in engine.events:
-        if event["kind"] in {"book_opened", "decision", "fill", "order_expired"}:
+        if event["kind"] in {"book_opened", "fill"}:
             kept_events.append(event)
             continue
-        clock = event.get("clock") or event.get("receipt_time") or event.get("event_time")
+        clock = (
+            event.get("clock")
+            or event.get("receipt_time")
+            or event.get("event_time")
+            or event.get("completed_at")
+            or event.get("decided_at")
+        )
         if event["kind"] == "observation":
             stamp = (
                 event.get("symbol"),
@@ -90,6 +101,13 @@ def _trim(engine: Engine, now: datetime) -> None:
                 event.get("event_time"),
             )
             if stamp in kept_stamps:
+                kept_events.append(event)
+            continue
+        if event["kind"] in {"decision", "order_expired"}:
+            if event.get("decision_id") in filled_decision_ids:
+                kept_events.append(event)
+                continue
+            if clock and parse_time(clock) >= cutoff:
                 kept_events.append(event)
             continue
         if clock and parse_time(clock) >= cutoff:

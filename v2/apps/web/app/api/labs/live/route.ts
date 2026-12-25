@@ -16,6 +16,7 @@ export async function GET() {
     const { stdout } = await execFileAsync("python3", ["-m", "qs_v2.live_paper"], {
       cwd: v2Root,
       timeout: 30000,
+      maxBuffer: 8 * 1024 * 1024,
       env: {
         ...process.env,
         PYTHONPATH: pythonPath,
