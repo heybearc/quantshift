@@ -7,14 +7,15 @@
 ---
 
 ## Current Task
-**QuantShift v2, simulation only.** D-QS-041 parked v1. D-QS-046 made `/ship` and `/sync` release v2 Labs on CT209/CT210 from `main`. LIVE is BLUE CT209 on v2.4.0. STANDBY is GREEN CT210 with QS-03C after this deploy. Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto the v2 hosts.
+**QuantShift v2, simulation only.** D-QS-041 parked v1. D-QS-046 made `/ship` and `/sync` release v2 Labs on CT209/CT210 from `main`. LIVE is BLUE CT209 on v2.4.0 `8d4c398`. STANDBY is GREEN CT210 on QS-03C `d308bdb`. Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto the v2 hosts.
 
 ### What I'm doing right now
 LIVE Labs opens on a live Coinbase public ticker feed. QS-03C event-linked roles, one-shot motion, speed, keyboard, reduced motion, and Engine Performance are built for STANDBY. The v1 paper CDP key is a host secret on both colors. Labs still uses the public feed. No broker. Live capital stays 0.00. QS-09 stays out of scope.
 
 ### Recent completions
-- ✅ 2026-12-25: `/ship` and `/sync` released v2.4.0. qa-01 Labs gate 52/52 plus 3 generated tests. LIVE BLUE CT209. STANDBY GREEN CT210. GitHub tag `v2.4.0`. Live path stays disabled.
+- ✅ 2026-12-25: `/ship` and `/sync` released v2.4.0. qa-01 Labs gate 52/52 plus 3 generated tests. LIVE BLUE CT209 `8d4c398`. GitHub tag `v2.4.0`. Live path stays disabled.
 - ✅ 2026-12-25: v1 paper CDP key installed on CT209 and CT210 as a host secret. Public feed unchanged. Broker remains false.
+- ✅ 2026-12-25: QS-03C deployed to STANDBY GREEN CT210 `d308bdb`. Pytest 96. STANDBY Playwright 11/11. GREEN 2,000-run baseline median 0.218 ms, p95 0.395 ms. Visual sign-off pending.
 - ✅ 2026-12-25: Live Coinbase public paper feed deployed and shipped. Pytest 93 then 96. Default run is `live`.
 - ✅ 2026-12-25: `/ship` and `/sync` released v2.3.0. Recorded Coinbase paper books.
 - ✅ 2026-12-25: Cory answered the eight R3 decisions and authorized both QS-03C and QS-04B. D-QS-052 records those answers.

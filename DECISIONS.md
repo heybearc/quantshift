@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-057: v2.4.0 Labs opens on a live Coinbase public paper feed
+- **Decision:** `/ship` and `/sync` released v2.4.0. Labs defaults to a live Coinbase Exchange public ticker feed for 8 USD pairs, including BTC-USD. Cash and BTC hold paper books stay simulation only. Recorded tape and constructed TEST-USD fixtures stay available and labeled. LIVE is BLUE CT209. Live capital stays 0.00. QS-09 stays out of scope.
+- **Why:** The live public feed passed the qa-01 Labs gate on STANDBY and Cory asked to ship it.
+- **When:** 2026-12-25
+- **Do not:** Treat this as a broker or live-capital path. Do not place orders. Do not start paid Arena.
+
 ## D-QS-056: QS-03C customer experience is on STANDBY
 - **Decision:** QS-03C adds event-linked roles, one-shot motion, playback speed, keyboard seek, reduced motion, and an Engine Performance panel under Session trace. The six-role illustration stays out of Labs. The private motion prototype stays outside the repo. Cory remains visual sign-off owner. QS-03C stays on STANDBY until a later `/ship`. Live capital stays 0.00.
 - **Why:** D-QS-052 authorized the customer-experience slice after the live public feed shipped as v2.4.0.

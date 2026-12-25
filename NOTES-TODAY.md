@@ -6,7 +6,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 ## Today
 
 ### Focus
-- Live Coinbase public paper feed is on STANDBY. LIVE remains v2.3.0. Stay simulation-only. QS-09 stays out of scope.
+- v2.4.0 is LIVE with the live Coinbase public paper feed. QS-03C is on STANDBY awaiting visual sign-off. Stay simulation-only. QS-09 stays out of scope.
 
 ### Discoveries / Notes
 - 2026-12-25: R3 read-only gap assessment delivered. LIVE BLUE CT209 and STANDBY GREEN CT210 remain v2.2.0 `5b8535d`. Local `main` is `2c5b463`.
@@ -18,15 +18,22 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - 2026-12-25: Labs default run is recorded Coinbase paper. BTC hold fills 0.0100 BTC on a later recorded quote. Constructed TEST-USD fixtures stay labeled.
 - 2026-12-25: Live Coinbase public paper feed is on STANDBY BLUE CT209 `83b46db`. Default run is `live`. Pytest 93. qa-01 Labs 52/52. LIVE remains GREEN CT210 v2.3.0.
 - 2026-12-25: Live books poll 8 USD pairs with no API key. BTC hold fills 0.0100 BTC on a later live quote. Books advance on Labs or `/api/labs/live` requests and pause if nothing is polling.
+- 2026-12-25: `/ship` and `/sync` released v2.4.0. qa-01 Labs gate 52/52 plus 3 generated tests. LIVE BLUE CT209 `8d4c398`. Apex `/api/version` is 2.4.0 simulation.
+- 2026-12-25: v1 paper CDP key installed on CT209 and CT210 as a host secret. Labs still uses the public feed. Broker remains false. Key not committed.
+- 2026-12-25: QS-03C deployed to STANDBY GREEN CT210 `d308bdb`. Pytest 96. STANDBY Playwright 11/11. GREEN 2,000-run baseline median 0.218 ms, p95 0.395 ms.
+- 2026-12-25: QS-03C stays unshipped until Cory visual sign-off.
 
 ### Decisions to Promote
 - Promoted: D-QS-051. R3 planning only; QS-03C and QS-04B stay unauthorized.
 - Promoted: D-QS-052. R3 owner answers authorize QS-03C and QS-04B.
 - Promoted: D-QS-053. v2.3.0 Labs opens on a recorded Coinbase public tape.
 - Promoted: D-QS-054. STANDBY Labs opens on a live Coinbase public paper feed.
+- Promoted: D-QS-055. v1 paper Coinbase CDP key is a container secret.
+- Promoted: D-QS-056. QS-03C customer experience is on STANDBY.
+- Promoted: D-QS-057. v2.4.0 Labs opens on a live Coinbase public paper feed.
 
 ### Blockers / Risks
-- Live feed is on STANDBY only. LIVE stays v2.3.0 until `/ship`.
+- QS-03C is on STANDBY only. LIVE stays v2.4.0 until visual sign-off and `/ship`.
 - Live paper books pause if Labs and `/api/labs/live` are idle.
 - Do not start paid Arena until keys and a spend cap exist.
 - Do not start live capital.
@@ -36,7 +43,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - Do not run the Level B archive script; it archives the whole GitHub repo.
 
 ### Links / Commands
-- LIVE: `https://quantshift.io/labs`
-- STANDBY: `https://blue.quantshift.io/labs` (`83b46db`, live public feed)
-- Release: `https://github.com/heybearc/quantshift/releases/tag/v2.3.0`
+- LIVE: `https://quantshift.io/labs` (BLUE CT209, v2.4.0 `8d4c398`)
+- STANDBY: `https://green.quantshift.io/labs` (GREEN CT210, QS-03C `d308bdb`)
+- Release: `https://github.com/heybearc/quantshift/releases/tag/v2.4.0`
 - Private motion prototype: `/Users/cory/Documents/ChatGPT/Chief Architect/QuantShift-Motion.html`

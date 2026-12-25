@@ -6,7 +6,7 @@
 
 This plan is the QuantShift v2 rebuild handoff. It supersedes the v1 production roadmap, the old paper-window gate, and every earlier planned item that assumed v1 continuity. The archived v1 roadmap is `docs/archive/PLAN-v1-production-roadmap-2026-12-24.md`. Full handoff text lives in `v2/docs/handoff/`.
 
-**LIVE:** BLUE CT209, v2.4.0. **STANDBY:** GREEN CT210, QS-03C after deploy. `/ship` and `/sync` release v2 Labs from `main` (D-QS-046). Parked v1 stays recoverable. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto CT209/CT210.
+**LIVE:** BLUE CT209, v2.4.0. **STANDBY:** GREEN CT210, QS-03C `d308bdb`. `/ship` and `/sync` release v2 Labs from `main` (D-QS-046). Parked v1 stays recoverable. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto CT209/CT210.
 
 ---
 
@@ -34,7 +34,7 @@ Handoff package: `v2/docs/handoff/00-START-HERE.md` through `06-CURSOR-PROMPTS.m
 
 ### Active Work
 
-**Current focus:** Live Coinbase public paper feed is on STANDBY. LIVE remains v2.3.0 recorded tape. QS-03C stays authorized and unbuilt. Stay simulation-only. QS-09 stays out of scope.
+**Current focus:** v2.4.0 is LIVE with the live Coinbase public paper feed. QS-03C is on STANDBY awaiting visual sign-off. Stay simulation-only. QS-09 stays out of scope.
 
 - [x] Security boundaries: separate runtime identities, fail-closed mandates, no live order path (T22, T26 negative proof)
 - [x] Restore drills: replay after restart, snapshot restore, ledger rebuild from events (T06, T24)
@@ -49,7 +49,9 @@ Handoff package: `v2/docs/handoff/00-START-HERE.md` through `06-CURSOR-PROMPTS.m
 - [x] **R3 owner answers** — Both QS-03C and QS-04B authorized. D-QS-052.
 - [x] **Recorded Coinbase paper books** — Offline public tape, cash book, BTC hold. Shipped in v2.3.0.
 - [x] `/ship` and `/sync` released v2.3.0. LIVE GREEN CT210. STANDBY BLUE CT209.
-- [x] **Live Coinbase public paper feed** — STANDBY BLUE CT209 `83b46db`. Not shipped. LIVE stays v2.3.0.
+- [x] **Live Coinbase public paper feed** — Shipped in v2.4.0. LIVE BLUE CT209. STANDBY GREEN CT210.
+- [x] `/ship` and `/sync` released v2.4.0. LIVE BLUE CT209. STANDBY GREEN CT210.
+- [x] **QS-03C customer experience** — On STANDBY GREEN CT210 `d308bdb`. Visual sign-off pending.
 
 ### Completed This Phase
 
@@ -69,6 +71,8 @@ Handoff package: `v2/docs/handoff/00-START-HERE.md` through `06-CURSOR-PROMPTS.m
 - ✅ Recorded Coinbase paper books in Labs (2026-12-25)
 - ✅ v2.3.0 `/ship` and `/sync`. LIVE GREEN CT210. STANDBY BLUE CT209. (2026-12-25)
 - ✅ Live Coinbase public paper feed on STANDBY BLUE CT209 `83b46db` (2026-12-25)
+- ✅ v2.4.0 `/ship` and `/sync`. LIVE BLUE CT209. STANDBY GREEN CT210. (2026-12-25)
+- ✅ QS-03C on STANDBY GREEN CT210 `d308bdb`. Visual sign-off pending. (2026-12-25)
 
 ---
 
@@ -106,7 +110,7 @@ QS-04, QS-05, QS-06, and QS-07 stay scripted. No paid model call. No paid provid
 - [x] **R3 planning** — Gap assessment for QS-03C and QS-04B. Hold remains until Cory authorizes each next action.
 - [x] **R3 owner answers** — Both scopes authorized. D-QS-052.
 - [x] **Recorded Coinbase paper books** — Offline public tape in Labs. Shipped in v2.3.0. Not a live feed.
-- [ ] **QS-03C customer experience** — Event-linked roles, one-shot motion, speed, keyboard, reduced motion, Engine Performance panel. Built for STANDBY; visual sign-off pending.
+- [x] **QS-03C customer experience** — Event-linked roles, one-shot motion, speed, keyboard, reduced motion, Engine Performance panel. On STANDBY GREEN CT210 `d308bdb`. Visual sign-off pending.
 - [x] **QS-04B live public feed** — Recorded tape shipped in v2.3.0. Live Coinbase public feed shipped in v2.4.0. No broker.
 - [ ] **Keep v1 recoverable** — `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Level C deletion waits for a later decision.
 
@@ -144,7 +148,7 @@ Full text: `v2/docs/handoff/05-ACCEPTANCE.md`. Fixtures: `v2/docs/handoff/04-EXA
 ## Known Issues
 
 - TypeScript stays on 6.0.3 because `eslint-config-next` 16.5.3 peers `typescript <6.1.0`.
-- v2.3.0 is LIVE on GREEN CT210. STANDBY is BLUE CT209 on `83b46db` with the live Coinbase public paper feed.
+- v2.4.0 is LIVE on BLUE CT209 `8d4c398`. STANDBY is GREEN CT210 on QS-03C `d308bdb`.
 - Live paper books advance on Labs or `/api/labs/live` requests. They pause if nothing is polling.
 - Recorded Coinbase tape remains available as offline replay.
 - v1 containers are powered off, not deleted.
@@ -193,5 +197,5 @@ Full text: `v2/docs/handoff/05-ACCEPTANCE.md`. Fixtures: `v2/docs/handoff/04-EXA
 - Checkpoint: `v2/docs/CHECKPOINT.md`
 - Disposition: `v2/docs/DISPOSITION.md`
 - Recovery: `v2/docs/RECOVERY.md`
-- Decisions: D-QS-038 through D-QS-054
+- Decisions: D-QS-038 through D-QS-057
 - First useful demo from the handoff remains the five-unit accounting fixture: $5 gross becomes a $1.03 Coinbase loss, and Command cannot allocate to an unvalidated candidate.
