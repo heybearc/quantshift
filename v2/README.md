@@ -1,8 +1,10 @@
 # QuantShift v2
 
-**Current Version:** v2.2.0
+**Current Version:** v2.3.0
 
 Simulation-only Labs on CT209/CT210. Labs researches, Governance validates, and Command operates inside owner mandates. Experiments, Moonshot, Arena, the leaderboard, Governance, Command, and Operations are on this tree.
+
+Labs opens on recorded Coinbase public quotes. Paper books replay that offline tape. Constructed TEST-USD fixtures stay available and labeled. This is not a live market feed.
 
 This tree does not talk to brokers, paid model APIs, or v1 ledgers. The working plan is `PLAN.md`. The rebuild handoff is `v2/docs/handoff/`.
 
