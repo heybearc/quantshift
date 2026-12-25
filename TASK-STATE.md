@@ -2,17 +2,18 @@
 
 **Last updated:** 2026-12-25
 **Current branch:** main
-**Working on:** v2.6.0 discovery paper book is LIVE. Next slice waits.
+**Working on:** Scaled 100-pair live Coinbase feed is on STANDBY. LIVE remains v2.6.0.
 
 ---
 
 ## Current Task
-**QuantShift v2, simulation only.** D-QS-041 parked v1. D-QS-046 made `/ship` and `/sync` release v2 Labs on CT209/CT210 from `main`. LIVE is BLUE CT209 on v2.6.0 `e866e74`. STANDBY is GREEN CT210 `088239a`. Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto the v2 hosts.
+**QuantShift v2, simulation only.** D-QS-041 parked v1. D-QS-046 made `/ship` and `/sync` release v2 Labs on CT209/CT210 from `main`. LIVE is BLUE CT209 on v2.6.0 `e866e74`. STANDBY is GREEN CT210 `d040a66`. Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto the v2 hosts.
 
 ### What I'm doing right now
-LIVE Labs can open a discovery paper book on the live Coinbase public feed. The screen buys only when a move beats fees and spread. No broker. Live capital stays 0.00. QS-09 stays out of scope.
+STANDBY Labs polls up to 100 liquid Coinbase USD pairs on the live public feed. Discovery still buys only when a move beats fees and spread. Recorded tape stays on 8 pairs. No broker. Live capital stays 0.00. QS-09 stays out of scope.
 
 ### Recent completions
+- ✅ 2026-12-25: Scaled live feed deployed to STANDBY GREEN CT210 `d040a66`. Pytest 111. qa-01 Labs 65/65. LIVE remains BLUE CT209 v2.6.0.
 - ✅ 2026-12-25: `/ship` and `/sync` released v2.6.0. qa-01 Labs gate 63/63 plus 5 generated tests. LIVE BLUE CT209 `e866e74`. GitHub tag `v2.6.0`. Live path stays disabled.
 - ✅ 2026-12-25: Discovery paper book deployed to STANDBY BLUE CT209 `72868e5`. Pytest 104. qa-01 Labs 60/60. LIVE remains GREEN CT210 v2.5.0.
 - ✅ 2026-12-25: `/ship` and `/sync` released v2.5.0. qa-01 Labs gate 58/58 plus 6 generated tests. LIVE GREEN CT210 `fe9e4e4`. GitHub tag `v2.5.0`. Live path stays disabled.
@@ -24,7 +25,7 @@ LIVE Labs can open a discovery paper book on the live Coinbase public feed. The 
 - ✅ 2026-12-25: Cory answered the eight R3 decisions and authorized both QS-03C and QS-04B. D-QS-052 records those answers.
 
 ### Next steps
-1. v2.6.0 is LIVE. Next slice only when asked. Stay simulation-only. QS-09 stays out of scope. Do not start live capital. Do not start paid Arena until a spend cap exists.
+1. Scaled 100-pair live feed is on STANDBY. Switch LIVE only on explicit `/ship`. Stay simulation-only. QS-09 stays out of scope. Do not start live capital. Do not start paid Arena until a spend cap exists.
 2. Keep v1 recoverable until Level C offboarding.
 3. Do not deploy parked v1 onto CT209/CT210.
 4. Level C deletion of parked v1 containers and the old database waits for a later decision.
@@ -40,7 +41,7 @@ LIVE Labs can open a discovery paper book on the live Coinbase public feed. The 
 
 ## Exact Next Command
 ```bash
-# v2.6.0 is LIVE. Stay simulation-only. Next slice only when asked.
+# Scaled 100-pair live feed is on STANDBY. Switch LIVE only on explicit /ship.
 ```
 
 ## Feedback

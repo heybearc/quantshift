@@ -42,3 +42,4 @@
 - Offline pytest: 104 passed.
 - Deployed `72868e5` to STANDBY BLUE CT209. qa-01 Labs 60/60 against https://blue.quantshift.io. LIVE stayed GREEN CT210 v2.5.0.
 - `/ship` and `/sync` released v2.6.0. qa-01 Labs gate 63/63 plus 5 generated tests against https://blue.quantshift.io. LIVE BLUE CT209 `e866e74`. STANDBY GREEN CT210 `e866e74`. Apex `/api/version` is 2.6.0 simulation.
+- Scaled live Coinbase feed: public USD universe ranked by 24h quote volume, cap 100, stablecoin bases excluded. Recorded tape stays on 8 pairs. Pytest 111. Deployed `d040a66` to STANDBY GREEN CT210. qa-01 Labs 65/65 against https://green.quantshift.io. LIVE stayed BLUE CT209 v2.6.0.

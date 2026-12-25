@@ -6,7 +6,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 ## Today
 
 ### Focus
-- v2.6.0 discovery paper book is LIVE on BLUE CT209. STANDBY is GREEN CT210. Stay simulation-only. QS-09 stays out of scope.
+- Scaled 100-pair live Coinbase feed is on STANDBY GREEN CT210. LIVE remains v2.6.0 on BLUE CT209. Stay simulation-only. QS-09 stays out of scope.
 
 ### Discoveries / Notes
 - 2026-12-25: `/ship` and `/sync` released v2.5.0. qa-01 Labs gate 58/58 plus 6 generated tests. LIVE GREEN CT210 `fe9e4e4`. Apex `/api/version` is 2.5.0 simulation.
@@ -27,6 +27,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - 2026-12-25: Discovery paper book is on STANDBY BLUE CT209 `72868e5`. Pytest 104. qa-01 Labs 60/60. LIVE remains GREEN CT210 v2.5.0. The recorded tape stayed in cash because no name beat fees and spread.
 - 2026-12-25: `/ship` and `/sync` released v2.6.0. qa-01 Labs gate 63/63 plus 5 generated tests. LIVE BLUE CT209 `e866e74`. Apex `/api/version` is 2.6.0 simulation.
 - 2026-12-25: `/checkpoint` recorded LIVE BLUE CT209 `e866e74` v2.6.0 and STANDBY GREEN CT210 `088239a`.
+- 2026-12-25: Scaled live Coinbase feed is on STANDBY GREEN CT210 `d040a66`. Pytest 111. qa-01 Labs 65/65. LIVE remains BLUE CT209 v2.6.0. STANDBY polled 100 USD pairs. Discovery stayed in cash at $10,000.00. Recorded tape remains 8 pairs.
 
 ### Decisions to Promote
 - Promoted: D-QS-051. R3 planning only; QS-03C and QS-04B stay unauthorized.
@@ -39,6 +40,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - Promoted: D-QS-058. v2.5.0 ships QS-03C Labs roles, replay controls, and engine timings.
 - Promoted: D-QS-059. STANDBY Labs screens live Coinbase quotes in a discovery paper book.
 - Promoted: D-QS-060. v2.6.0 ships the discovery paper book.
+- Promoted: D-QS-061. STANDBY Labs scales the live Coinbase paper feed toward 100 USD pairs.
 
 ### Blockers / Risks
 - v2.6.0 is LIVE on BLUE CT209. GREEN CT210 is synced STANDBY.
@@ -52,6 +54,6 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 
 ### Links / Commands
 - LIVE: `https://quantshift.io/labs` (BLUE CT209, v2.6.0 `e866e74`)
-- STANDBY: `https://green.quantshift.io/labs?run=live_discover` (GREEN CT210, `088239a`)
+- STANDBY: `https://green.quantshift.io/labs?run=live` (GREEN CT210, `d040a66`)
 - Release: `https://github.com/heybearc/quantshift/releases/tag/v2.6.0`
 - Private motion prototype: `/Users/cory/Documents/ChatGPT/Chief Architect/QuantShift-Motion.html`
