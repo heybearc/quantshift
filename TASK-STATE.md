@@ -2,17 +2,18 @@
 
 **Last updated:** 2026-12-25
 **Current branch:** main
-**Working on:** v2.3.0 LIVE; recorded Coinbase paper books shipped; QS-03C and remaining QS-04B still open
+**Working on:** Live Coinbase public paper feed on STANDBY; LIVE remains v2.3.0; QS-03C still open
 
 ---
 
 ## Current Task
-**QuantShift v2, simulation only.** D-QS-041 parked v1. D-QS-046 made `/ship` and `/sync` release v2 Labs on CT209/CT210 from `main`. LIVE is GREEN CT210 on `cdd5c59` / v2.3.0. STANDBY is BLUE CT209 on `cdd5c59` / v2.3.0. Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto the v2 hosts.
+**QuantShift v2, simulation only.** D-QS-041 parked v1. D-QS-046 made `/ship` and `/sync` release v2 Labs on CT209/CT210 from `main`. LIVE is GREEN CT210 on `cdd5c59` / v2.3.0. STANDBY is BLUE CT209 on `83b46db` with the live Coinbase public paper feed. Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto the v2 hosts.
 
 ### What I'm doing right now
-v2.3.0 is LIVE. Labs opens on an offline replay of recorded Coinbase public quotes. Cash and BTC hold paper books are on that tape. Constructed TEST-USD fixtures stay labeled. Destination remains a live paper lab that tests real-world information. QS-03C motion, Engine Performance, container baseline remeasure, live streaming feed, and paid Arena are not in this release. Live capital stays 0.00. QS-09 stays out of scope.
+STANDBY Labs opens on a live Coinbase public ticker feed. Cash and BTC hold paper books poll 8 USD pairs, including BTC-USD. Recorded tape and constructed TEST-USD fixtures stay labeled. LIVE still serves v2.3.0 recorded paper books. QS-03C motion, Engine Performance, container baseline remeasure, and paid Arena are not in this STANDBY build. Live capital stays 0.00. QS-09 stays out of scope.
 
 ### Recent completions
+- ✅ 2026-12-25: Live Coinbase public paper feed deployed to STANDBY BLUE CT209 at `83b46db`. Pytest 93 passed. qa-01 Labs gate 52/52. Default run is `live`. BTC hold fills 0.0100 BTC on a later live quote. LIVE remains GREEN CT210 v2.3.0. Not shipped.
 - ✅ 2026-12-25: `/ship` and `/sync` released v2.3.0. qa-01 Labs gate 49/49 plus 3 generated tests on STANDBY. LIVE GREEN CT210. STANDBY BLUE CT209. GitHub tag `v2.3.0`. Apex `/api/version` is `quantshift-v2` 2.3.0 simulation. Live path stays disabled.
 - ✅ 2026-12-25: Labs paper books replay a recorded Coinbase public tape. Default run is `paper`. BTC hold fills 0.0100 BTC on a later recorded quote. Constructed Coinbase fixture event 5 still shows cash $9,497 + holdings $500 = equity $9,997, net −$3.
 - ✅ 2026-12-25: Cory answered the eight R3 decisions and authorized both QS-03C and QS-04B. D-QS-052 records those answers. D-QS-051 hold is superseded.
@@ -33,8 +34,8 @@ v2.3.0 is LIVE. Labs opens on an offline replay of recorded Coinbase public quot
 - ✅ 2026-12-22: `quantshift.io` registrar transfer completed. Registry shows Cloudflare, Inc.
 
 ### Next steps
-1. Continue toward a live paper lab that tests real-world information. The recorded tape is offline replay, not a streaming feed.
-2. QS-03C customer experience and the remaining QS-04B work stay authorized and unbuilt: event-linked motion, Engine Performance under Session trace, container 2,000-run remeasure, later Coinbase public feed.
+1. `/ship` the live Coinbase public paper feed only when asked. LIVE stays v2.3.0 until then.
+2. QS-03C customer experience stays authorized and unbuilt: event-linked motion, Engine Performance under Session trace, container 2,000-run remeasure.
 3. Stay simulation-only. QS-09 stays out of scope. Do not start live capital. Do not start paid Arena until keys and a spend cap exist.
 4. Keep v1 recoverable until Level C offboarding.
 5. Do not deploy parked v1 onto CT209/CT210.
@@ -42,10 +43,10 @@ v2.3.0 is LIVE. Labs opens on an offline replay of recorded Coinbase public quot
 
 ## Known Issues
 - TypeScript stays on 6.0.3 because `eslint-config-next` 16.5.3 peers `typescript <6.1.0`.
-- HAProxy LIVE is GREEN CT210 on v2.3.0 `cdd5c59`. STANDBY is BLUE CT209 on v2.3.0 `cdd5c59`. Both healthy.
+- HAProxy LIVE is GREEN CT210 on v2.3.0 `cdd5c59`. STANDBY is BLUE CT209 on `83b46db`. Both healthy.
 - QS-03B/R3 mockups and `QuantShift-Motion.html` stay private. Do not copy them into the repo.
-- v2.3.0 Labs still uses continuous atom spin, static role labels, 350 ms replay, and no Engine Performance panel. Those are QS-03C gaps, not shipped work.
-- The recorded Coinbase tape is offline replay. It is not a live market feed.
+- STANDBY Labs still uses continuous atom spin, static role labels, 350 ms replay, and no Engine Performance panel. Those are QS-03C gaps, not shipped work.
+- Live paper books advance when Labs or `/api/labs/live` is requested, then every 10 seconds while a live run is open. They pause if nothing is polling.
 - The 350 ms replay and demo bundle do not demonstrate autonomous execution.
 - Arena stays scripted. Paid model calls stay off until keys and a spend cap exist.
 - v1 containers are powered off, not deleted.
@@ -54,7 +55,7 @@ v2.3.0 is LIVE. Labs opens on an offline replay of recorded Coinbase public quot
 
 ## Exact Next Command
 ```bash
-# Continue the live paper lab toward real-world information. Recorded tape is shipped. Stay simulation-only. QS-09 stays out of scope.
+# /ship the live Coinbase public paper feed only when asked. LIVE stays v2.3.0. Stay simulation-only. QS-09 stays out of scope.
 ```
 
 ## Feedback

@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-054: STANDBY Labs opens on a live Coinbase public paper feed
+- **Decision:** Labs on STANDBY defaults to a live Coinbase Exchange public ticker feed for 8 USD pairs, including BTC-USD. Cash and BTC hold paper books advance on each Labs or `/api/labs/live` request, then every 10 seconds while a live run is open. No API key. No broker. Recorded tape and constructed TEST-USD fixtures stay available and labeled. LIVE remains v2.3.0 until `/ship`. Live capital stays 0.00. QS-09 stays out of scope.
+- **Why:** Cory asked to build the next slice toward a live paper lab that tests real-world information. The recorded tape was offline replay. This slice is the separately gated read-only public feed.
+- **When:** 2026-12-25
+- **Do not:** Treat this as a broker or live-capital path. Do not place orders. Do not start paid Arena. Do not switch LIVE without `/ship`.
+
 ## D-QS-053: v2.3.0 Labs opens on a recorded Coinbase public tape
 - **Decision:** `/ship` and `/sync` released v2.3.0. Labs defaults to an offline replay of recorded Coinbase Exchange public quotes. Paper books are a $10,000 cash book and a BTC hold that fills 0.0100 BTC on a later recorded quote. Constructed TEST-USD fixtures stay available and labeled. This is not a live feed, not a broker, and not paid Arena. Live capital stays 0.00. QS-09 stays out of scope.
 - **Why:** Cory said the destination is a live paper lab that tests real-world information, and that “scripted” meant invented. The first slice records public quotes and replays them. A streaming feed stays a later gate.
