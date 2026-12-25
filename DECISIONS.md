@@ -6,7 +6,20 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-053: v2.3.0 Labs opens on a recorded Coinbase public tape
+- **Decision:** `/ship` and `/sync` released v2.3.0. Labs defaults to an offline replay of recorded Coinbase Exchange public quotes. Paper books are a $10,000 cash book and a BTC hold that fills 0.0100 BTC on a later recorded quote. Constructed TEST-USD fixtures stay available and labeled. This is not a live feed, not a broker, and not paid Arena. Live capital stays 0.00. QS-09 stays out of scope.
+- **Why:** Cory said the destination is a live paper lab that tests real-world information, and that “scripted” meant invented. The first slice records public quotes and replays them. A streaming feed stays a later gate.
+- **When:** 2026-12-25
+- **Do not:** Treat the recorded tape as a live market feed. Do not place orders. Do not start live capital. Do not call paid models from this release.
+
+## D-QS-052: R3 owner answers authorize QS-03C and QS-04B
+- **Decision:** Cory authorized both QS-03C and QS-04B. The six-role illustration stays out of Labs; the private motion prototype is reference only. Engine Performance belongs on Terminal under Session trace. Re-measure the 2,000-run baseline on the containers after deploy. Feed default is offline recorded data first, then Coinbase public market data with no trading keys, first cap 8 liquid USD pairs including BTC-USD, journals kept, raw quotes kept for the active 90-day window plus replay, scale toward 100 only after container timings. Arena may later use Grok, OpenAI, and OpenRouter keys as container secrets; Gemini and Claude go through OpenRouter and stay labeled as OpenRouter-routed. Approve 90 days and 100 closes; restart the clock when improvements ship; earlier windows remain evidence for the version that produced them; ranking cannot promote. Ship QS-03C and QS-04B together when those slices are ready. Cory remains visual sign-off owner.
+- **Why:** R3 planning asked for owner decisions before build. The answers lift the D-QS-051 hold for those two scopes.
+- **When:** 2026-12-25
+- **Do not:** Copy the private prototype into the repo. Do not put keys in git. Do not start paid calls before keys and a spend cap. Do not start live capital. QS-09 stays out of scope.
+
 ## D-QS-051: R3 planning only; QS-03C and QS-04B stay unauthorized
+- **Status:** Superseded by D-QS-052.
 - **Decision:** Chief Architect handoff R3 is received. QS-03C customer experience and QS-04B autonomous discovery plus forward simulation are proposed only. Cory authorized read-only planning. Hold remains until a later explicit authorization for each next action. Private motion prototype and R2 images stay outside the repo. Live capital stays 0.00. QS-09 stays out of scope.
 - **Why:** v2.2.0 replay and the demo bundle do not demonstrate autonomous execution. Visual motion, Engine Performance, recorded-data discovery, and a gated read-only feed need owner decisions before any build or pilot.
 - **When:** 2026-12-25
