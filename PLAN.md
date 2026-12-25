@@ -1,8 +1,8 @@
 # QuantShift Plan
 
-**Last updated:** 2026-12-24  
-**Current phase:** QS-03B Labs terminal restoration  
-**Status:** Pre-production. Simulation only. No live capital. v2.2.0 is LIVE. QS-03B shipped.
+**Last updated:** 2026-12-25  
+**Current phase:** R3 planning held; QS-03C and QS-04B proposed  
+**Status:** Pre-production. Simulation only. No live capital. v2.2.0 is LIVE. QS-03B shipped. R3 hold remains.
 
 This plan is the QuantShift v2 rebuild handoff. It supersedes the v1 production roadmap, the old paper-window gate, and every earlier planned item that assumed v1 continuity. The archived v1 roadmap is `docs/archive/PLAN-v1-production-roadmap-2026-12-24.md`. Full handoff text lives in `v2/docs/handoff/`.
 
@@ -34,7 +34,7 @@ Handoff package: `v2/docs/handoff/00-START-HERE.md` through `06-CURSOR-PROMPTS.m
 
 ### Active Work
 
-**Current focus:** v2.2.0 QS-03B Labs restoration is LIVE. Stay simulation-only. QS-09 stays out of scope.
+**Current focus:** R3 planning is recorded. QS-03C and QS-04B stay unauthorized. v2.2.0 QS-03B Labs restoration is LIVE. Stay simulation-only. QS-09 stays out of scope.
 
 - [x] Security boundaries: separate runtime identities, fail-closed mandates, no live order path (T22, T26 negative proof)
 - [x] Restore drills: replay after restart, snapshot restore, ledger rebuild from events (T06, T24)
@@ -45,6 +45,7 @@ Handoff package: `v2/docs/handoff/00-START-HERE.md` through `06-CURSOR-PROMPTS.m
 - [x] `/ship` and `/sync` released v2.1.0. LIVE GREEN CT210. STANDBY BLUE CT209.
 - [x] **QS-03B Labs terminal restoration** — Combined A Terminal, B Journal/Ledger, C Observation. Event 5 ledger reconciled. Shipped in v2.2.0.
 - [x] `/ship` and `/sync` released v2.2.0. LIVE BLUE CT209. STANDBY GREEN CT210.
+- [x] **R3 planning** — Read-only gap assessment for QS-03C and QS-04B. Hold remains. No implementation.
 
 ### Completed This Phase
 
@@ -75,7 +76,9 @@ Each item is a deliverable. Validation cannot be toggled off. Status lives here 
 | QS-02 | Evidence and evaluator | Journal, replay, marked curves, independent scores | T06–T12 | Done |
 | QS-03 | Vertical UI slice | Labs terminal from fixture events, rejected order, replay | T13–T14 | Smoke done; visual acceptance reopened as QS-03B |
 | QS-03B | Terminal experience restoration | Combined A/B/C Labs, ledger at every cursor, T13–T14 | T13–T14 | Done; shipped in v2.2.0 |
+| QS-03C | Customer experience motion and Engine panel | Event-linked roles, one-shot motion, T14 viewports, labeled timings | T13–T14 | Proposed; hold |
 | QS-04 | Research loop | Charter, tools, genealogy, frozen vs adaptive, research memory | T09–T12, T15 | Done |
+| QS-04B | Autonomous discovery and forward simulation | Offline recorded-data first; separately gated read-only feed; no broker | T09–T16 | Proposed; hold |
 | QS-05 | Experiments | Six equal-start books, Moonshot, Arena, frozen 30-day pilot | T10–T16 | Done |
 | QS-06 | Governance | Registry, candidate 184, validation, scoped approval, rollback | T17–T19 | Done |
 | QS-07 | Command | Arbitration, mandates, roster, briefing, research loop. Shadow then paper. | T18–T23 | Done |
@@ -93,6 +96,9 @@ QS-04, QS-05, QS-06, and QS-07 stay scripted. No paid model call. No paid provid
 - [x] **QS-08 operational readiness** — Security boundaries, restore drills, reliability, rollout and retirement evidence. Tests T01 and T19–T25.
 - [x] **Ship QS-08 with Command as v2.1.0** — LIVE GREEN CT210. STANDBY BLUE CT209. Operations stay simulation-only. Candidate 184 stays blocked. Live capital stays 0.00.
 - [x] **QS-03B Labs restoration** — Combined Terminal, Journal/Ledger, and Observation. Event 5: cash $9,497 + holdings $500 = equity $9,997, net −$3. Shipped in v2.2.0.
+- [x] **R3 planning** — Gap assessment for QS-03C and QS-04B. Hold remains until Cory authorizes each next action.
+- [ ] **QS-03C customer experience** — Event-linked roles, one-shot motion, speed, keyboard, reduced motion, Engine Performance panel. Proposed only.
+- [ ] **QS-04B autonomous discovery** — Smallest offline recorded-data test first. Read-only feed is a later gate. No broker. Proposed only.
 - [ ] **Keep v1 recoverable** — `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Level C deletion waits for a later decision.
 
 ### Medium Priority
@@ -176,5 +182,5 @@ Full text: `v2/docs/handoff/05-ACCEPTANCE.md`. Fixtures: `v2/docs/handoff/04-EXA
 - Checkpoint: `v2/docs/CHECKPOINT.md`
 - Disposition: `v2/docs/DISPOSITION.md`
 - Recovery: `v2/docs/RECOVERY.md`
-- Decisions: D-QS-038 through D-QS-050
+- Decisions: D-QS-038 through D-QS-051
 - First useful demo from the handoff remains the five-unit accounting fixture: $5 gross becomes a $1.03 Coinbase loss, and Command cannot allocate to an unvalidated candidate.

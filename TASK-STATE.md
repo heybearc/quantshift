@@ -1,18 +1,19 @@
 # QuantShift Task State
 
-**Last updated:** 2026-12-24
+**Last updated:** 2026-12-25
 **Current branch:** main
-**Working on:** v2.2.0 LIVE; QS-03B Labs restoration shipped; simulation only
+**Working on:** v2.2.0 LIVE; R3 planning received; QS-03C and QS-04B held
 
 ---
 
 ## Current Task
-**QuantShift v2, simulation only.** D-QS-041 parked v1. D-QS-046 made `/ship` and `/sync` release v2 Labs on CT209/CT210 from `main`. LIVE is BLUE CT209 on `5b8535d` / v2.2.0. STANDBY is GREEN CT210 on `5b8535d` / v2.2.0. Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto the v2 hosts.
+**QuantShift v2, simulation only.** D-QS-041 parked v1. D-QS-046 made `/ship` and `/sync` release v2 Labs on CT209/CT210 from `main`. LIVE is BLUE CT209 on `5b8535d` / v2.2.0. STANDBY is GREEN CT210 on `5b8535d` / v2.2.0. Local `main` is `2c5b463` (docs checkpoint). Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto the v2 hosts.
 
 ### What I'm doing right now
-v2.2.0 is LIVE. QS-03B Terminal, Journal/Ledger, and Observation share one cursor-scoped ledger. Event 5 shows cash $9,497 + holdings $500 = equity $9,997, net −$3. Live capital stays 0.00. QS-09 stays out of scope.
+R3 planning is complete and held. QS-03C customer experience and QS-04B autonomous discovery plus forward simulation are proposed only. QS-03B is shipped. Event 5 shows cash $9,497 + holdings $500 = equity $9,997, net −$3. Live capital stays 0.00. QS-09 stays out of scope. Wait for Cory's explicit authorization for each next action.
 
 ### Recent completions
+- ✅ 2026-12-25: R3 read-only gap assessment delivered. Motion prototype inspected in place. Both scenarios and the role-click seek confirmed. No implementation, deploy, feed, model call, spend, or pilot.
 - ✅ 2026-12-24: `/ship` and `/sync` released v2.2.0. qa-01 Labs gate 46/46 plus 3 generated tests on STANDBY. LIVE BLUE CT209. STANDBY GREEN CT210. GitHub tag `v2.2.0`. Live path stays disabled.
 - ✅ 2026-12-24: QS-03B Labs restoration built and deployed. Pytest 85 passed. Event 5 ledger reconciled on STANDBY before the switch.
 - ✅ 2026-12-24: QS-03B R1 gap assessment and R2 combined design recorded. Hold lifted when Cory authorized the build.
@@ -29,22 +30,25 @@ v2.2.0 is LIVE. QS-03B Terminal, Journal/Ledger, and Observation share one curso
 - ✅ 2026-12-22: `quantshift.io` registrar transfer completed. Registry shows Cloudflare, Inc.
 
 ### Next steps
-1. Follow `PLAN.md`. Stay simulation-only. QS-09 stays out of scope. Do not start live capital.
-2. Keep v1 recoverable until Level C offboarding.
-3. Do not deploy parked v1 onto CT209/CT210.
-4. Level C deletion of parked v1 containers and the old database waits for a later decision.
+1. Wait for Cory to authorize QS-03C, QS-04B offline, both, or neither. Do not start either scope from this checkpoint.
+2. Stay simulation-only. QS-09 stays out of scope. Do not start live capital.
+3. Keep v1 recoverable until Level C offboarding.
+4. Do not deploy parked v1 onto CT209/CT210.
+5. Level C deletion of parked v1 containers and the old database waits for a later decision.
 
 ## Known Issues
 - TypeScript stays on 6.0.3 because `eslint-config-next` 16.5.3 peers `typescript <6.1.0`.
 - HAProxy LIVE is BLUE CT209 on v2.2.0 `5b8535d`. STANDBY is GREEN CT210 on v2.2.0 `5b8535d`. Both healthy.
-- QS-03B mockups stay private. Do not copy them into the repo.
+- QS-03B/R3 mockups and `QuantShift-Motion.html` stay private. Do not copy them into the repo.
+- v2.2.0 Labs still uses continuous atom spin, static role labels, 350 ms replay, and no Engine Performance panel. Those are QS-03C gaps, not shipped work.
+- The 350 ms replay and demo bundle do not demonstrate autonomous execution.
 - v1 containers are powered off, not deleted.
 - Domain is in the post-transfer lock (`clientTransferProhibited`, `transferPeriod`).
 - QuantShift `.cloudy-work` pin is still behind Cloudy-Work `1b104ac`.
 
 ## Exact Next Command
 ```bash
-# Stay simulation-only. QS-09 stays out of scope. Do not start live capital. Do not deploy parked v1 onto CT209/CT210.
+# Wait for Cory's explicit authorization. QS-03C and QS-04B stay held. Stay simulation-only. QS-09 stays out of scope.
 ```
 
 ## Feedback

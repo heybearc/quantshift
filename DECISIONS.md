@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-051: R3 planning only; QS-03C and QS-04B stay unauthorized
+- **Decision:** Chief Architect handoff R3 is received. QS-03C customer experience and QS-04B autonomous discovery plus forward simulation are proposed only. Cory authorized read-only planning. Hold remains until a later explicit authorization for each next action. Private motion prototype and R2 images stay outside the repo. Live capital stays 0.00. QS-09 stays out of scope.
+- **Why:** v2.2.0 replay and the demo bundle do not demonstrate autonomous execution. Visual motion, Engine Performance, recorded-data discovery, and a gated read-only feed need owner decisions before any build or pilot.
+- **When:** 2026-12-25
+- **Do not:** Implement, deploy, call models, spend, open a feed, start a pilot, or copy private prototypes into the repo from this planning pass. Do not treat scripted Arena or 350 ms replay as forward evidence.
+
 ## D-QS-050: QS-03B combined Labs restoration shipped in v2.2.0
 - **Decision:** QS-03B restores the Labs terminal as one product: A default Terminal, B Journal/Ledger, and C Observation. Shared identity, deterministic ledger, selected run, and synchronized replay cursor. Event 5 must show cash $9,497 + holdings $500 = equity $9,997, net −$3. Image timestamps, labels, charts, and agent states are illustrative. Event records govern values. Cory authorized the build, then `/ship` and `/sync` released v2.2.0. Live capital stays 0.00.
 - **Why:** QS-03 passed smoke checks and missed T13–T14 visual acceptance. Cash-only Net showed −$503 at the Coinbase fill.
