@@ -17,7 +17,7 @@ function currentEventLabel(kind: string | undefined, event: { side?: string; qua
 
 export function LabsObservation() {
   const { ledger, playing } = useLabsSession();
-  if (!ledger) return <p className="p-6 text-mute">Loading simulation fixture…</p>;
+  if (!ledger) return <p className="p-6 text-mute">Loading simulation…</p>;
   const position = ledger.positions[0];
   const motionOn = playing && ledger.equityStatus !== "stale" && ledger.equityStatus !== "unavailable";
 

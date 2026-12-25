@@ -5,11 +5,15 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ledgerAt, LedgerSnapshot } from "@/lib/ledger";
 import { DemoBundle, LabRun } from "@/lib/types";
 
+export const DEFAULT_RUN = "paper";
+
 export const LABS_RUNS = [
-  ["coinbase", "Coinbase fixture"],
-  ["kraken", "Kraken counterfactual"],
-  ["delayed", "Delayed quote"],
-  ["rejected", "Rejected short"],
+  ["paper", "Coinbase paper · cash"],
+  ["paper_btc", "Coinbase paper · BTC hold"],
+  ["coinbase", "Constructed TEST-USD fixture"],
+  ["kraken", "Constructed Kraken fixture"],
+  ["delayed", "Constructed delayed quote"],
+  ["rejected", "Constructed rejected short"],
 ] as const;
 
 const CURSOR_PATHS = new Set(["/labs", "/labs/journal", "/labs/replay", "/labs/observe"]);
@@ -38,7 +42,7 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
   const searchParams = useSearchParams();
   const [bundle, setBundle] = useState<DemoBundle | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [runKey, setRunKeyState] = useState(searchParams.get("run") || "coinbase");
+  const [runKey, setRunKeyState] = useState(searchParams.get("run") || DEFAULT_RUN);
   const [cursor, setCursorState] = useState(Number(searchParams.get("cursor") || "0"));
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
@@ -50,8 +54,8 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
         return response.json();
       })
       .then((data: DemoBundle) => {
-        const requestedRun = searchParams.get("run") || "coinbase";
-        const nextRunKey = data.runs[requestedRun] ? requestedRun : "coinbase";
+        const requestedRun = searchParams.get("run") || DEFAULT_RUN;
+        const nextRunKey = data.runs[requestedRun] ? requestedRun : DEFAULT_RUN;
         const run = data.runs[nextRunKey];
         const max = run?.events.at(-1)?.sequence ?? 0;
         const requestedCursor = searchParams.get("cursor");
@@ -66,7 +70,7 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
   useEffect(() => {
     if (!bundle) return;
     const requestedRun = searchParams.get("run") || runKey;
-    const nextRunKey = bundle.runs[requestedRun] ? requestedRun : "coinbase";
+    const nextRunKey = bundle.runs[requestedRun] ? requestedRun : DEFAULT_RUN;
     const run = bundle.runs[nextRunKey];
     const max = run?.events.at(-1)?.sequence ?? 0;
     const requestedCursor = searchParams.get("cursor");
@@ -152,8 +156,8 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
     [bundle, error, runKey, run, cursor, maxSeq, playing, ledger],
   );
 
-  if (error) return <p className="p-6 text-loss">Fixture failed to load: {error}</p>;
-  if (!ready || !bundle) return <p className="p-6 text-mute">Loading simulation fixture…</p>;
+  if (error) return <p className="p-6 text-loss">Labs data failed to load: {error}</p>;
+  if (!ready || !bundle) return <p className="p-6 text-mute">Loading simulation…</p>;
 
   return <LabsSessionContext.Provider value={value}>{children}</LabsSessionContext.Provider>;
 }

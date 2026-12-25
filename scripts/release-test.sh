@@ -59,6 +59,7 @@ for AREA in "$@"; do
         v2/apps/web/tests/generated-release-labs-command.spec.ts
         v2/apps/web/tests/generated-release-labs-ops.spec.ts
         v2/apps/web/tests/generated-release-labs-qs03b.spec.ts
+        v2/apps/web/tests/generated-release-labs-paper.spec.ts
       )
       ;;
     *)

@@ -45,6 +45,13 @@ export type LabRun = {
   label: string;
   mode: string;
   venue?: string;
+  source?: string;
+  recorded?: boolean;
+  live_feed?: boolean;
+  constructed_fixture?: boolean;
+  captured_at?: string;
+  symbols?: string[];
+  notes?: string[];
 };
 
 export type ResearchNote = {

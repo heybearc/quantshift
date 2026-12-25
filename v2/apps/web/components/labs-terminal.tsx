@@ -31,7 +31,7 @@ function roleState(role: string, kind: string | undefined, outcome: string | und
 
 export function LabsTerminal() {
   const { bundle, run, cursor, playing, ledger, hrefFor } = useLabsSession();
-  if (!bundle || !run || !ledger) return <p className="p-6 text-mute">Loading simulation fixture…</p>;
+  if (!bundle || !run || !ledger) return <p className="p-6 text-mute">Loading simulation…</p>;
 
   const visible = eventsThrough(run, cursor);
   const decision = lastDecision(run, cursor);

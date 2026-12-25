@@ -15,7 +15,10 @@ export function LabsShell({
   observation?: boolean;
 }) {
   const { run, runKey, setRunKey, cursor, maxSeq, playing, ledger } = useLabsSession();
-  const symbol = ledger?.positions[0]?.symbol || ledger?.lastObservation?.symbol || "TEST-USD";
+  const symbol = ledger?.positions[0]?.symbol || ledger?.lastObservation?.symbol || run?.symbols?.[0] || "—";
+  const sourceLabel = run?.recorded
+    ? `Recorded Coinbase public tape · captured ${run.captured_at || "unknown"} · offline replay`
+    : "Constructed fixture · not a market recording";
 
   return (
     <main className="mx-auto max-w-[1630px] px-4 py-5">
@@ -57,7 +60,7 @@ export function LabsShell({
       {observation ? (
         <div className="mb-4 flex items-center justify-between text-sm">
           <p className="text-mute">
-            Freshness {ledger?.freshness || "unavailable"} · Health {ledger?.health || "unknown"} · Sample fixture · No broker
+            Freshness {ledger?.freshness || "unavailable"} · Health {ledger?.health || "unknown"} · {sourceLabel} · No broker
           </p>
           <Link className="text-gold" href={`/labs?run=${runKey}&cursor=${cursor}`}>
             Exit to Terminal
@@ -67,6 +70,9 @@ export function LabsShell({
         <LabsNav current={current} />
       )}
       <p className="sr-only">{run?.label}</p>
+      <p className="mb-3 text-sm text-mute" data-testid="run-source">
+        {run?.label || "Simulation"} · {sourceLabel} · No broker
+      </p>
       {children}
     </main>
   );

@@ -11,6 +11,7 @@ from .experiments import run_experiments
 from .command import run_command
 from .governance import run_governance
 from .ops import run_ops
+from .paper import run_paper_btc, run_paper_cash
 from .research import InferenceBudget, ResearchSession, UniverseMember
 from .store import MemoryStore
 
@@ -283,11 +284,15 @@ def demo_bundle() -> dict:
     kraken = run_accounting("kraken")
     rejected = run_rejection()
     delayed = run_delayed_quote()
+    paper = run_paper_cash()
+    paper_btc = run_paper_btc()
     return {
         "mode": "simulation",
         "sample": True,
         "realCapital": False,
         "runs": {
+            "paper": paper,
+            "paper_btc": paper_btc,
             "coinbase": coinbase,
             "kraken": kraken,
             "rejected": rejected,

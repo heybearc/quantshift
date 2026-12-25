@@ -1,0 +1,23 @@
+import { test, expect } from '@playwright/test';
+
+test('labs opens on recorded Coinbase paper tape, not TEST-USD', async ({ page }) => {
+  await page.goto('/labs');
+  await expect(page.getByTestId('run-source')).toContainText('Recorded Coinbase public tape');
+  await expect(page.getByTestId('run-source')).toContainText('No broker');
+  await expect(page.getByText('TEST-USD')).toHaveCount(0);
+  await expect(page.getByText('BTC-USD').first()).toBeVisible();
+});
+
+test('paper BTC hold marks a real recorded fill', async ({ page }) => {
+  await page.goto('/labs?run=paper_btc');
+  await expect(page.getByTestId('run-source')).toContainText('BTC hold baseline');
+  await expect(page.getByTestId('ledger-position')).toContainText('0.01');
+  await expect(page.getByRole('cell', { name: '0.0100' })).toBeVisible();
+});
+
+test('constructed coinbase fixture remains available and labeled', async ({ page }) => {
+  await page.goto('/labs?run=coinbase&cursor=5');
+  await expect(page.getByTestId('run-source')).toContainText('Constructed fixture');
+  await expect(page.getByTestId('ledger-equity')).toHaveText('$9,997.00');
+  await expect(page.getByTestId('ledger-net')).toHaveText('−$3.00');
+});
