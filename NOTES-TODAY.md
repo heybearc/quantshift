@@ -26,6 +26,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - 2026-12-25: `/checkpoint` recorded LIVE GREEN CT210 `fe9e4e4` and STANDBY BLUE CT209 on v2.5.0.
 - 2026-12-25: Discovery paper book is on STANDBY BLUE CT209 `72868e5`. Pytest 104. qa-01 Labs 60/60. LIVE remains GREEN CT210 v2.5.0. The recorded tape stayed in cash because no name beat fees and spread.
 - 2026-12-25: `/ship` and `/sync` released v2.6.0. qa-01 Labs gate 63/63 plus 5 generated tests. LIVE BLUE CT209 `e866e74`. Apex `/api/version` is 2.6.0 simulation.
+- 2026-12-25: `/checkpoint` recorded LIVE BLUE CT209 `e866e74` v2.6.0 and STANDBY GREEN CT210 `088239a`.
 
 ### Decisions to Promote
 - Promoted: D-QS-051. R3 planning only; QS-03C and QS-04B stay unauthorized.
@@ -51,6 +52,6 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 
 ### Links / Commands
 - LIVE: `https://quantshift.io/labs` (BLUE CT209, v2.6.0 `e866e74`)
-- STANDBY: `https://green.quantshift.io/labs?run=live_discover` (GREEN CT210, `e866e74`)
+- STANDBY: `https://green.quantshift.io/labs?run=live_discover` (GREEN CT210, `088239a`)
 - Release: `https://github.com/heybearc/quantshift/releases/tag/v2.6.0`
 - Private motion prototype: `/Users/cory/Documents/ChatGPT/Chief Architect/QuantShift-Motion.html`

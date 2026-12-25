@@ -6,7 +6,7 @@
 
 This plan is the QuantShift v2 rebuild handoff. It supersedes the v1 production roadmap, the old paper-window gate, and every earlier planned item that assumed v1 continuity. The archived v1 roadmap is `docs/archive/PLAN-v1-production-roadmap-2026-12-24.md`. Full handoff text lives in `v2/docs/handoff/`.
 
-**LIVE:** BLUE CT209, v2.6.0 `e866e74`. **STANDBY:** GREEN CT210, v2.6.0 `e866e74`. `/ship` and `/sync` release v2 Labs from `main` (D-QS-046). Parked v1 stays recoverable. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto CT209/CT210.
+**LIVE:** BLUE CT209, v2.6.0 `e866e74`. **STANDBY:** GREEN CT210, v2.6.0 `088239a`. `/ship` and `/sync` release v2 Labs from `main` (D-QS-046). Parked v1 stays recoverable. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto CT209/CT210.
 
 ---
 
@@ -155,7 +155,7 @@ Full text: `v2/docs/handoff/05-ACCEPTANCE.md`. Fixtures: `v2/docs/handoff/04-EXA
 ## Known Issues
 
 - TypeScript stays on 6.0.3 because `eslint-config-next` 16.5.3 peers `typescript <6.1.0`.
-- v2.6.0 is LIVE on BLUE CT209 `e866e74`. STANDBY is GREEN CT210 `e866e74`.
+- v2.6.0 is LIVE on BLUE CT209 `e866e74`. STANDBY is GREEN CT210 `088239a`.
 - Live paper books advance on Labs or `/api/labs/live` requests. They pause if nothing is polling.
 - Recorded Coinbase tape remains available as offline replay.
 - v1 containers are powered off, not deleted.
