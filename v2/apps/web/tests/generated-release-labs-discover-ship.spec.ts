@@ -21,9 +21,12 @@ test('recorded discovery and recorded cash load without waiting on a live poll',
 test('constructed role seek stays on event 5 after the live feed merges', async ({ page }) => {
   await page.goto('/labs?run=coinbase&cursor=10');
   await expect(page.getByTestId('replay-event')).toHaveText('event 10/10');
+  await page.getByRole('button', { name: /Portfolio manager/ }).click();
+  await expect(page.getByTestId('replay-event')).toHaveText('event 8/10');
   await page.getByRole('button', { name: /Journal/ }).click();
   await expect(page.getByTestId('replay-event')).toHaveText('event 5/10');
+  await expect(page.getByTestId('ledger-equity')).toHaveText('$9,997.00');
   await page.waitForTimeout(2500);
   await expect(page.getByTestId('replay-event')).toHaveText('event 5/10');
-  await expect(page.getByTestId('ledger-equity')).toHaveText('$9,997.00');
+  await expect(page.getByTestId('ledger-net')).toHaveText('−$3.00');
 });
