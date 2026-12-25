@@ -50,25 +50,31 @@ select:focus-visible {
   box-shadow: 0 0 18px rgba(255, 206, 98, 0.45);
 }
 
-.labs-atom-active .labs-orbit-a {
-  animation: labs-spin 8s linear infinite;
+.labs-atom-pulse .labs-orbit-a,
+.labs-atom-pulse .labs-orbit-b,
+.labs-atom-pulse .labs-orbit-c,
+.labs-atom-pulse .labs-nucleus {
+  animation: labs-pulse 1.2s ease-out 1;
 }
 
-.labs-atom-active .labs-orbit-b {
-  animation: labs-spin 11s linear infinite reverse;
-}
-
-.labs-atom-active .labs-orbit-c {
-  animation: labs-spin 14s linear infinite;
-}
-
-@keyframes labs-spin {
-  from {
-    transform: rotate(0deg) scaleX(1.35);
+@keyframes labs-pulse {
+  0% {
+    filter: brightness(1);
+    box-shadow: 0 0 0 rgba(255, 206, 98, 0);
   }
-  to {
-    transform: rotate(360deg) scaleX(1.35);
+  35% {
+    filter: brightness(1.35);
+    box-shadow: 0 0 22px rgba(255, 206, 98, 0.55);
   }
+  100% {
+    filter: brightness(1);
+    box-shadow: 0 0 18px rgba(255, 206, 98, 0.45);
+  }
+}
+
+.labs-role-active {
+  box-shadow: inset 3px 0 #ffce62;
+  background: linear-gradient(100deg, rgba(255, 206, 98, 0.14), transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -76,4 +82,9 @@ select:focus-visible {
     animation: none !important;
     transition: none !important;
   }
+}
+
+html[data-reduce-motion="true"] * {
+  animation: none !important;
+  transition: none !important;
 }

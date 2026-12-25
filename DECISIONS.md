@@ -6,6 +6,18 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-056: QS-03C customer experience is on STANDBY
+- **Decision:** QS-03C adds event-linked roles, one-shot motion, playback speed, keyboard seek, reduced motion, and an Engine Performance panel under Session trace. The six-role illustration stays out of Labs. The private motion prototype stays outside the repo. Cory remains visual sign-off owner. QS-03C stays on STANDBY until a later `/ship`. Live capital stays 0.00.
+- **Why:** D-QS-052 authorized the customer-experience slice after the live public feed shipped as v2.4.0.
+- **When:** 2026-12-25
+- **Do not:** Copy `QuantShift-Motion.html` into the repo. Do not ship QS-03C without visual sign-off. Do not start live capital.
+
+## D-QS-055: v1 paper Coinbase CDP key is a container secret
+- **Decision:** The v1 dry-run Coinbase CDP key pair is installed on CT209 and CT210 as a host secret. Labs still uses the public ticker feed. The key does not place orders, does not enable a broker, and does not start live capital. `/api/labs/live` stays `broker: false` and `realCapital: false`.
+- **Why:** Cory asked to recover the v1 paper-trading key onto both v2 colors after the v2.4.0 sync.
+- **When:** 2026-12-25
+- **Do not:** Commit the key. Do not print the key. Do not place orders. Do not start CT100 or CT101.
+
 ## D-QS-054: STANDBY Labs opens on a live Coinbase public paper feed
 - **Decision:** Labs on STANDBY defaults to a live Coinbase Exchange public ticker feed for 8 USD pairs, including BTC-USD. Cash and BTC hold paper books advance on each Labs or `/api/labs/live` request, then every 10 seconds while a live run is open. No API key. No broker. Recorded tape and constructed TEST-USD fixtures stay available and labeled. LIVE remains v2.3.0 until `/ship`. Live capital stays 0.00. QS-09 stays out of scope.
 - **Why:** Cory asked to build the next slice toward a live paper lab that tests real-world information. The recorded tape was offline replay. This slice is the separately gated read-only public feed.

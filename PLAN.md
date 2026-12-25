@@ -1,12 +1,12 @@
 # QuantShift Plan
 
 **Last updated:** 2026-12-25  
-**Current phase:** Live Coinbase public paper feed on STANDBY; LIVE remains v2.3.0; QS-03C open  
-**Status:** Pre-production. Simulation only. No live capital. v2.3.0 is LIVE. Live public feed is on STANDBY, not shipped.
+**Current phase:** v2.4.0 LIVE with the live Coinbase public paper feed; QS-03C on STANDBY  
+**Status:** Pre-production. Simulation only. No live capital. v2.4.0 is LIVE. QS-03C waits for visual sign-off.
 
 This plan is the QuantShift v2 rebuild handoff. It supersedes the v1 production roadmap, the old paper-window gate, and every earlier planned item that assumed v1 continuity. The archived v1 roadmap is `docs/archive/PLAN-v1-production-roadmap-2026-12-24.md`. Full handoff text lives in `v2/docs/handoff/`.
 
-**LIVE:** GREEN CT210, v2.3.0. **STANDBY:** BLUE CT209, `83b46db` live Coinbase public paper feed. `/ship` and `/sync` release v2 Labs from `main` (D-QS-046). Parked v1 stays recoverable. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto CT209/CT210.
+**LIVE:** BLUE CT209, v2.4.0. **STANDBY:** GREEN CT210, QS-03C after deploy. `/ship` and `/sync` release v2 Labs from `main` (D-QS-046). Parked v1 stays recoverable. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto CT209/CT210.
 
 ---
 
@@ -83,9 +83,9 @@ Each item is a deliverable. Validation cannot be toggled off. Status lives here 
 | QS-02 | Evidence and evaluator | Journal, replay, marked curves, independent scores | T06–T12 | Done |
 | QS-03 | Vertical UI slice | Labs terminal from fixture events, rejected order, replay | T13–T14 | Smoke done; visual acceptance reopened as QS-03B |
 | QS-03B | Terminal experience restoration | Combined A/B/C Labs, ledger at every cursor, T13–T14 | T13–T14 | Done; shipped in v2.2.0 |
-| QS-03C | Customer experience motion and Engine panel | Event-linked roles, one-shot motion, T14 viewports, labeled timings | T13–T14 | Authorized; unbuilt |
+| QS-03C | Customer experience motion and Engine panel | Event-linked roles, one-shot motion, T14 viewports, labeled timings | T13–T14 | Built; STANDBY visual sign-off pending |
 | QS-04 | Research loop | Charter, tools, genealogy, frozen vs adaptive, research memory | T09–T12, T15 | Done |
-| QS-04B | Autonomous discovery and forward simulation | Offline recorded-data first; separately gated read-only feed; no broker | T09–T16 | Authorized; recorded tape shipped in v2.3.0; live public feed on STANDBY, not shipped |
+| QS-04B | Autonomous discovery and forward simulation | Offline recorded-data first; separately gated read-only feed; no broker | T09–T16 | Recorded tape shipped in v2.3.0; live public feed shipped in v2.4.0 |
 | QS-05 | Experiments | Six equal-start books, Moonshot, Arena, frozen 30-day pilot | T10–T16 | Done |
 | QS-06 | Governance | Registry, candidate 184, validation, scoped approval, rollback | T17–T19 | Done |
 | QS-07 | Command | Arbitration, mandates, roster, briefing, research loop. Shadow then paper. | T18–T23 | Done |
@@ -106,8 +106,8 @@ QS-04, QS-05, QS-06, and QS-07 stay scripted. No paid model call. No paid provid
 - [x] **R3 planning** — Gap assessment for QS-03C and QS-04B. Hold remains until Cory authorizes each next action.
 - [x] **R3 owner answers** — Both scopes authorized. D-QS-052.
 - [x] **Recorded Coinbase paper books** — Offline public tape in Labs. Shipped in v2.3.0. Not a live feed.
-- [ ] **QS-03C customer experience** — Event-linked roles, one-shot motion, speed, keyboard, reduced motion, Engine Performance panel. Authorized; unbuilt.
-- [ ] **QS-04B autonomous discovery** — Recorded-data paper books shipped. Live Coinbase public feed is on STANDBY, not LIVE. No broker.
+- [ ] **QS-03C customer experience** — Event-linked roles, one-shot motion, speed, keyboard, reduced motion, Engine Performance panel. Built for STANDBY; visual sign-off pending.
+- [x] **QS-04B live public feed** — Recorded tape shipped in v2.3.0. Live Coinbase public feed shipped in v2.4.0. No broker.
 - [ ] **Keep v1 recoverable** — `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Level C deletion waits for a later decision.
 
 ### Medium Priority

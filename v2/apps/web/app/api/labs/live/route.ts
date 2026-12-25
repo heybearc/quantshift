@@ -22,7 +22,7 @@ export async function GET() {
       },
     });
     const payload = JSON.parse(stdout);
-    if (payload.broker || payload.realCapital) {
+    if (payload.broker || payload.realCapital || payload.orders) {
       return NextResponse.json({ error: "live paper refused a broker path" }, { status: 500 });
     }
     return NextResponse.json(payload);

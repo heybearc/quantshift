@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { LabsAtom } from "./labs-atom";
+import { LabsEnginePanel } from "./labs-engine-panel";
 import { LabsReplayBar } from "./labs-replay-bar";
 import { LabsShell } from "./labs-shell";
 import { useLabsSession } from "./labs-session";
 import { eventsThrough, fillsThrough, lastDecision } from "@/lib/replay";
 import { formatSignedUsd, formatUsd } from "@/lib/ledger";
+import { LABS_ROLES, latestSequenceForRole, roleForEvent, roleStatus } from "@/lib/roles";
 
-const STAGES = ["Scan", "Research", "Decide", "Validate", "Record"] as const;
-
-function stageFor(kind: string | undefined): (typeof STAGES)[number] | null {
+function stageFor(kind: string | undefined): "Scan" | "Decide" | "Record" | null {
   if (kind === "observation") return "Scan";
   if (kind === "decision") return "Decide";
   if (kind === "fill") return "Record";
@@ -18,26 +18,17 @@ function stageFor(kind: string | undefined): (typeof STAGES)[number] | null {
   return null;
 }
 
-function roleState(role: string, kind: string | undefined, outcome: string | undefined): string {
-  if (!kind) return "Idle · no event yet";
-  if (role === "Market scanner") return kind === "observation" ? "Quote recorded" : "Watching fixture quotes";
-  if (role === "Researcher") return "Unavailable in this fixture";
-  if (role === "Backtester") return "Unavailable in this fixture";
-  if (role === "Portfolio manager") return kind === "decision" ? `Decision ${outcome || "recorded"}` : "Waiting on next decision";
-  if (role === "Risk monitor") return outcome === "rejected" ? "Rejected intent" : "Fixture limits only";
-  if (role === "Journal") return `Event logged · ${kind}`;
-  return "Idle";
-}
-
 export function LabsTerminal() {
-  const { bundle, run, cursor, playing, ledger, hrefFor } = useLabsSession();
+  const { bundle, run, cursor, playing, ledger, hrefFor, setCursor, reduceMotion } = useLabsSession();
   if (!bundle || !run || !ledger) return <p className="p-6 text-mute">Loading simulation…</p>;
 
   const visible = eventsThrough(run, cursor);
   const decision = lastDecision(run, cursor);
   const fills = fillsThrough(run, cursor);
   const activeStage = stageFor(ledger.lastEvent?.kind);
-  const motionOn = playing && ledger.equityStatus !== "stale" && ledger.equityStatus !== "unavailable";
+  const activeRole = roleForEvent(ledger.lastEvent);
+  const motionOn =
+    playing && !reduceMotion && ledger.equityStatus !== "stale" && ledger.equityStatus !== "unavailable";
   const position = ledger.positions[0];
   const curvePoints = ledger.curve.filter((point) => point.equity !== null);
 
@@ -50,19 +41,36 @@ export function LabsTerminal() {
       <section className="mt-5 grid gap-4 xl:grid-cols-[220px_minmax(0,1fr)_280px]">
         <aside className="rounded-xl border border-line bg-panel p-4">
           <h2 className="mb-3 text-sm font-semibold">Roles</h2>
-          {["Market scanner", "Researcher", "Backtester", "Portfolio manager", "Risk monitor", "Journal"].map((role) => (
-            <div key={role} className="border-b border-line py-2 text-sm last:border-0">
-              <p>{role}</p>
-              <p className="text-xs text-mute">{roleState(role, ledger.lastEvent?.kind, decision?.outcome)}</p>
-            </div>
-          ))}
+          {LABS_ROLES.map((role) => {
+            const sequence = latestSequenceForRole(run.events, cursor, role);
+            const active = activeRole === role;
+            return (
+              <button
+                key={role}
+                type="button"
+                className={`mb-1 w-full rounded-md border border-transparent px-2 py-2 text-left text-sm last:mb-0 ${
+                  active ? "labs-role-active border-gold/40 text-gold" : ""
+                }`}
+                aria-pressed={active}
+                onClick={() => {
+                  if (sequence !== null) setCursor(sequence);
+                }}
+              >
+                <p>{role}</p>
+                <p className="text-xs text-mute">{roleStatus(role, ledger.lastEvent, decision?.outcome)}</p>
+                <p className="font-mono text-[11px] text-mute">
+                  {sequence === null ? "No recorded event" : `Latest event ${sequence}`}
+                </p>
+              </button>
+            );
+          })}
         </aside>
 
         <section className="space-y-4">
           <div className="rounded-xl border border-line bg-panel p-4">
             <div className="grid items-center gap-4 lg:grid-cols-[1fr_auto_1fr]">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold">Scan → Research → Decide → Validate → Record</p>
-              <LabsAtom active={motionOn} compact />
+              <LabsAtom active={motionOn} compact pulseKey={cursor} />
               <p className="text-right font-mono text-xs text-mute">{activeStage ? `Active stage ${activeStage}` : "Idle"}</p>
             </div>
             <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
@@ -95,6 +103,7 @@ export function LabsTerminal() {
               <EquityChart points={curvePoints.map((point) => Number(point.equity))} />
             )}
             <p className="mt-2 font-mono text-xs text-mute">Cursor-scoped marks only. Later events are hidden.</p>
+            <LabsEnginePanel />
           </div>
         </section>
 

@@ -13,6 +13,7 @@ from .engine import Engine
 from .evaluate import score_book
 from .live_feed import MAX_QUOTE_AGE_SECONDS, FeedError, poll_public_tickers
 from .models import DecisionRequest, Quote
+from .paper_keys import paper_key_status, refuse_broker_orders
 from .store import FileStore
 
 MIN_POLL_SECONDS = 8
@@ -147,6 +148,8 @@ def advance_live_paper(
     now: datetime | None = None,
     force: bool = False,
 ) -> dict[str, Any]:
+    refuse_broker_orders()
+    key_status = paper_key_status()
     target = live_root(root)
     target.mkdir(parents=True, exist_ok=True)
     lock_path = target / "advance.lock"
@@ -199,6 +202,8 @@ def advance_live_paper(
             "read_only": True,
             "broker": False,
             "realCapital": False,
+            "paper_credentials_present": key_status["paper_credentials_present"],
+            "orders": False,
             "stale": False,
             "health": "fresh",
             "polled_at": poll["polled_at"],

@@ -16,10 +16,11 @@ function currentEventLabel(kind: string | undefined, event: { side?: string; qua
 }
 
 export function LabsObservation() {
-  const { ledger, playing } = useLabsSession();
+  const { ledger, playing, cursor, reduceMotion } = useLabsSession();
   if (!ledger) return <p className="p-6 text-mute">Loading simulation…</p>;
   const position = ledger.positions[0];
-  const motionOn = playing && ledger.equityStatus !== "stale" && ledger.equityStatus !== "unavailable";
+  const motionOn =
+    playing && !reduceMotion && ledger.equityStatus !== "stale" && ledger.equityStatus !== "unavailable";
 
   return (
     <LabsShell current="/labs/observe" observation>
@@ -35,7 +36,7 @@ export function LabsObservation() {
           </p>
         </div>
         <div className="text-center">
-          <LabsAtom active={motionOn} />
+          <LabsAtom active={motionOn} pulseKey={cursor} />
           <p className="mt-4 text-xs uppercase tracking-[0.18em] text-mute">Current event</p>
           <p className="mt-2 text-lg">{currentEventLabel(ledger.lastEvent?.kind, ledger.lastEvent)}</p>
         </div>

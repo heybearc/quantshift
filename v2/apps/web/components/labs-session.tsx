@@ -29,10 +29,14 @@ type LabsSessionValue = {
   cursor: number;
   maxSeq: number;
   playing: boolean;
+  speed: number;
+  reduceMotion: boolean;
   ledger: LedgerSnapshot | null;
   setRunKey: (key: string) => void;
   setCursor: (value: number) => void;
   setPlaying: (value: boolean | ((current: boolean) => boolean)) => void;
+  setSpeed: (value: number) => void;
+  setReduceMotion: (value: boolean | ((current: boolean) => boolean)) => void;
   reset: () => void;
   hrefFor: (path: string) => string;
 };
@@ -48,6 +52,8 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
   const [runKey, setRunKeyState] = useState(searchParams.get("run") || DEFAULT_RUN);
   const [cursor, setCursorState] = useState(Number(searchParams.get("cursor") || "0"));
   const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(1);
+  const [reduceMotion, setReduceMotion] = useState(false);
   const [ready, setReady] = useState(false);
 
   type LivePayload = { runs?: Record<string, LabRun>; error?: string };
@@ -138,9 +144,9 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
         syncUrl(runKey, next);
         return next;
       });
-    }, 350);
+    }, Math.max(120, Math.round(700 / speed)));
     return () => window.clearInterval(timer);
-  }, [playing, run, maxSeq, runKey, syncUrl]);
+  }, [playing, run, maxSeq, runKey, speed, syncUrl]);
 
   const setRunKey = (key: string) => {
     const nextRun = bundle?.runs[key];
@@ -185,6 +191,48 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
     return () => window.clearInterval(timer);
   }, [ready, runKey]);
 
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => setReduceMotion(media.matches);
+    apply();
+    media.addEventListener("change", apply);
+    return () => media.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.reduceMotion = reduceMotion ? "true" : "false";
+  }, [reduceMotion]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target && target.tagName === "INPUT" && (target as HTMLInputElement).type !== "range") return;
+      if (target && ["SELECT", "TEXTAREA"].includes(target.tagName)) return;
+      if (event.key === " " || event.key === "k") {
+        event.preventDefault();
+        setPlaying((value) => !value);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setCursorState((value) => {
+          const next = Math.min(value + 1, maxSeq);
+          syncUrl(runKey, next);
+          return next;
+        });
+        setPlaying(false);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setCursorState((value) => {
+          const next = Math.max(value - 1, 0);
+          syncUrl(runKey, next);
+          return next;
+        });
+        setPlaying(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [maxSeq, runKey, syncUrl]);
+
   const hrefFor = (path: string) => `${path}?run=${encodeURIComponent(runKey)}&cursor=${cursor}`;
 
   const value = useMemo<LabsSessionValue>(
@@ -196,14 +244,18 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
       cursor,
       maxSeq,
       playing,
+      speed,
+      reduceMotion,
       ledger,
       setRunKey,
       setCursor,
       setPlaying,
+      setSpeed,
+      setReduceMotion,
       reset,
       hrefFor,
     }),
-    [bundle, error, runKey, run, cursor, maxSeq, playing, ledger],
+    [bundle, error, runKey, run, cursor, maxSeq, playing, speed, reduceMotion, ledger],
   );
 
   if (error) return <p className="p-6 text-loss">Labs data failed to load: {error}</p>;

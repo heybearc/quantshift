@@ -80,6 +80,8 @@ def test_live_paper_cash_stays_flat_and_btc_fills_on_later_quote(tmp_path: Path)
     journal = (tmp_path / "journal.jsonl").read_text(encoding="utf-8")
     assert "TEST-USD" not in journal
     assert "api_key" not in journal
+    assert "CDP_API_KEY" not in journal
+    assert second["orders"] is False
 
 
 def test_live_feed_failure_does_not_invent_quotes(tmp_path: Path):
