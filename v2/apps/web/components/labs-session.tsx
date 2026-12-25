@@ -23,6 +23,40 @@ export const LABS_RUNS = [
 
 const CURSOR_PATHS = new Set(["/labs", "/labs/journal", "/labs/replay", "/labs/observe"]);
 
+const PENDING_LIVE_LABELS: Record<string, string> = {
+  live: "Live Coinbase public feed · cash book",
+  live_btc: "Live Coinbase public feed · BTC hold baseline",
+  live_discover: "Live Coinbase public feed · discovery screen",
+};
+
+function pendingLiveRun(key: string): LabRun {
+  return {
+    book_id: key,
+    cash: "10000.00",
+    equity: "10000.00",
+    equity_status: "marked",
+    fees: "0.00",
+    events: [{ kind: "book_opened", sequence: 1, clock: null }],
+    positions: [],
+    score: { net: "0.00", fees: "0.00", ending_cash: "10000.00", max_drawdown_pct: 0, closes: 0 },
+    label: PENDING_LIVE_LABELS[key] || "Live Coinbase public feed",
+    mode: "simulation",
+    live_feed: true,
+    symbols: ["BTC-USD"],
+    paid_calls: false,
+    authority_conferred: false,
+    screen: key === "live_discover" ? "mid-move-after-costs" : undefined,
+  };
+}
+
+function withPendingLive(data: DemoBundle): DemoBundle {
+  const runs = { ...data.runs };
+  for (const key of LIVE_RUNS) {
+    if (!runs[key]) runs[key] = pendingLiveRun(key);
+  }
+  return { ...data, runs };
+}
+
 type LabsSessionValue = {
   bundle: DemoBundle | null;
   error: string | null;
@@ -100,16 +134,18 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
         return response.json() as Promise<DemoBundle>;
       })
       .then((data) => {
-        const fixtureReady = !LIVE_RUNS.has(requestedRun) && Boolean(data.runs[requestedRun]);
-        if (fixtureReady) {
-          applyBundle(data, {});
-        }
+        const seeded = withPendingLive(data);
+        applyBundle(seeded, {});
         return livePromise.then((live) => {
-          if (fixtureReady) {
-            setBundle((current) => mergeLive(current || data, live));
-            return;
-          }
-          applyBundle(data, live);
+          setBundle((current) => {
+            const previous = current || seeded;
+            const next = mergeLive(previous, live);
+            if (LIVE_RUNS.has(requestedRun) && requestedCursor === null) {
+              const nextMax = next.runs[requestedRun]?.events.at(-1)?.sequence ?? 0;
+              setCursorState(nextMax);
+            }
+            return next;
+          });
         });
       })
       .catch((err: Error) => setError(err.message));

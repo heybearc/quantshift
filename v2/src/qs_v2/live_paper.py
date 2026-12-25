@@ -239,7 +239,13 @@ def advance_live_paper(
     target.mkdir(parents=True, exist_ok=True)
     lock_path = target / "advance.lock"
     with lock_path.open("a+", encoding="utf-8") as lock:
-        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        try:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            cached = _load_cached(target)
+            if cached and not force:
+                return cached
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
         cached = _load_cached(target)
         current = now or datetime.now(timezone.utc)
         if cached and not force:
