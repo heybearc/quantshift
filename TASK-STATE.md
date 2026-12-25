@@ -7,7 +7,7 @@
 ---
 
 ## Current Task
-**QuantShift v2, simulation only.** D-QS-041 parked v1. D-QS-046 made `/ship` and `/sync` release v2 Labs on CT209/CT210 from `main`. LIVE is BLUE CT209 on v2.6.0 `e866e74`. STANDBY is GREEN CT210 `d6a3b06`. Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto the v2 hosts.
+**QuantShift v2, simulation only.** D-QS-041 parked v1. D-QS-046 made `/ship` and `/sync` release v2 Labs on CT209/CT210 from `main`. LIVE is BLUE CT209 on v2.6.0 `e866e74`. STANDBY is GREEN CT210 `20869aa`. Parked v1 stays recoverable on `archive/v1`, tag `v1-final`, powered-off CT100/101/137/138, and `/Users/cory/Projects/quantshift-v1-recovery-2026-12-23`. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto the v2 hosts.
 
 ### What I'm doing right now
 STANDBY Labs polls up to 100 liquid Coinbase USD pairs on the live public feed. The live API buffer is 8 MB. Discovery fills pending buys before the next screen and keeps sub-cent entries. Recorded tape stays on 8 pairs. No broker. Live capital stays 0.00. QS-09 stays out of scope.

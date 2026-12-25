@@ -29,6 +29,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - 2026-12-25: `/checkpoint` recorded LIVE BLUE CT209 `e866e74` v2.6.0 and STANDBY GREEN CT210 `088239a`.
 - 2026-12-25: Scaled live Coinbase feed is on STANDBY GREEN CT210 `d040a66`. Pytest 111. qa-01 Labs 65/65. LIVE remains BLUE CT209 v2.6.0. STANDBY polled 100 USD pairs. Discovery stayed in cash at $10,000.00. Recorded tape remains 8 pairs.
 - 2026-12-25: Live payload and discovery accounting fixes are on STANDBY GREEN CT210 `d6a3b06`. Pytest 116. qa-01 Labs 66/66. LIVE remains BLUE CT209 v2.6.0. LIVE `/api/labs/live` is 503. STANDBY discovery window restarted after the zero-entry book was archived.
+- 2026-12-25: `/checkpoint` recorded LIVE BLUE CT209 `e866e74` v2.6.0 and STANDBY GREEN CT210 `20869aa`. STANDBY live API is 200 with 100 pairs. LIVE `/api/labs/live` remains 503 until `/ship`.
 
 ### Decisions to Promote
 - Promoted: D-QS-051. R3 planning only; QS-03C and QS-04B stay unauthorized.
@@ -57,6 +58,6 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 
 ### Links / Commands
 - LIVE: `https://quantshift.io/labs` (BLUE CT209, v2.6.0 `e866e74`)
-- STANDBY: `https://green.quantshift.io/labs?run=live` (GREEN CT210, `d6a3b06`)
+- STANDBY: `https://green.quantshift.io/labs?run=live` (GREEN CT210, `20869aa`)
 - Release: `https://github.com/heybearc/quantshift/releases/tag/v2.6.0`
 - Private motion prototype: `/Users/cory/Documents/ChatGPT/Chief Architect/QuantShift-Motion.html`
