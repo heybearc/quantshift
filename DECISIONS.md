@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-060: v2.6.0 ships the discovery paper book
+- **Decision:** `/ship` and `/sync` released v2.6.0. Labs can open live and recorded discovery paper books on Coinbase public quotes. The screen buys only when a mid-price move beats fees and spread. LIVE is BLUE CT209. Live capital stays 0.00. QS-09 stays out of scope.
+- **Why:** The Labs gate passed on STANDBY and Cory asked to `/ship` and `/sync`.
+- **When:** 2026-12-25
+- **Do not:** Treat a discovery fill as authority. Do not start paid Arena. Do not place orders. Do not start live capital.
+
 ## D-QS-059: STANDBY Labs screens live Coinbase quotes in a discovery paper book
 - **Decision:** Labs on STANDBY adds a deterministic discovery book on the live Coinbase public feed and the recorded tape. The screen buys only when a mid-price move beats round-trip fees and spread, otherwise it holds or records no opportunity. Stale quotes fail closed. Raw quotes are kept for 90 days. The forward window requires 90 days and 100 closes; ranking cannot promote. No paid calls. No broker. LIVE remains v2.5.0 until `/ship`. Live capital stays 0.00. QS-09 stays out of scope.
 - **Why:** Cash and BTC hold books showed live quotes. The next slice tests those quotes with a paper discovery book.

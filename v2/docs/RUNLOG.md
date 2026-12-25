@@ -41,3 +41,4 @@
 - Discovery paper book: deterministic mid-move screen on live and recorded Coinbase public quotes. Fail closed on stale quotes. 90-day raw quote retention. Forward window 90 days and 100 closes. Ranking cannot promote.
 - Offline pytest: 104 passed.
 - Deployed `72868e5` to STANDBY BLUE CT209. qa-01 Labs 60/60 against https://blue.quantshift.io. LIVE stayed GREEN CT210 v2.5.0.
+- `/ship` and `/sync` released v2.6.0. qa-01 Labs gate 63/63 plus 5 generated tests against https://blue.quantshift.io. LIVE BLUE CT209 `e866e74`. STANDBY GREEN CT210 `e866e74`. Apex `/api/version` is 2.6.0 simulation.

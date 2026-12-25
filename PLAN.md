@@ -1,12 +1,12 @@
 # QuantShift Plan
 
 **Last updated:** 2026-12-25  
-**Current phase:** Discovery paper book on STANDBY. v2.5.0 remains LIVE.  
-**Status:** Pre-production. Simulation only. No live capital. v2.5.0 is LIVE.
+**Current phase:** v2.6.0 discovery paper book is LIVE.  
+**Status:** Pre-production. Simulation only. No live capital. v2.6.0 is LIVE.
 
 This plan is the QuantShift v2 rebuild handoff. It supersedes the v1 production roadmap, the old paper-window gate, and every earlier planned item that assumed v1 continuity. The archived v1 roadmap is `docs/archive/PLAN-v1-production-roadmap-2026-12-24.md`. Full handoff text lives in `v2/docs/handoff/`.
 
-**LIVE:** GREEN CT210, v2.5.0. **STANDBY:** BLUE CT209, discovery paper book `72868e5`. `/ship` and `/sync` release v2 Labs from `main` (D-QS-046). Parked v1 stays recoverable. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto CT209/CT210.
+**LIVE:** BLUE CT209, v2.6.0 `e866e74`. **STANDBY:** GREEN CT210, v2.6.0 `e866e74`. `/ship` and `/sync` release v2 Labs from `main` (D-QS-046). Parked v1 stays recoverable. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto CT209/CT210.
 
 ---
 
@@ -34,7 +34,7 @@ Handoff package: `v2/docs/handoff/00-START-HERE.md` through `06-CURSOR-PROMPTS.m
 
 ### Active Work
 
-**Current focus:** Discovery paper book is on STANDBY BLUE CT209 `72868e5`. LIVE remains GREEN CT210 v2.5.0. Stay simulation-only. QS-09 stays out of scope.
+**Current focus:** v2.6.0 is LIVE on BLUE CT209 `e866e74`. STANDBY is GREEN CT210. Stay simulation-only. QS-09 stays out of scope.
 
 - [x] Security boundaries: separate runtime identities, fail-closed mandates, no live order path (T22, T26 negative proof)
 - [x] Restore drills: replay after restart, snapshot restore, ledger rebuild from events (T06, T24)
@@ -53,7 +53,8 @@ Handoff package: `v2/docs/handoff/00-START-HERE.md` through `06-CURSOR-PROMPTS.m
 - [x] `/ship` and `/sync` released v2.4.0. LIVE BLUE CT209. STANDBY GREEN CT210.
 - [x] **QS-03C customer experience** — Shipped in v2.5.0. LIVE GREEN CT210. STANDBY BLUE CT209.
 - [x] `/ship` and `/sync` released v2.5.0. LIVE GREEN CT210. STANDBY BLUE CT209.
-- [x] **QS-04B discovery screen** — Deterministic live and recorded discovery books on STANDBY BLUE CT209 `72868e5`. Not shipped.
+- [x] **QS-04B discovery screen** — Deterministic live and recorded discovery books. Shipped in v2.6.0. LIVE BLUE CT209. STANDBY GREEN CT210.
+- [x] `/ship` and `/sync` released v2.6.0. LIVE BLUE CT209. STANDBY GREEN CT210.
 
 ### Completed This Phase
 
@@ -76,6 +77,8 @@ Handoff package: `v2/docs/handoff/00-START-HERE.md` through `06-CURSOR-PROMPTS.m
 - ✅ v2.4.0 `/ship` and `/sync`. LIVE BLUE CT209. STANDBY GREEN CT210. (2026-12-25)
 - ✅ QS-03C on STANDBY GREEN CT210 `d308bdb`. (2026-12-25)
 - ✅ v2.5.0 `/ship` and `/sync`. LIVE GREEN CT210. STANDBY BLUE CT209. (2026-12-25)
+- ✅ QS-04B discovery paper book on STANDBY BLUE CT209 `72868e5`. (2026-12-25)
+- ✅ v2.6.0 `/ship` and `/sync`. LIVE BLUE CT209. STANDBY GREEN CT210. (2026-12-25)
 
 ---
 
@@ -152,7 +155,7 @@ Full text: `v2/docs/handoff/05-ACCEPTANCE.md`. Fixtures: `v2/docs/handoff/04-EXA
 ## Known Issues
 
 - TypeScript stays on 6.0.3 because `eslint-config-next` 16.5.3 peers `typescript <6.1.0`.
-- v2.5.0 is LIVE on GREEN CT210 `fe9e4e4`. STANDBY is BLUE CT209 `72868e5` with the discovery paper book.
+- v2.6.0 is LIVE on BLUE CT209 `e866e74`. STANDBY is GREEN CT210 `e866e74`.
 - Live paper books advance on Labs or `/api/labs/live` requests. They pause if nothing is polling.
 - Recorded Coinbase tape remains available as offline replay.
 - v1 containers are powered off, not deleted.
