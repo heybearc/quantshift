@@ -4,7 +4,7 @@ from pathlib import Path
 from qs_v2.capture_coinbase import SYMBOLS, recording_path
 from qs_v2.demo import demo_bundle
 from qs_v2.ops import live_path_proof
-from qs_v2.paper import load_recording, run_paper_btc, run_paper_cash
+from qs_v2.paper import load_recording, run_paper_btc, run_paper_cash, run_paper_discover
 
 BUNDLE = Path(__file__).resolve().parents[1] / "apps/web/public/demo/bundle.json"
 
@@ -65,6 +65,8 @@ def test_bundle_keeps_constructed_fixture_and_adds_paper_runs():
     assert event5["cash"] == "9497.00"
     assert bundle["runs"]["paper"]["recorded"] is True
     assert bundle["runs"]["paper_btc"]["source"] == "coinbase_exchange_public"
+    assert bundle["runs"]["paper_discover"]["screen"] == "mid-move-after-costs"
+    assert bundle["runs"]["paper_discover"]["authority_conferred"] is False
     assert bundle["realCapital"] is False
 
 

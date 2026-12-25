@@ -11,7 +11,7 @@ from .experiments import run_experiments
 from .command import run_command
 from .governance import run_governance
 from .ops import run_ops
-from .paper import run_paper_btc, run_paper_cash
+from .paper import run_paper_btc, run_paper_cash, run_paper_discover
 from .research import InferenceBudget, ResearchSession, UniverseMember
 from .store import MemoryStore
 
@@ -286,6 +286,7 @@ def demo_bundle() -> dict:
     delayed = run_delayed_quote()
     paper = run_paper_cash()
     paper_btc = run_paper_btc()
+    paper_discover = run_paper_discover()
     return {
         "mode": "simulation",
         "sample": True,
@@ -293,6 +294,7 @@ def demo_bundle() -> dict:
         "runs": {
             "paper": paper,
             "paper_btc": paper_btc,
+            "paper_discover": paper_discover,
             "coinbase": coinbase,
             "kraken": kraken,
             "rejected": rejected,

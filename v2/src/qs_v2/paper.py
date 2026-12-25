@@ -7,6 +7,7 @@ from typing import Any
 
 from .capture_coinbase import recording_path
 from .clock import parse_time, plus_seconds
+from .discover import run_discover
 from .engine import Engine
 from .evaluate import score_book
 from .models import DecisionRequest, Quote
@@ -138,3 +139,24 @@ def run_paper_btc(path: Path | None = None) -> dict[str, Any]:
         "Recorded Coinbase public tape · BTC hold baseline",
         "btc_hold",
     )
+
+
+def run_paper_discover(path: Path | None = None) -> dict[str, Any]:
+    recording = load_recording(path)
+    snap = run_discover(
+        recording["quotes"],
+        book_id="paper-discover",
+        max_quote_age_seconds=3600,
+    )
+    snap["venue"] = "coinbase"
+    snap["mode"] = "simulation"
+    snap["label"] = "Recorded Coinbase public tape · discovery screen"
+    snap["source"] = recording["source"]
+    snap["recorded"] = True
+    snap["live_feed"] = False
+    snap["constructed_fixture"] = False
+    snap["captured_at"] = recording["captured_at"]
+    snap["symbols"] = recording["symbols"]
+    snap["book"] = "discover"
+    snap["notes"] = recording.get("notes", [])
+    return snap

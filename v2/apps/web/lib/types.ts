@@ -54,6 +54,9 @@ export type LabRun = {
   stale?: boolean;
   symbols?: string[];
   notes?: string[];
+  paid_calls?: boolean;
+  authority_conferred?: boolean;
+  screen?: string;
 };
 
 export type ResearchNote = {

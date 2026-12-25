@@ -61,6 +61,7 @@ def test_live_paper_cash_stays_flat_and_btc_fills_on_later_quote(tmp_path: Path)
     assert first["runs"]["live"]["cash"] == "10000.00"
     assert first["runs"]["live"]["positions"] == []
     assert first["runs"]["live_btc"]["live_feed"] is True
+    assert first["runs"]["live_discover"]["screen"] == "mid-move-after-costs"
     assert first["broker"] is False
     assert first["realCapital"] is False
 

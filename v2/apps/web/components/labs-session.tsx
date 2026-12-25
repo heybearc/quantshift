@@ -6,13 +6,15 @@ import { ledgerAt, LedgerSnapshot } from "@/lib/ledger";
 import { DemoBundle, LabRun } from "@/lib/types";
 
 export const DEFAULT_RUN = "live";
-export const LIVE_RUNS = new Set(["live", "live_btc"]);
+export const LIVE_RUNS = new Set(["live", "live_btc", "live_discover"]);
 
 export const LABS_RUNS = [
   ["live", "Coinbase live · cash"],
   ["live_btc", "Coinbase live · BTC hold"],
+  ["live_discover", "Coinbase live · discovery"],
   ["paper", "Coinbase recorded · cash"],
   ["paper_btc", "Coinbase recorded · BTC hold"],
+  ["paper_discover", "Coinbase recorded · discovery"],
   ["coinbase", "Constructed TEST-USD fixture"],
   ["kraken", "Constructed Kraken fixture"],
   ["delayed", "Constructed delayed quote"],

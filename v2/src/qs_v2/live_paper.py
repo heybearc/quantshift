@@ -9,6 +9,7 @@ from typing import Any
 
 from .capture_coinbase import SYMBOLS
 from .clock import iso, parse_time, plus_seconds
+from .discover import SCREEN_ID, apply_screen
 from .engine import Engine
 from .evaluate import score_book
 from .live_feed import MAX_QUOTE_AGE_SECONDS, FeedError, poll_public_tickers
@@ -18,6 +19,9 @@ from .store import FileStore
 
 MIN_POLL_SECONDS = 8
 KEEP_HOURS = 2
+KEEP_DAYS = 90
+WINDOW_DAYS = 90
+WINDOW_CLOSES = 100
 BTC_QTY = Decimal("0.0100")
 BTC_DECISION_ID = "live-btc-buy"
 
@@ -37,13 +41,14 @@ def _quote_from_row(row: dict[str, Any]) -> Quote:
     )
 
 
-def _engine(book_id: str, store_path: Path) -> Engine:
+def _engine(book_id: str, store_path: Path, budget_calls: int = 100) -> Engine:
     return Engine(
         book_id=book_id,
         venue="coinbase",
         per_side_bps=60,
         max_quote_age_seconds=MAX_QUOTE_AGE_SECONDS,
         store=FileStore(store_path),
+        budget_calls=budget_calls,
     )
 
 
@@ -77,6 +82,44 @@ def _append_journal(path: Path, payload: dict[str, Any]) -> None:
         handle.write(json.dumps(payload, default=str) + "\n")
 
 
+def _keep_quotes(root: Path, quotes: list[dict[str, Any]], now: datetime) -> None:
+    path = root / "quotes.jsonl"
+    rows: list[dict[str, Any]] = []
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rows.append(json.loads(line))
+    rows.extend(quotes)
+    cutoff = now - timedelta(days=KEEP_DAYS)
+    kept = [row for row in rows if parse_time(row["receipt_time"]) >= cutoff]
+    path.write_text("".join(json.dumps(row, default=str) + "\n" for row in kept), encoding="utf-8")
+
+
+def _window(root: Path, discover: Engine, now: datetime) -> dict[str, Any]:
+    path = root / "window.json"
+    if path.exists():
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    else:
+        payload = {"started_at": iso(now)}
+    started = parse_time(payload["started_at"])
+    elapsed = max((now - started).total_seconds() / 86400, 0)
+    closes = int(score_book(discover.snapshot())["closes"])
+    payload.update(
+        {
+            "started_at": payload["started_at"],
+            "days_elapsed": round(elapsed, 4),
+            "days_required": WINDOW_DAYS,
+            "closes": closes,
+            "closes_required": WINDOW_CLOSES,
+            "complete": elapsed >= WINDOW_DAYS and closes >= WINDOW_CLOSES,
+            "ranking_cannot_promote": True,
+            "authority_conferred": False,
+        }
+    )
+    path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    return payload
+
+
 def _finish(engine: Engine, poll: dict[str, Any], label: str, book: str, stale: bool) -> dict[str, Any]:
     snap = engine.snapshot()
     snap["score"] = score_book(snap)
@@ -92,6 +135,10 @@ def _finish(engine: Engine, poll: dict[str, Any], label: str, book: str, stale: 
     snap["book"] = book
     snap["stale"] = stale
     snap["notes"] = poll.get("notes", [])
+    snap["paid_calls"] = False
+    snap["authority_conferred"] = False
+    if book == "discover":
+        snap["screen"] = SCREEN_ID
     return snap
 
 
@@ -159,10 +206,16 @@ def advance_live_paper(
         current = now or datetime.now(timezone.utc)
         if cached and not force:
             polled = cached.get("polled_at")
-            if polled and (current - parse_time(polled)).total_seconds() < MIN_POLL_SECONDS:
+            has_discover = bool(cached.get("runs", {}).get("live_discover"))
+            if (
+                has_discover
+                and polled
+                and (current - parse_time(polled)).total_seconds() < MIN_POLL_SECONDS
+            ):
                 return cached
         cash = _engine("live-cash", target / "cash.json")
         btc = _engine("live-btc", target / "btc.json")
+        discover = _engine("live-discover", target / "discover.json", budget_calls=100000)
         try:
             poll = poll_public_tickers(fetch=fetch, now=current)
         except FeedError:
@@ -176,16 +229,24 @@ def advance_live_paper(
             raise
         _ingest_poll(cash, poll["quotes"])
         _ingest_poll(btc, poll["quotes"])
+        _ingest_poll(discover, poll["quotes"])
         last_receipt = parse_time(poll["quotes"][-1]["receipt_time"])
         _maybe_buy_btc(btc, last_receipt)
+        apply_screen(discover, last_receipt, f"live-discover-{iso(last_receipt)}")
         cash.set_clock(poll["polled_at"])
         btc.set_clock(poll["polled_at"])
+        discover.set_clock(poll["polled_at"])
         cash._try_fills()
         btc._try_fills()
+        discover._try_fills()
         cash._mark()
         btc._mark()
+        discover._mark()
         _trim(cash, current)
         _trim(btc, current)
+        _trim(discover, current)
+        _keep_quotes(target, poll["quotes"], current)
+        window = _window(target, discover, current)
         _append_journal(
             target / "journal.jsonl",
             {
@@ -194,6 +255,8 @@ def advance_live_paper(
                 "cash": cash.snapshot()["cash"],
                 "btc_cash": btc.snapshot()["cash"],
                 "btc_positions": btc.snapshot()["positions"],
+                "discover_cash": discover.snapshot()["cash"],
+                "discover_positions": discover.snapshot()["positions"],
             },
         )
         payload = {
@@ -212,6 +275,19 @@ def advance_live_paper(
             "runs": {
                 "live": _finish(cash, poll, "Live Coinbase public feed · cash book", "cash", False),
                 "live_btc": _finish(btc, poll, "Live Coinbase public feed · BTC hold baseline", "btc_hold", False),
+                "live_discover": _finish(
+                    discover,
+                    poll,
+                    "Live Coinbase public feed · discovery screen",
+                    "discover",
+                    False,
+                ),
+            },
+            "discovery": {
+                "screen": SCREEN_ID,
+                "paid_calls": False,
+                "authority_conferred": False,
+                "window": window,
             },
         }
         _write_snapshot(target, payload)
