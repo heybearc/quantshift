@@ -12,13 +12,15 @@ from .clock import iso, parse_time, plus_seconds
 from .discover import SCREEN_ID, apply_screen
 from .engine import Engine
 from .evaluate import score_book
-from .live_feed import MAX_QUOTE_AGE_SECONDS, FeedError, poll_public_tickers
+from .live_feed import MAX_QUOTE_AGE_SECONDS, TICKER_WORKERS, FeedError, poll_public_tickers
 from .models import DecisionRequest, Quote
 from .paper_keys import paper_key_status, refuse_broker_orders
 from .store import FileStore
+from .universe import LIVE_CAP, UNIVERSE_ID, UniverseError, load_or_rank_universe
 
 MIN_POLL_SECONDS = 8
 KEEP_HOURS = 2
+KEEP_QUOTES_PER_SYMBOL = 8
 KEEP_DAYS = 90
 WINDOW_DAYS = 90
 WINDOW_CLOSES = 100
@@ -63,13 +65,33 @@ def _already_quoted(engine: Engine, row: dict[str, Any]) -> bool:
 
 def _trim(engine: Engine, now: datetime) -> None:
     cutoff = now - timedelta(hours=KEEP_HOURS)
-    engine.quotes = [quote for quote in engine.quotes if quote.receipt_time >= cutoff]
+    kept_quotes: list[Quote] = []
+    seen: dict[str, int] = {}
+    for quote in reversed(engine.quotes):
+        if quote.receipt_time < cutoff:
+            continue
+        count = seen.get(quote.symbol, 0)
+        if count >= KEEP_QUOTES_PER_SYMBOL:
+            continue
+        seen[quote.symbol] = count + 1
+        kept_quotes.append(quote)
+    engine.quotes = list(reversed(kept_quotes))
+    kept_stamps = {(quote.symbol, iso(quote.receipt_time), iso(quote.event_time)) for quote in engine.quotes}
     kept_events = []
     for event in engine.events:
         if event["kind"] in {"book_opened", "decision", "fill", "order_expired"}:
             kept_events.append(event)
             continue
         clock = event.get("clock") or event.get("receipt_time") or event.get("event_time")
+        if event["kind"] == "observation":
+            stamp = (
+                event.get("symbol"),
+                event.get("receipt_time"),
+                event.get("event_time"),
+            )
+            if stamp in kept_stamps:
+                kept_events.append(event)
+            continue
         if clock and parse_time(clock) >= cutoff:
             kept_events.append(event)
     engine.events = kept_events
@@ -105,13 +127,24 @@ def _window(root: Path, discover: Engine, now: datetime) -> dict[str, Any]:
     if path.exists():
         payload = json.loads(path.read_text(encoding="utf-8"))
     else:
-        payload = {"started_at": iso(now)}
+        payload = {"started_at": iso(now), "universe": UNIVERSE_ID}
+    if payload.get("universe") not in (None, UNIVERSE_ID):
+        history = root / "window-history.jsonl"
+        with history.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(payload, default=str) + "\n")
+        payload = {"started_at": iso(now), "universe": UNIVERSE_ID}
+    elif not payload.get("universe"):
+        history = root / "window-history.jsonl"
+        with history.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(payload, default=str) + "\n")
+        payload = {"started_at": iso(now), "universe": UNIVERSE_ID}
     started = parse_time(payload["started_at"])
     elapsed = max((now - started).total_seconds() / 86400, 0)
     closes = int(score_book(discover.snapshot())["closes"])
     payload.update(
         {
             "started_at": payload["started_at"],
+            "universe": UNIVERSE_ID,
             "days_elapsed": round(elapsed, 4),
             "days_required": WINDOW_DAYS,
             "closes": closes,
@@ -136,7 +169,7 @@ def _finish(engine: Engine, poll: dict[str, Any], label: str, book: str, stale: 
     snap["live_feed"] = True
     snap["constructed_fixture"] = False
     snap["polled_at"] = poll.get("polled_at")
-    snap["symbols"] = list(SYMBOLS)
+    snap["symbols"] = list(poll.get("symbols") or SYMBOLS)
     snap["book"] = book
     snap["stale"] = stale
     snap["notes"] = poll.get("notes", [])
@@ -222,8 +255,15 @@ def advance_live_paper(
         btc = _engine("live-btc", target / "btc.json")
         discover = _engine("live-discover", target / "discover.json", budget_calls=100000)
         try:
-            poll = poll_public_tickers(fetch=fetch, now=current)
-        except FeedError:
+            universe = load_or_rank_universe(target, fetch=fetch, now=current, cap=LIVE_CAP)
+            poll = poll_public_tickers(
+                symbols=tuple(universe["symbols"]),
+                fetch=fetch,
+                now=current,
+                skip_missing=True,
+                workers=TICKER_WORKERS,
+            )
+        except (FeedError, UniverseError):
             if cached:
                 stale = dict(cached)
                 stale["stale"] = True
@@ -276,7 +316,14 @@ def advance_live_paper(
             "health": "fresh",
             "polled_at": poll["polled_at"],
             "source": poll["source"],
-            "symbols": list(SYMBOLS),
+            "symbols": list(poll["symbols"]),
+            "universe": {
+                "id": universe["id"],
+                "cap": universe["cap"],
+                "count": len(poll["symbols"]),
+                "ranked_at": universe.get("ranked_at"),
+                "skipped": poll.get("skipped") or [],
+            },
             "runs": {
                 "live": _finish(cash, poll, "Live Coinbase public feed · cash book", "cash", False),
                 "live_btc": _finish(btc, poll, "Live Coinbase public feed · BTC hold baseline", "btc_hold", False),

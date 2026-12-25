@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 test('labs opens on live Coinbase public paper feed', async ({ page }) => {
   await page.goto('/labs');
   await expect(page.getByTestId('run-source')).toContainText('Live Coinbase public feed');
+  await expect(page.getByTestId('run-source')).toContainText('USD pairs');
   await expect(page.getByTestId('run-source')).toContainText('No broker');
   await expect(page.getByLabel('Run')).toHaveValue('live');
   await expect(page.getByText('BTC-USD').first()).toBeVisible();

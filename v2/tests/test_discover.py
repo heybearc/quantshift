@@ -159,6 +159,24 @@ def _ticker(symbol: str, bid: str, ask: str, when: datetime) -> dict[str, str]:
 
 def _fetch_factory(books: dict[str, dict[str, str]]):
     def fetch(url: str):
+        if "/market/products" in url:
+            rows = []
+            for index, symbol in enumerate(books):
+                base, quote = symbol.split("-")
+                rows.append(
+                    {
+                        "product_id": symbol,
+                        "base_currency_id": base,
+                        "quote_currency_id": quote,
+                        "status": "online",
+                        "is_disabled": False,
+                        "trading_disabled": False,
+                        "view_only": False,
+                        "approximate_quote_24h_volume": str(1000000 - index),
+                        "price": books[symbol]["bid"],
+                    }
+                )
+            return {"products": rows, "pagination": {"has_next": False}}
         symbol = url.split("/products/")[1].split("/")[0]
         return books[symbol]
 

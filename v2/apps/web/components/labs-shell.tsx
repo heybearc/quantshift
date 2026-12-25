@@ -16,10 +16,11 @@ export function LabsShell({
 }) {
   const { run, runKey, setRunKey, cursor, maxSeq, playing, ledger } = useLabsSession();
   const symbol = ledger?.positions[0]?.symbol || ledger?.lastObservation?.symbol || run?.symbols?.[0] || "—";
+  const pairCount = run?.symbols?.length || 0;
   const sourceLabel = run?.live_feed
-    ? `Live Coinbase public feed · polled ${run.polled_at || "waiting"} · read-only${run.stale ? " · stale" : ""}`
+    ? `Live Coinbase public feed · ${pairCount} USD pairs · polled ${run.polled_at || "waiting"} · read-only${run.stale ? " · stale" : ""}`
     : run?.recorded
-      ? `Recorded Coinbase public tape · captured ${run.captured_at || "unknown"} · offline replay`
+      ? `Recorded Coinbase public tape · ${pairCount} USD pairs · captured ${run.captured_at || "unknown"} · offline replay`
       : "Constructed fixture · not a market recording";
 
   return (
