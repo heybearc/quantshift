@@ -35,3 +35,9 @@
 - Operations pages at `/ops`, `/ops/security`, `/ops/restore`, `/ops/reliability`, `/ops/rollout`, and `/ops/retirement` read the exported fixture.
 - Local Playwright 38/38 on port 3013. Chrome showed Operations simulation-only, live path false, restore cash 9497.00, CT209/CT210 targets, Labs Reset to $10000.00, and Command still simulation-only.
 - Deployed `f945850` to STANDBY GREEN CT210. Labs Playwright 38/38 against https://green.quantshift.io. Chrome showed STANDBY Operations. LIVE stayed BLUE CT209.
+
+## 2026-12-25
+
+- Discovery paper book: deterministic mid-move screen on live and recorded Coinbase public quotes. Fail closed on stale quotes. 90-day raw quote retention. Forward window 90 days and 100 closes. Ranking cannot promote.
+- Offline pytest: 104 passed.
+- Deployed `72868e5` to STANDBY BLUE CT209. qa-01 Labs 60/60 against https://blue.quantshift.io. LIVE stayed GREEN CT210 v2.5.0.

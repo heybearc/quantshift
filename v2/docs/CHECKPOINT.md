@@ -4,7 +4,7 @@
 **Branch:** `main`  
 **Worktree:** `/Users/cory/Projects/quantshift`  
 **Mode:** simulation only  
-**LIVE / STANDBY:** LIVE GREEN CT210 is v2.5.0 `fe9e4e4`. STANDBY BLUE CT209 is the same release.
+**LIVE / STANDBY:** LIVE GREEN CT210 is v2.5.0 `fe9e4e4`. STANDBY BLUE CT209 is `72868e5` with the discovery paper book.
 
 | ID | Status | Evidence |
 |---|---|---|
@@ -15,6 +15,7 @@
 | QS-03B | Done | Combined Terminal, Journal/Ledger, and Observation. Event 5 ledger: cash $9,497 + holdings $500 = equity $9,997, net −$3. Pytest 85. qa-01 Labs 46/46. Shipped in v2.2.0. |
 | QS-03C | Done | Event-linked roles, one-shot motion, speed, keyboard, reduced motion, Engine Performance. Shipped in v2.5.0. qa-01 Labs 58/58. |
 | QS-04 | Done | Research loop, T09–T12 and T15 |
+| QS-04B | Discovery on STANDBY | Live and recorded discovery screens. Pytest 104. qa-01 Labs 60/60. Not shipped. |
 | QS-05 | Done | Six equal-start books, Moonshot T16, scripted Arena |
 | QS-06 | Done | Registry, candidate 184 T17, approval binding T18, suspend/rollback T19 |
 | QS-07 | Done | Mandate, arbitration T20, dispatch T21, isolation T22, briefing and request 472 T23. Shipped in v2.1.0. |
@@ -32,4 +33,4 @@
 
 ## Next
 
-v2.5.0 is LIVE. Stay simulation-only. QS-09 stays out of scope. Do not start live capital.
+Discovery is on STANDBY. LIVE stays v2.5.0 until `/ship`. Stay simulation-only. QS-09 stays out of scope. Do not start live capital.

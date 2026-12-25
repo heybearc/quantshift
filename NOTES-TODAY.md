@@ -6,7 +6,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 ## Today
 
 ### Focus
-- v2.5.0 is LIVE with QS-03C Labs roles, replay controls, and engine timings. Stay simulation-only. QS-09 stays out of scope.
+- Discovery paper book is on STANDBY BLUE. LIVE remains v2.5.0. Stay simulation-only. QS-09 stays out of scope.
 
 ### Discoveries / Notes
 - 2026-12-25: `/ship` and `/sync` released v2.5.0. qa-01 Labs gate 58/58 plus 6 generated tests. LIVE GREEN CT210 `fe9e4e4`. Apex `/api/version` is 2.5.0 simulation.
@@ -24,6 +24,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - 2026-12-25: QS-03C deployed to STANDBY GREEN CT210 `d308bdb`. Pytest 96. STANDBY Playwright 11/11. GREEN 2,000-run baseline median 0.218 ms, p95 0.395 ms.
 - 2026-12-25: QS-03C shipped in v2.5.0 after `/ship` and `/sync`.
 - 2026-12-25: `/checkpoint` recorded LIVE GREEN CT210 `fe9e4e4` and STANDBY BLUE CT209 on v2.5.0.
+- 2026-12-25: Discovery paper book is on STANDBY BLUE CT209 `72868e5`. Pytest 104. qa-01 Labs 60/60. LIVE remains GREEN CT210 v2.5.0. The recorded tape stayed in cash because no name beat fees and spread.
 
 ### Decisions to Promote
 - Promoted: D-QS-051. R3 planning only; QS-03C and QS-04B stay unauthorized.
@@ -34,6 +35,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - Promoted: D-QS-056. QS-03C customer experience is on STANDBY.
 - Promoted: D-QS-057. v2.4.0 Labs opens on a live Coinbase public paper feed.
 - Promoted: D-QS-058. v2.5.0 ships QS-03C Labs roles, replay controls, and engine timings.
+- D-QS-059. STANDBY Labs screens live Coinbase quotes in a discovery paper book.
 
 ### Blockers / Risks
 - v2.5.0 is LIVE on GREEN CT210. BLUE CT209 is synced STANDBY.
@@ -47,6 +49,6 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 
 ### Links / Commands
 - LIVE: `https://quantshift.io/labs` (GREEN CT210, v2.5.0 `fe9e4e4`)
-- STANDBY: `https://blue.quantshift.io/labs` (BLUE CT209, v2.5.0)
+- STANDBY: `https://blue.quantshift.io/labs?run=live_discover` (BLUE CT209, `72868e5`)
 - Release: `https://github.com/heybearc/quantshift/releases/tag/v2.5.0`
 - Private motion prototype: `/Users/cory/Documents/ChatGPT/Chief Architect/QuantShift-Motion.html`
