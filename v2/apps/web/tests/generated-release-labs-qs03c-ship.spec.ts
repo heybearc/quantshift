@@ -8,9 +8,14 @@ test('QS-03C role buttons seek the constructed coinbase ledger', async ({ page }
   await expect(page.getByTestId('replay-event')).toHaveText('event 9/10');
   await expect(page.getByRole('button', { name: /Market scanner/ })).toHaveAttribute('aria-pressed', 'true');
 
+  await page.goto('/labs?run=coinbase&cursor=10');
   await page.getByRole('button', { name: /Portfolio manager/ }).click();
   await expect(page.getByTestId('replay-event')).toHaveText('event 8/10');
 
+  await page.getByRole('button', { name: /Journal/ }).click();
+  await expect(page.getByTestId('replay-event')).toHaveText('event 5/10');
+
+  await page.goto('/labs?run=coinbase&cursor=10');
   await page.getByRole('button', { name: /Journal/ }).click();
   await expect(page.getByTestId('replay-event')).toHaveText('event 10/10');
   await expect(page.getByTestId('ledger-equity')).toBeVisible();
