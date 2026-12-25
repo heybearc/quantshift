@@ -23,7 +23,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - 2026-12-25: v1 paper CDP key installed on CT209 and CT210 as a host secret. Labs still uses the public feed. Broker remains false. Key not committed.
 - 2026-12-25: QS-03C deployed to STANDBY GREEN CT210 `d308bdb`. Pytest 96. STANDBY Playwright 11/11. GREEN 2,000-run baseline median 0.218 ms, p95 0.395 ms.
 - 2026-12-25: QS-03C shipped in v2.5.0 after `/ship` and `/sync`.
-- 2026-12-25: `/checkpoint` recorded LIVE GREEN CT210 `fe9e4e4` and STANDBY BLUE CT209 `3108a15`. Both report v2.5.0.
+- 2026-12-25: `/checkpoint` recorded LIVE GREEN CT210 `fe9e4e4` and STANDBY BLUE CT209 on v2.5.0.
 
 ### Decisions to Promote
 - Promoted: D-QS-051. R3 planning only; QS-03C and QS-04B stay unauthorized.
@@ -47,6 +47,6 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 
 ### Links / Commands
 - LIVE: `https://quantshift.io/labs` (GREEN CT210, v2.5.0 `fe9e4e4`)
-- STANDBY: `https://blue.quantshift.io/labs` (BLUE CT209, v2.5.0 `3108a15`)
+- STANDBY: `https://blue.quantshift.io/labs` (BLUE CT209, v2.5.0)
 - Release: `https://github.com/heybearc/quantshift/releases/tag/v2.5.0`
 - Private motion prototype: `/Users/cory/Documents/ChatGPT/Chief Architect/QuantShift-Motion.html`
