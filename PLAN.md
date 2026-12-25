@@ -150,7 +150,7 @@ Full text: `v2/docs/handoff/05-ACCEPTANCE.md`. Fixtures: `v2/docs/handoff/04-EXA
 ## Known Issues
 
 - TypeScript stays on 6.0.3 because `eslint-config-next` 16.5.3 peers `typescript <6.1.0`.
-- v2.5.0 is LIVE on GREEN CT210 `fe9e4e4`. STANDBY is BLUE CT209 on the same release.
+- v2.5.0 is LIVE on GREEN CT210 `fe9e4e4`. STANDBY is BLUE CT209 on v2.5.0 `3108a15`.
 - Live paper books advance on Labs or `/api/labs/live` requests. They pause if nothing is polling.
 - Recorded Coinbase tape remains available as offline replay.
 - v1 containers are powered off, not deleted.
