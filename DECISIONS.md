@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-058: v2.5.0 ships QS-03C Labs roles, replay controls, and engine timings
+- **Decision:** `/ship` and `/sync` released v2.5.0. Labs role buttons seek the latest recorded event for that role at the current cursor. Replay has speed, keyboard seek, and reduced motion. Engine Performance shows labeled 2,000-run container timings. LIVE is GREEN CT210. Live capital stays 0.00. QS-09 stays out of scope.
+- **Why:** The QS-03C Labs gate passed on STANDBY and Cory asked to `/ship` and `/sync`.
+- **When:** 2026-12-25
+- **Do not:** Treat engine timings as a trading result. Do not start live capital. Do not copy `QuantShift-Motion.html` into the repo.
+
 ## D-QS-057: v2.4.0 Labs opens on a live Coinbase public paper feed
 - **Decision:** `/ship` and `/sync` released v2.4.0. Labs defaults to a live Coinbase Exchange public ticker feed for 8 USD pairs, including BTC-USD. Cash and BTC hold paper books stay simulation only. Recorded tape and constructed TEST-USD fixtures stay available and labeled. LIVE is BLUE CT209. Live capital stays 0.00. QS-09 stays out of scope.
 - **Why:** The live public feed passed the qa-01 Labs gate on STANDBY and Cory asked to ship it.

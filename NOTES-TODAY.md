@@ -6,9 +6,10 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 ## Today
 
 ### Focus
-- v2.4.0 is LIVE with the live Coinbase public paper feed. QS-03C is on STANDBY awaiting visual sign-off. Stay simulation-only. QS-09 stays out of scope.
+- v2.5.0 is LIVE with QS-03C Labs roles, replay controls, and engine timings. Stay simulation-only. QS-09 stays out of scope.
 
 ### Discoveries / Notes
+- 2026-12-25: `/ship` and `/sync` released v2.5.0. qa-01 Labs gate 58/58 plus 6 generated tests. LIVE GREEN CT210 `fe9e4e4`. Apex `/api/version` is 2.5.0 simulation.
 - 2026-12-25: R3 read-only gap assessment delivered. LIVE BLUE CT209 and STANDBY GREEN CT210 remain v2.2.0 `5b8535d`. Local `main` is `2c5b463`.
 - 2026-12-25: `QuantShift-Motion.html` inspected in place. Coinbase replay and Six-role demo confirmed. Distinctive interaction is role-click seek plus gold spark to stage. Prototype not copied.
 - 2026-12-25: v2.2.0 Labs still uses continuous atom spin, static role labels, 350 ms replay, and no Engine Performance panel. Replay and demo bundle are not autonomous execution.
@@ -31,9 +32,10 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - Promoted: D-QS-055. v1 paper Coinbase CDP key is a container secret.
 - Promoted: D-QS-056. QS-03C customer experience is on STANDBY.
 - Promoted: D-QS-057. v2.4.0 Labs opens on a live Coinbase public paper feed.
+- Promoted: D-QS-058. v2.5.0 ships QS-03C Labs roles, replay controls, and engine timings.
 
 ### Blockers / Risks
-- QS-03C is on STANDBY only. LIVE stays v2.4.0 until visual sign-off and `/ship`.
+- v2.5.0 is LIVE on GREEN CT210. BLUE CT209 is synced STANDBY.
 - Live paper books pause if Labs and `/api/labs/live` are idle.
 - Do not start paid Arena until keys and a spend cap exist.
 - Do not start live capital.
@@ -43,7 +45,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - Do not run the Level B archive script; it archives the whole GitHub repo.
 
 ### Links / Commands
-- LIVE: `https://quantshift.io/labs` (BLUE CT209, v2.4.0 `8d4c398`)
-- STANDBY: `https://green.quantshift.io/labs` (GREEN CT210, QS-03C `d308bdb`)
-- Release: `https://github.com/heybearc/quantshift/releases/tag/v2.4.0`
+- LIVE: `https://quantshift.io/labs` (GREEN CT210, v2.5.0 `fe9e4e4`)
+- STANDBY: `https://blue.quantshift.io/labs` (BLUE CT209, v2.5.0 `fe9e4e4`)
+- Release: `https://github.com/heybearc/quantshift/releases/tag/v2.5.0`
 - Private motion prototype: `/Users/cory/Documents/ChatGPT/Chief Architect/QuantShift-Motion.html`

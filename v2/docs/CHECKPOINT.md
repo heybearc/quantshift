@@ -4,7 +4,7 @@
 **Branch:** `main`  
 **Worktree:** `/Users/cory/Projects/quantshift`  
 **Mode:** simulation only  
-**LIVE / STANDBY:** LIVE BLUE CT209 is v2.4.0 `8d4c398`. STANDBY GREEN CT210 is QS-03C `d308bdb`.
+**LIVE / STANDBY:** LIVE GREEN CT210 is v2.5.0 `fe9e4e4`. STANDBY BLUE CT209 is the same release.
 
 | ID | Status | Evidence |
 |---|---|---|
@@ -13,7 +13,7 @@
 | QS-02 | Done | Journal, replay, independent score |
 | QS-03 | Smoke done | Labs terminal. Visual acceptance reopened as QS-03B. |
 | QS-03B | Done | Combined Terminal, Journal/Ledger, and Observation. Event 5 ledger: cash $9,497 + holdings $500 = equity $9,997, net −$3. Pytest 85. qa-01 Labs 46/46. Shipped in v2.2.0. |
-| QS-03C | STANDBY | Event-linked roles, one-shot motion, speed, keyboard, reduced motion, Engine Performance. GREEN `d308bdb`. Pytest 96. Playwright 11/11. Visual sign-off pending. |
+| QS-03C | Done | Event-linked roles, one-shot motion, speed, keyboard, reduced motion, Engine Performance. Shipped in v2.5.0. qa-01 Labs 58/58. |
 | QS-04 | Done | Research loop, T09–T12 and T15 |
 | QS-05 | Done | Six equal-start books, Moonshot T16, scripted Arena |
 | QS-06 | Done | Registry, candidate 184 T17, approval binding T18, suspend/rollback T19 |
@@ -32,4 +32,4 @@
 
 ## Next
 
-v2.4.0 is LIVE. QS-03C waits on STANDBY visual sign-off. Stay simulation-only. QS-09 stays out of scope. Do not start live capital.
+v2.5.0 is LIVE. Stay simulation-only. QS-09 stays out of scope. Do not start live capital.
