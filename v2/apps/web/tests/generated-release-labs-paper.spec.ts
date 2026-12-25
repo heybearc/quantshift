@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
-test('labs opens on recorded Coinbase paper tape, not TEST-USD', async ({ page }) => {
-  await page.goto('/labs');
+test('recorded Coinbase paper tape stays labeled and off TEST-USD', async ({ page }) => {
+  await page.goto('/labs?run=paper');
   await expect(page.getByTestId('run-source')).toContainText('Recorded Coinbase public tape');
   await expect(page.getByTestId('run-source')).toContainText('No broker');
   await expect(page.getByLabel('Run')).toHaveValue('paper');

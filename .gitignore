@@ -37,6 +37,9 @@ Thumbs.db
 logs/
 *.log
 
+# Live paper journals stay on the host
+v2/data/live/
+
 # Ignore generated test artifacts
 /test-results/
 /playwright-report/

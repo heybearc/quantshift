@@ -50,6 +50,8 @@ export type LabRun = {
   live_feed?: boolean;
   constructed_fixture?: boolean;
   captured_at?: string;
+  polled_at?: string;
+  stale?: boolean;
   symbols?: string[];
   notes?: string[];
 };

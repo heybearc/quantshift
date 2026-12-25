@@ -5,11 +5,14 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ledgerAt, LedgerSnapshot } from "@/lib/ledger";
 import { DemoBundle, LabRun } from "@/lib/types";
 
-export const DEFAULT_RUN = "paper";
+export const DEFAULT_RUN = "live";
+export const LIVE_RUNS = new Set(["live", "live_btc"]);
 
 export const LABS_RUNS = [
-  ["paper", "Coinbase paper · cash"],
-  ["paper_btc", "Coinbase paper · BTC hold"],
+  ["live", "Coinbase live · cash"],
+  ["live_btc", "Coinbase live · BTC hold"],
+  ["paper", "Coinbase recorded · cash"],
+  ["paper_btc", "Coinbase recorded · BTC hold"],
   ["coinbase", "Constructed TEST-USD fixture"],
   ["kraken", "Constructed Kraken fixture"],
   ["delayed", "Constructed delayed quote"],
@@ -47,25 +50,47 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
 
+  type LivePayload = { runs?: Record<string, LabRun>; error?: string };
+
+  const mergeLive = useCallback((data: DemoBundle, live: LivePayload) => {
+    if (!live.runs) return data;
+    return { ...data, runs: { ...data.runs, ...live.runs } };
+  }, []);
+
   useEffect(() => {
-    fetch("/demo/bundle.json")
-      .then((response) => {
+    Promise.all([
+      fetch("/demo/bundle.json").then((response) => {
         if (!response.ok) throw new Error("fixture unavailable");
-        return response.json();
-      })
-      .then((data: DemoBundle) => {
+        return response.json() as Promise<DemoBundle>;
+      }),
+      fetch("/api/labs/live")
+        .then(async (response) => {
+          const payload = await response.json();
+          if (!response.ok) {
+            return { error: payload.error || "live feed unavailable" };
+          }
+          return payload as LivePayload;
+        })
+        .catch(() => ({ error: "live feed unavailable" })),
+    ])
+      .then(([data, live]) => {
+        const merged = mergeLive(data, live);
         const requestedRun = searchParams.get("run") || DEFAULT_RUN;
-        const nextRunKey = data.runs[requestedRun] ? requestedRun : DEFAULT_RUN;
-        const run = data.runs[nextRunKey];
+        const nextRunKey = merged.runs[requestedRun] ? requestedRun : LIVE_RUNS.has(requestedRun) ? requestedRun : DEFAULT_RUN;
+        if (LIVE_RUNS.has(nextRunKey) && !merged.runs[nextRunKey]) {
+          throw new Error(live.error || "Coinbase public feed unavailable");
+        }
+        const run = merged.runs[nextRunKey] || merged.runs[DEFAULT_RUN] || merged.runs.paper;
+        const resolvedKey = merged.runs[nextRunKey] ? nextRunKey : run === merged.runs.paper ? "paper" : DEFAULT_RUN;
         const max = run?.events.at(-1)?.sequence ?? 0;
         const requestedCursor = searchParams.get("cursor");
-        setBundle(data);
-        setRunKeyState(nextRunKey);
+        setBundle(merged);
+        setRunKeyState(resolvedKey);
         setCursorState(requestedCursor === null ? max : Math.min(Math.max(Number(requestedCursor) || 0, 0), max));
         setReady(true);
       })
       .catch((err: Error) => setError(err.message));
-  }, []);
+  }, [mergeLive]);
 
   useEffect(() => {
     if (!bundle) return;
@@ -76,7 +101,11 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
     const requestedCursor = searchParams.get("cursor");
     setRunKeyState(nextRunKey);
     if (requestedCursor === null) {
-      setCursorState((current) => (current === 0 ? max : Math.min(current, max)));
+      if (LIVE_RUNS.has(nextRunKey)) {
+        setCursorState(max);
+      } else {
+        setCursorState((current) => (current === 0 ? max : Math.min(current, max)));
+      }
     } else {
       setCursorState(Math.min(Math.max(Number(requestedCursor) || 0, 0), max));
     }
@@ -134,6 +163,27 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
     setCursorState(0);
     syncUrl(runKey, 0);
   };
+
+  useEffect(() => {
+    if (!ready || !LIVE_RUNS.has(runKey)) return;
+    const timer = window.setInterval(() => {
+      fetch("/api/labs/live")
+        .then(async (response) => {
+          const payload = await response.json();
+          if (!response.ok || !payload.runs) return;
+          setBundle((current) => {
+            if (!current) return current;
+            const previousMax = current.runs[runKey]?.events.at(-1)?.sequence ?? 0;
+            const next = { ...current, runs: { ...current.runs, ...payload.runs } };
+            const nextMax = next.runs[runKey]?.events.at(-1)?.sequence ?? 0;
+            setCursorState((cursor) => (cursor >= previousMax ? nextMax : Math.min(cursor, nextMax)));
+            return next;
+          });
+        })
+        .catch(() => undefined);
+    }, 10000);
+    return () => window.clearInterval(timer);
+  }, [ready, runKey]);
 
   const hrefFor = (path: string) => `${path}?run=${encodeURIComponent(runKey)}&cursor=${cursor}`;
 
