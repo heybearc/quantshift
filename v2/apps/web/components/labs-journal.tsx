@@ -3,7 +3,7 @@
 import { LabsReplayBar } from "./labs-replay-bar";
 import { LabsShell } from "./labs-shell";
 import { useLabsSession } from "./labs-session";
-import { formatSignedUsd, formatUsd, reconcileLabel } from "@/lib/ledger";
+import { formatPrice, formatSignedUsd, formatUsd, reconcileLabel } from "@/lib/ledger";
 
 export function LabsJournal() {
   const { ledger } = useLabsSession();
@@ -59,8 +59,8 @@ export function LabsJournal() {
           {position ? (
             <dl className="space-y-2 text-sm">
               <Row label="Quantity" value={position.quantity} />
-              <Row label="Fill price" value={formatUsd(position.entry)} />
-              <Row label="Mark" value={formatUsd(position.mark)} />
+              <Row label="Fill price" value={formatPrice(position.entry)} />
+              <Row label="Mark" value={formatPrice(position.mark)} />
               <Row label="Position value" value={formatUsd(position.value)} />
               <Row label="Fees (total)" value={formatUsd(ledger.fees)} />
               <Row label="Mark status" value={position.markStatus} />

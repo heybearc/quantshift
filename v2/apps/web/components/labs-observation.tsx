@@ -4,7 +4,7 @@ import { LabsAtom } from "./labs-atom";
 import { LabsReplayBar } from "./labs-replay-bar";
 import { LabsShell } from "./labs-shell";
 import { useLabsSession } from "./labs-session";
-import { formatSignedUsd, formatUsd } from "@/lib/ledger";
+import { formatPrice, formatSignedUsd, formatUsd } from "@/lib/ledger";
 
 function currentEventLabel(kind: string | undefined, event: { side?: string; quantity?: string; symbol?: string; price?: string; action?: string; outcome?: string; bid?: string | null } | null) {
   if (!event || !kind) return "No event at this cursor";
@@ -50,7 +50,7 @@ export function LabsObservation() {
         <div>
           <p className="text-xs uppercase tracking-[0.14em] text-mute">Position</p>
           <p className="mt-1 font-mono text-xl">
-            {position ? `${position.quantity} × ${formatUsd(position.mark)} = ${formatUsd(position.value)}` : "Flat"}
+            {position ? `${position.quantity} × ${formatPrice(position.mark)} = ${formatUsd(position.value)}` : "Flat"}
           </p>
         </div>
         <div>

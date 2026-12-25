@@ -231,6 +231,24 @@ def _ingest_poll(engine: Engine, quotes: list[dict[str, Any]]) -> None:
         engine.ingest(_quote_from_row(row))
 
 
+def _corrupt_discover(engine: Engine) -> bool:
+    return any(position.qty > 0 and position.entry <= 0 for position in engine.state.positions.values())
+
+
+def _archive_discover(root: Path, now: datetime) -> None:
+    stamp = iso(now).replace(":", "")
+    source = root / "discover.json"
+    if source.exists():
+        source.replace(root / f"discover-corrupt-{stamp}.json")
+    window = root / "window.json"
+    if window.exists():
+        payload = json.loads(window.read_text(encoding="utf-8"))
+        history = root / "window-history.jsonl"
+        with history.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(payload, default=str) + "\n")
+        window.unlink()
+
+
 def _load_cached(root: Path) -> dict[str, Any] | None:
     path = root / "snapshot.json"
     if not path.exists():
@@ -278,6 +296,9 @@ def advance_live_paper(
         cash = _engine("live-cash", target / "cash.json")
         btc = _engine("live-btc", target / "btc.json")
         discover = _engine("live-discover", target / "discover.json", budget_calls=100000)
+        if _corrupt_discover(discover):
+            _archive_discover(target, current)
+            discover = _engine("live-discover", target / "discover.json", budget_calls=100000)
         try:
             universe = load_or_rank_universe(target, fetch=fetch, now=current, cap=LIVE_CAP)
             poll = poll_public_tickers(
@@ -300,6 +321,8 @@ def advance_live_paper(
         _ingest_poll(btc, poll["quotes"])
         _ingest_poll(discover, poll["quotes"])
         last_receipt = parse_time(poll["quotes"][-1]["receipt_time"])
+        discover.set_clock(poll["polled_at"])
+        discover._try_fills()
         _maybe_buy_btc(btc, last_receipt)
         apply_screen(discover, last_receipt, f"live-discover-{iso(last_receipt)}")
         cash.set_clock(poll["polled_at"])

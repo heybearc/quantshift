@@ -64,6 +64,14 @@ def _symbols(engine: Engine) -> list[str]:
 
 
 def screen(engine: Engine, as_of: datetime) -> dict[str, Any]:
+    pending_buy = next((order for order in engine.pending if order.get("action") == "buy"), None)
+    if pending_buy is not None:
+        return {
+            "action": "hold",
+            "symbol": pending_buy["symbol"],
+            "quantity": None,
+            "reason": "pending buy; wait for the fill",
+        }
     held = next(iter(engine.state.positions.values()), None)
     if held is not None:
         fresh = _fresh(engine, held.symbol, as_of)

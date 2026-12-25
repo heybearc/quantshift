@@ -7,7 +7,7 @@ import { LabsReplayBar } from "./labs-replay-bar";
 import { LabsShell } from "./labs-shell";
 import { useLabsSession } from "./labs-session";
 import { eventsThrough, fillsThrough, lastDecision } from "@/lib/replay";
-import { formatSignedUsd, formatUsd } from "@/lib/ledger";
+import { formatPrice, formatSignedUsd, formatUsd } from "@/lib/ledger";
 import { LABS_ROLES, latestSequenceForRole, roleForEvent, roleStatus } from "@/lib/roles";
 
 function stageFor(kind: string | undefined): "Scan" | "Decide" | "Record" | null {
@@ -80,7 +80,7 @@ export function LabsTerminal() {
               <Metric
                 href={hrefFor("/labs/journal")}
                 label="Open position"
-                value={position ? `${position.quantity} × ${formatUsd(position.mark)} = ${formatUsd(position.value)}` : "Flat"}
+                value={position ? `${position.quantity} × ${formatPrice(position.mark)} = ${formatUsd(position.value)}` : "Flat"}
                 testId="ledger-position"
               />
               <Metric href={hrefFor("/labs/journal")} label="Fees" value={formatUsd(ledger.fees)} testId="ledger-fees" />

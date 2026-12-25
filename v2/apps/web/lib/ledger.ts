@@ -67,7 +67,11 @@ function fromCents(value: Cents): string {
 }
 
 function mulQty(price: string, quantity: string): Cents {
-  return Math.round(toCents(price) * Number(quantity));
+  return Math.round(Number(price) * Number(quantity) * 100);
+}
+
+function priceValue(price: string, quantity: number): number {
+  return Number(price) * quantity;
 }
 
 function clockOf(event: LabEvent | null | undefined): string {
@@ -93,7 +97,7 @@ export function ledgerAt(run: LabRun, cursor: number): LedgerSnapshot {
   let cash = toCents(OPENING_CASH);
   let fees = 0;
   let realized = 0;
-  const positions = new Map<string, { quantity: number; entry: Cents; lastFill: string }>();
+  const positions = new Map<string, { quantity: number; entry: string; lastFill: string }>();
   const quotes = new Map<string, { bid: string | null; stale: boolean; missing: boolean }>();
   const rows: LedgerRow[] = [];
   const curve: LedgerSnapshot["curve"] = [];
@@ -139,18 +143,19 @@ export function ledgerAt(run: LabRun, cursor: number): LedgerSnapshot {
       fees += fee;
       const existing = positions.get(event.symbol) || {
         quantity: 0,
-        entry: 0,
+        entry: "0",
         lastFill: event.price,
       };
       if (event.side === "sell") {
         const closed = Math.min(existing.quantity, qty);
-        realized += mulQty(event.price, String(closed)) - existing.entry * closed - fee;
+        realized += mulQty(event.price, String(closed)) - Math.round(priceValue(existing.entry, closed) * 100) - fee;
         existing.quantity -= qty;
         if (existing.quantity <= 0) positions.delete(event.symbol);
         else positions.set(event.symbol, existing);
       } else {
         const nextQty = existing.quantity + qty;
-        existing.entry = nextQty === 0 ? 0 : Math.round((existing.entry * existing.quantity + toCents(event.price) * qty) / nextQty);
+        const nextEntry = nextQty === 0 ? 0 : (priceValue(existing.entry, existing.quantity) + priceValue(event.price, qty)) / nextQty;
+        existing.entry = String(nextEntry);
         existing.quantity = nextQty;
         existing.lastFill = event.price;
         realized -= fee;
@@ -186,13 +191,13 @@ export function ledgerAt(run: LabRun, cursor: number): LedgerSnapshot {
     const markedPosition = markFor(symbol, position.lastFill);
     const mark = markedPosition.mark;
     const value = mark ? mulQty(mark, String(position.quantity)) : null;
-    const positionUnrealized = value === null ? null : value - position.entry * position.quantity;
+    const positionUnrealized = value === null ? null : value - Math.round(priceValue(position.entry, position.quantity) * 100);
     if (positionUnrealized === null) unrealized = null;
     else if (unrealized !== null) unrealized += positionUnrealized;
     openPositions.push({
       symbol,
       quantity: String(position.quantity),
-      entry: fromCents(position.entry),
+      entry: position.entry,
       mark,
       markStatus: markedPosition.status,
       value: value === null ? null : fromCents(value),
@@ -232,6 +237,14 @@ export function ledgerAt(run: LabRun, cursor: number): LedgerSnapshot {
     health: marked.status === "unavailable" ? "unknown" : "fixture",
     warnings,
   };
+}
+
+export function formatPrice(value: string | null | undefined): string {
+  if (value === null || value === undefined || value === "") return "unavailable";
+  const amount = Number(value);
+  if (!Number.isFinite(amount)) return String(value);
+  if (Math.abs(amount) >= 1) return formatUsd(Number(amount).toFixed(2));
+  return `$${value}`;
 }
 
 export function formatUsd(value: string | null | undefined): string {

@@ -432,7 +432,7 @@ class Engine:
             position = self.state.positions.get(order["symbol"])
             if position:
                 total_qty = position.qty + qty
-                position.entry = money(((position.entry * position.qty) + notional) / total_qty)
+                position.entry = ((position.entry * position.qty) + (qty * price)) / total_qty
                 position.qty = total_qty
             else:
                 self.state.positions[order["symbol"]] = Position(

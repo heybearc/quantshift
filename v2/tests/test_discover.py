@@ -6,7 +6,7 @@ from qs_v2.clock import iso, plus_seconds
 from qs_v2.discover import apply_screen, run_discover
 from qs_v2.engine import Engine
 from qs_v2.live_paper import advance_live_paper
-from qs_v2.models import Quote
+from qs_v2.models import DecisionRequest, Quote
 from qs_v2.ops import live_path_proof
 from qs_v2.paper import run_paper_discover
 from qs_v2.store import MemoryStore
@@ -118,6 +118,75 @@ def test_screen_fails_closed_on_stale_quote():
     assert engine.snapshot()["positions"] == []
 
 
+def test_screen_does_not_buy_again_while_an_order_is_pending():
+    engine = _engine()
+    _ingest_flat(engine, NOW)
+    later = NOW + timedelta(seconds=12)
+    engine.set_clock(later)
+    for symbol in SYMBOLS:
+        if symbol == "BTC-USD":
+            engine.ingest(_quote(symbol, later, "50000.00", "50010.00"))
+        elif symbol == "ETH-USD":
+            engine.ingest(_quote(symbol, later, "220.00", "220.20"))
+        else:
+            engine.ingest(_quote(symbol, later, "200.00", "200.20"))
+    first = apply_screen(engine, later, "discover-pending-1")
+    assert first["action"] == "buy"
+    assert engine.pending
+    second = apply_screen(engine, later, "discover-pending-2")
+    buys = [event for event in engine.events if event["kind"] == "decision" and event["action"] == "buy"]
+    assert second["action"] == "hold"
+    assert "pending" in second["reason"]
+    assert len(buys) == 1
+    assert engine.snapshot()["positions"] == []
+
+
+def test_subcent_fill_keeps_entry_precision_and_can_sell():
+    engine = _engine()
+    engine.set_clock(NOW)
+    engine.ingest(_quote("NOICE-USD", NOW, "0.00000980", "0.00000990"))
+    later = NOW + timedelta(seconds=12)
+    engine.set_clock(later)
+    engine.ingest(_quote("NOICE-USD", later, "0.00001040", "0.00001050"))
+    decision = apply_screen(engine, later, "discover-subcent-buy")
+    assert decision["action"] == "buy"
+    fill_at = later + timedelta(seconds=12)
+    engine.set_clock(fill_at)
+    engine.ingest(_quote("NOICE-USD", fill_at, "0.00001040", "0.00001050"))
+    position = engine.snapshot()["positions"][0]
+    assert position["symbol"] == "NOICE-USD"
+    assert Decimal(position["entry"]) == Decimal("0.00001050")
+    held_qty = Decimal(position["qty"])
+    engine.submit(
+        DecisionRequest(
+            decision_id="discover-subcent-add",
+            symbol="NOICE-USD",
+            action="buy",
+            quantity=held_qty,
+            decided_at=fill_at,
+            completed_at=fill_at + timedelta(seconds=1),
+            reason="second paper lot",
+            snapshot_id="snap-discover",
+            model="screen",
+        )
+    )
+    add_at = fill_at + timedelta(seconds=12)
+    engine.set_clock(add_at)
+    engine.ingest(_quote("NOICE-USD", add_at, "0.00001040", "0.00001050"))
+    added = engine.snapshot()["positions"][0]
+    assert Decimal(added["qty"]) == held_qty * 2
+    assert Decimal(added["entry"]) == Decimal("0.00001050")
+    down = fill_at + timedelta(seconds=12)
+    engine.set_clock(down)
+    engine.ingest(_quote("NOICE-USD", down, "0.00000900", "0.00000910"))
+    sell = apply_screen(engine, down, "discover-subcent-sell")
+    assert sell["action"] == "sell"
+    sold = down + timedelta(seconds=12)
+    engine.set_clock(sold)
+    engine.ingest(_quote("NOICE-USD", sold, "0.00000890", "0.00000900"))
+    assert engine.snapshot()["positions"] == []
+
+
 def test_screen_sells_when_held_mid_falls():
     engine = _engine()
     _ingest_flat(engine, NOW)
@@ -221,10 +290,50 @@ def test_live_discovery_book_keeps_quotes_and_does_not_promote(tmp_path: Path):
     fills = [event for event in third["runs"]["live_discover"]["events"] if event["kind"] == "fill"]
     assert fills
     assert fills[0]["symbol"] == "ETH-USD"
+    assert len(fills) == 1
+    assert third["runs"]["live_discover"]["positions"][0]["entry"] != "0.00"
+    fourth_at = fill_at + timedelta(seconds=12)
+    fourth = advance_live_paper(
+        root=tmp_path,
+        fetch=_fetch_factory(_books(fourth_at, ("220.10", "220.30"))),
+        now=fourth_at,
+        force=True,
+    )
+    later_fills = [event for event in fourth["runs"]["live_discover"]["events"] if event["kind"] == "fill"]
+    buy_fills = [event for event in later_fills if event["side"] == "buy"]
+    assert len(buy_fills) == 1
+    assert fourth["runs"]["live_discover"]["positions"] == [] or fourth["runs"]["live_discover"]["positions"][0]["symbol"] == "ETH-USD"
     assert third["broker"] is False
     assert third["realCapital"] is False
     proof = live_path_proof()
     assert proof["live_orders"] is False
+
+
+def test_live_discovery_restarts_a_zero_entry_book(tmp_path: Path):
+    first = advance_live_paper(root=tmp_path, fetch=_fetch_factory(_books(NOW)), now=NOW, force=True)
+    started = first["discovery"]["window"]["started_at"]
+    path = tmp_path / "discover.json"
+    payload = __import__("json").loads(path.read_text(encoding="utf-8"))
+    payload["state"]["positions"] = [
+        {
+            "symbol": "NOICE-USD",
+            "qty": "1000",
+            "entry": "0.00",
+            "side": "long",
+            "exit_owner": "1",
+            "mark": "0.00000994",
+            "mark_status": "stale",
+        }
+    ]
+    path.write_text(__import__("json").dumps(payload), encoding="utf-8")
+    later = NOW + timedelta(seconds=12)
+    second = advance_live_paper(root=tmp_path, fetch=_fetch_factory(_books(later)), now=later, force=True)
+    assert second["runs"]["live_discover"]["positions"] == []
+    assert second["runs"]["live_discover"]["cash"] == "10000.00"
+    assert second["discovery"]["window"]["started_at"] != started
+    assert list(tmp_path.glob("discover-corrupt-*.json"))
+    history = (tmp_path / "window-history.jsonl").read_text(encoding="utf-8")
+    assert started in history
 
 
 def test_recorded_discovery_replays_public_tape_without_constructed_symbols():
