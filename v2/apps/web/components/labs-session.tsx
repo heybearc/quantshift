@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ledgerAt, LedgerSnapshot } from "@/lib/ledger";
 import { DemoBundle, LabRun } from "@/lib/types";
@@ -57,6 +57,7 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
   const [speed, setSpeed] = useState(1);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [ready, setReady] = useState(false);
+  const appliedSearch = useRef<string | null>(null);
 
   type LivePayload = { runs?: Record<string, LabRun>; error?: string };
 
@@ -99,10 +100,17 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
         return response.json() as Promise<DemoBundle>;
       })
       .then((data) => {
-        if (!LIVE_RUNS.has(requestedRun) && data.runs[requestedRun]) {
+        const fixtureReady = !LIVE_RUNS.has(requestedRun) && Boolean(data.runs[requestedRun]);
+        if (fixtureReady) {
           applyBundle(data, {});
         }
-        return livePromise.then((live) => applyBundle(data, live));
+        return livePromise.then((live) => {
+          if (fixtureReady) {
+            setBundle((current) => mergeLive(current || data, live));
+            return;
+          }
+          applyBundle(data, live);
+        });
       })
       .catch((err: Error) => setError(err.message));
   }, [mergeLive]);
@@ -114,16 +122,22 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
     const run = bundle.runs[nextRunKey];
     const max = run?.events.at(-1)?.sequence ?? 0;
     const requestedCursor = searchParams.get("cursor");
+    const searchKey = searchParams.toString();
     setRunKeyState(nextRunKey);
-    if (requestedCursor === null) {
-      if (LIVE_RUNS.has(nextRunKey)) {
-        setCursorState(max);
+    if (appliedSearch.current !== searchKey) {
+      appliedSearch.current = searchKey;
+      if (requestedCursor === null) {
+        if (LIVE_RUNS.has(nextRunKey)) {
+          setCursorState(max);
+        } else {
+          setCursorState((current) => (current === 0 ? max : Math.min(current, max)));
+        }
       } else {
-        setCursorState((current) => (current === 0 ? max : Math.min(current, max)));
+        setCursorState(Math.min(Math.max(Number(requestedCursor) || 0, 0), max));
       }
-    } else {
-      setCursorState(Math.min(Math.max(Number(requestedCursor) || 0, 0), max));
+      return;
     }
+    setCursorState((current) => Math.min(current, max));
   }, [bundle, searchParams]);
 
   const run = bundle?.runs[runKey];
