@@ -14,4 +14,8 @@ test('live Labs API returns simulation books without hitting the stdout buffer',
   expect(Array.isArray(payload.symbols)).toBeTruthy();
   expect(payload.symbols.length).toBeGreaterThan(8);
   expect(payload.symbols.length).toBeLessThanOrEqual(100);
+  const rejects = (payload.runs.live_discover.events || []).filter(
+    (event: { kind?: string }) => event.kind === "order_rejected",
+  );
+  expect(rejects.length).toBeLessThanOrEqual(20);
 });

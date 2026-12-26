@@ -21,6 +21,7 @@ from .universe import LIVE_CAP, UNIVERSE_ID, UniverseError, load_or_rank_univers
 MIN_POLL_SECONDS = 8
 KEEP_HOURS = 2
 KEEP_QUOTES_PER_SYMBOL = 8
+KEEP_REJECTS = 20
 KEEP_DAYS = 90
 WINDOW_DAYS = 90
 WINDOW_CLOSES = 100
@@ -114,8 +115,27 @@ def _trim(engine: Engine, now: datetime) -> None:
             continue
         if clock and parse_time(clock) >= cutoff:
             kept_events.append(event)
-    engine.events = kept_events
+    engine.events = _cap_rejects(kept_events)
+    engine.pending = [
+        order
+        for order in engine.pending
+        if not (
+            order.get("action") == "sell"
+            and (
+                engine.state.positions.get(order["symbol"]) is None
+                or engine.state.positions[order["symbol"]].qty <= 0
+            )
+        )
+    ]
     engine._persist()
+
+
+def _cap_rejects(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    reject_indexes = [index for index, event in enumerate(events) if event.get("kind") == "order_rejected"]
+    if len(reject_indexes) <= KEEP_REJECTS:
+        return events
+    drop = set(reject_indexes[:-KEEP_REJECTS])
+    return [event for index, event in enumerate(events) if index not in drop]
 
 
 def _append_journal(path: Path, payload: dict[str, Any]) -> None:
@@ -267,6 +287,19 @@ def read_live_snapshot(root: Path | None = None) -> dict[str, Any] | None:
     if not cached:
         return None
     payload = dict(cached)
+    runs = payload.get("runs")
+    if isinstance(runs, dict):
+        trimmed_runs = {}
+        for name, run in runs.items():
+            if not isinstance(run, dict):
+                trimmed_runs[name] = run
+                continue
+            copied = dict(run)
+            events = copied.get("events")
+            if isinstance(events, list):
+                copied["events"] = _cap_rejects(events)
+            trimmed_runs[name] = copied
+        payload["runs"] = trimmed_runs
     payload["read_only"] = True
     payload["advanced"] = False
     payload["broker"] = False

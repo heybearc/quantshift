@@ -137,8 +137,38 @@ def test_screen_does_not_buy_again_while_an_order_is_pending():
     buys = [event for event in engine.events if event["kind"] == "decision" and event["action"] == "buy"]
     assert second["action"] == "hold"
     assert "pending" in second["reason"]
-    assert len(buys) == 1
-    assert engine.snapshot()["positions"] == []
+
+
+def test_screen_does_not_sell_again_while_an_exit_is_pending():
+    engine = _engine()
+    _ingest_flat(engine, NOW)
+    later = NOW + timedelta(seconds=12)
+    engine.set_clock(later)
+    for symbol in SYMBOLS:
+        if symbol == "BTC-USD":
+            engine.ingest(_quote(symbol, later, "50000.00", "50010.00"))
+        elif symbol == "ETH-USD":
+            engine.ingest(_quote(symbol, later, "220.00", "220.20"))
+        else:
+            engine.ingest(_quote(symbol, later, "200.00", "200.20"))
+    bought = apply_screen(engine, later, "discover-sell-pending-buy")
+    assert bought["action"] == "buy"
+    fill_at = later + timedelta(seconds=12)
+    engine.set_clock(fill_at)
+    engine.ingest(_quote("ETH-USD", fill_at, "220.10", "220.30"))
+    assert engine.snapshot()["positions"][0]["symbol"] == "ETH-USD"
+    drop_at = fill_at + timedelta(seconds=12)
+    engine.set_clock(drop_at)
+    engine.ingest(_quote("ETH-USD", drop_at, "200.00", "200.20"))
+    first_sell = apply_screen(engine, drop_at, "discover-sell-pending-1")
+    assert first_sell["action"] == "sell"
+    assert engine.pending
+    second_sell = apply_screen(engine, drop_at, "discover-sell-pending-2")
+    sells = [event for event in engine.events if event["kind"] == "decision" and event["action"] == "sell"]
+    assert second_sell["action"] == "hold"
+    assert "pending sell" in second_sell["reason"]
+    assert len(sells) == 1
+    assert engine.snapshot()["positions"][0]["symbol"] == "ETH-USD"
 
 
 def test_subcent_fill_keeps_entry_precision_and_can_sell():

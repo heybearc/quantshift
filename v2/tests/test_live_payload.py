@@ -2,7 +2,7 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from qs_v2.live_paper import KEEP_HOURS, advance_live_paper
+from qs_v2.live_paper import KEEP_HOURS, KEEP_REJECTS, advance_live_paper, read_live_snapshot
 
 NOW = datetime(2026, 12, 25, 12, 0, 0, tzinfo=timezone.utc)
 SYMBOLS = ("BTC-USD", "ETH-USD", "SOL-USD", "XRP-USD", "DOGE-USD", "ADA-USD", "AVAX-USD", "LINK-USD")
@@ -102,3 +102,38 @@ def test_live_paper_trims_stale_discovery_decisions_and_keeps_btc_fill(tmp_path:
     assert payload["realCapital"] is False
     assert payload["orders"] is False
     assert len(encoded) < NODE_DEFAULT_MAX_BUFFER
+
+
+def test_live_snapshot_caps_reject_flood_without_advancing(tmp_path: Path):
+    rejects = [
+        {
+            "kind": "order_rejected",
+            "order_id": f"ord-{index}",
+            "reason": "no position to sell",
+            "clock": "2026-12-26T22:00:00Z",
+        }
+        for index in range(KEEP_REJECTS + 40)
+    ]
+    snapshot = {
+        "live_feed": True,
+        "broker": False,
+        "realCapital": False,
+        "orders": False,
+        "runs": {
+            "live_discover": {
+                "events": [{"kind": "book_opened", "cash": "10000.00"}, *rejects],
+            }
+        },
+    }
+    (tmp_path / "snapshot.json").write_text(json.dumps(snapshot), encoding="utf-8")
+    payload = read_live_snapshot(tmp_path)
+    assert payload is not None
+    assert payload["advanced"] is False
+    assert payload["read_only"] is True
+    kept = [event for event in payload["runs"]["live_discover"]["events"] if event["kind"] == "order_rejected"]
+    assert len(kept) == KEEP_REJECTS
+    assert kept[0]["order_id"] == "ord-40"
+    assert kept[-1]["order_id"] == f"ord-{KEEP_REJECTS + 39}"
+    stored = json.loads((tmp_path / "snapshot.json").read_text(encoding="utf-8"))
+    stored_rejects = [event for event in stored["runs"]["live_discover"]["events"] if event["kind"] == "order_rejected"]
+    assert len(stored_rejects) == KEEP_REJECTS + 40

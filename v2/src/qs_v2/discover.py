@@ -72,6 +72,14 @@ def screen(engine: Engine, as_of: datetime) -> dict[str, Any]:
             "quantity": None,
             "reason": "pending buy; wait for the fill",
         }
+    pending_sell = next((order for order in engine.pending if order.get("action") == "sell"), None)
+    if pending_sell is not None:
+        return {
+            "action": "hold",
+            "symbol": pending_sell["symbol"],
+            "quantity": None,
+            "reason": "pending sell; wait for the fill",
+        }
     held = next(iter(engine.state.positions.values()), None)
     if held is not None:
         fresh = _fresh(engine, held.symbol, as_of)

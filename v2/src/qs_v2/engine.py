@@ -375,6 +375,14 @@ class Engine:
                 remaining.append(order)
                 continue
             filled = self._fill(order, quote)
+            rejected = (
+                filled <= 0
+                and bool(self.events)
+                and self.events[-1].get("kind") == "order_rejected"
+                and self.events[-1].get("order_id") == order["order_id"]
+            )
+            if rejected:
+                continue
             if filled < D(order["remaining"]):
                 order["remaining"] = str(D(order["remaining"]) - filled)
                 remaining.append(order)
