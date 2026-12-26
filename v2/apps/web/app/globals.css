@@ -62,14 +62,33 @@ select:focus-visible {
   .qs-path .labs-atom { height:124px; }
 }
 .qs-signal[data-blocked=true] { --signal:#ff9282; }
-.qs-signal [data-cue] { animation:qs-highlight 1.1s ease-out; }
+/* Keep the panel highlight off the path. Only the glyphs and round node glow. */
+.qs-signal [data-cue]:not([data-stage]) { animation:qs-highlight 1.1s ease-out; }
+.qs-signal [data-stage][data-cue] { animation:qs-label .88s ease-in-out; }
+.qs-signal [data-stage][data-cue]::after {
+  animation:qs-halo .92s ease-in-out;
+}
 .qs-signal [data-stage][data-cue]::before {
   background:linear-gradient(90deg,transparent,var(--signal),transparent) 200% 0/50% 100% no-repeat,#55452c;
-  animation:qs-trace .6s ease-out both;
+  animation:qs-trace .72s ease-in-out both;
 }
 .qs-signal .qs-electron { transform-origin:0 0; animation:qs-orbit 1s cubic-bezier(.28,.05,.19,1); }
 .qs-signal .qs-core { transform-box:fill-box; transform-origin:center; animation:qs-pulse .85s .12s ease-out; }
 @keyframes qs-highlight { 15% { color:var(--signal); box-shadow:inset 0 0 22px #ffc35322; } }
+@keyframes qs-label {
+  32% { color:var(--signal); text-shadow:0 0 12px color-mix(in srgb,var(--signal) 52%,transparent); }
+}
+@keyframes qs-halo {
+  28% {
+    background:var(--signal);
+    box-shadow:0 0 6px 1px color-mix(in srgb,var(--signal) 64%,transparent),
+               0 0 18px 6px color-mix(in srgb,var(--signal) 28%,transparent);
+  }
+  74% {
+    box-shadow:0 0 11px color-mix(in srgb,var(--signal) 22%,transparent),
+               0 0 24px 9px color-mix(in srgb,var(--signal) 6%,transparent);
+  }
+}
 @keyframes qs-trace { from { background-position: -100% 0; } to { background-position:200% 0; } }
 @keyframes qs-orbit { to { transform:rotate(360deg); } }
 @keyframes qs-pulse { 33% { transform:scale(1.27); filter:brightness(1.4) drop-shadow(0 0 7px var(--signal,#ffc353)); } }
@@ -81,7 +100,7 @@ select:focus-visible {
   }
 }
 
-html[data-reduce-motion="true"] *, html[data-reduce-motion="true"] *::before {
+html[data-reduce-motion="true"] *, html[data-reduce-motion="true"] *::before, html[data-reduce-motion="true"] *::after {
   animation: none !important;
   transition: none !important;
 }
