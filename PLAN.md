@@ -1,8 +1,8 @@
 # QuantShift Plan
 
 **Last updated:** 2026-12-26  
-**Current phase:** v2.7.0 100-pair live feed is LIVE.  
-**Status:** Pre-production. Simulation only. No live capital. v2.7.0 is LIVE.
+**Current phase:** R2 full application and broker paper readiness. Local build authorized. LIVE remains v2.7.0.  
+**Status:** Pre-production. R2 stages 0–4 authorized locally (D-QS-064). External activation gated. No live capital.
 
 This plan is the QuantShift v2 rebuild handoff. It supersedes the v1 production roadmap, the old paper-window gate, and every earlier planned item that assumed v1 continuity. The archived v1 roadmap is `docs/archive/PLAN-v1-production-roadmap-2026-12-24.md`. Full handoff text lives in `v2/docs/handoff/`.
 
@@ -34,7 +34,14 @@ Handoff package: `v2/docs/handoff/00-START-HERE.md` through `06-CURSOR-PROMPTS.m
 
 ### Active Work
 
-**Current focus:** v2.7.0 is LIVE on GREEN CT210 `2ca7e24`. STANDBY BLUE CT209 is `84672de`. Stay simulation-only. QS-09 stays out of scope.
+**Current focus:** R2 local implementation from QuantShift-Handoff-R2.md. LIVE stays v2.7.0. No deploy, broker connection, paper orders or QS-09.
+
+- [x] Stage 0 route register, lint/cursor, back navigation
+- [x] Stage 1A tenant event store, worker, Labs/Governance records
+- [x] Stage 1B paper-only adapter and disconnected Command UI (gates off)
+- [x] Stage 2 mandate binding, risk, reconciliation (paper orders gated)
+- [ ] Stage 3 unattended-pilot activation and 24-hour evidence (engineering present, activation gated)
+- [ ] Stage 4 customer beta, qa-01 visual acceptance, broker paper proof (engineering present, activation gated)
 
 - [x] Security boundaries: separate runtime identities, fail-closed mandates, no live order path (T22, T26 negative proof)
 - [x] Restore drills: replay after restart, snapshot restore, ledger rebuild from events (T06, T24)

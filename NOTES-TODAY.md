@@ -6,17 +6,22 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 ## Today
 
 ### Focus
-- v2.7.0 is LIVE on GREEN CT210. BLUE CT209 is STANDBY. Stay simulation-only. QS-09 stays out of scope.
+- R2 local build authorized (D-QS-064). LIVE remains v2.7.0. No deploy, broker connection, paper orders or QS-09.
 
 ### Discoveries / Notes
+- 2026-12-26: R2 package SHA256 `9f03e3d4bcaad9cd470030550b05790d38f3f2646fa2ac3296cb8323d0f433bc` confirmed. Local implementation started on `main` `ac8fee1`. Changes stay uncommitted and undeployed.
+- 2026-12-26: R2 local kernel and signed-in UI are in the working tree. Pytest 131. Local Next build. Journey walk on `127.0.0.1:3014`. Designer critic ran; qa-01 captures unverified.
+- 2026-12-26: Local worker holds the Labs lease. External gates remain off: broker, paper orders, pilot, paid services, customer access, real capital, QS-09.
 - 2026-12-26: `/checkpoint` recorded LIVE GREEN CT210 `2ca7e24` v2.7.0 and STANDBY BLUE CT209 `84672de`. Both `/api/version` endpoints report 2.7.0 simulation.
 - 2026-12-25: `/ship` and `/sync` released v2.7.0. qa-01 Labs gate 68/68 plus 8 generated tests. Apex `/api/labs/live` is 200 with 100 pairs.
 - Live BTC generated test waits for the live fill and pair count before asserting the ledger.
 
 ### Decisions to Promote
+- Promoted: D-QS-064. R2 full application and broker paper readiness build is authorized locally.
 - Promoted: D-QS-063. v2.7.0 ships the 100-pair live feed and discovery accounting fixes.
 
 ### Blockers / Risks
+- R2 `GET /api/labs/live` is read-only. The local worker must keep running or Labs shows the last snapshot.
 - Live paper books pause if Labs and `/api/labs/live` are idle.
 - Do not start paid Arena until keys and a spend cap exist.
 - Do not start live capital.

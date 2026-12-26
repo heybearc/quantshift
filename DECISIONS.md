@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-064: R2 full application and broker paper readiness build is authorized locally
+- **Decision:** Cory Allen authorized building QuantShift Full Application and Broker Paper Readiness R2 on 26 December 2026. This overrides the planning-only and no-build language in QuantShift-Handoff-R2.md. Scope covers stages 0, 1A, 1B, 2, 3 and 4, including later feature expansion and beta-readiness engineering. Package SHA256 `9f03e3d4bcaad9cd470030550b05790d38f3f2646fa2ac3296cb8323d0f433bc` supersedes QuantShift-Paper.zip. Baseline is `main` `ac8fee1`. Labs stays broker-free (D-QS-054, D-QS-055, D-QS-063). Command Paper uses a separate paper-only adapter. External activation stays gated off: no deploy, ship/sync, broker account connection, credential use for trading, paper orders, unattended pilot, paid services, customer access, real-money trading or QS-09. Changes stay local.
+- **Why:** Owner build authorization dated 26 December 2026. The R2 document itself remained review-only until this separate approval.
+- **When:** 2026-12-26
+- **Do not:** Push, deploy, connect a broker, submit paper or live orders, activate an unattended pilot, open customer access, start paid Arena, or treat offline tests as broker proof. Do not flip a Labs flag to enable trading. Do not carry simulated balances, sample candidate 184, or demo fills onto operating paths.
+
 ## D-QS-063: v2.7.0 ships the 100-pair live feed and discovery accounting fixes
 - **Decision:** `/ship` and `/sync` released v2.7.0. LIVE Labs polls up to 100 liquid Coinbase USD pairs. Discovery waits for a pending buy and keeps sub-cent entries. LIVE is GREEN CT210. Live capital stays 0.00. QS-09 stays out of scope.
 - **Why:** The Labs gate passed on STANDBY and Cory asked to `/ship` and `/sync`.
