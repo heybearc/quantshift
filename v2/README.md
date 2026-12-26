@@ -1,10 +1,10 @@
 # QuantShift v2
 
-**Current Version:** v2.8.0
+**Current Version:** v2.9.0
 
 Simulation-only Labs on CT209/CT210. Labs researches, Governance validates, and Command Paper stays disconnected until a later paper-account approval. Overview, Journal, Onboarding, Experiments, Moonshot, Arena, the leaderboard, Governance, Command, and Operations are on this tree.
 
-Labs opens on a live Coinbase public ticker feed. Cash, BTC hold, and discovery paper books follow up to 100 liquid USD pairs, including BTC-USD. The recorded tape stays on the original 8 pairs. Discovery buys only when a mid-price move beats fees and spread; otherwise it holds or records no opportunity. The recorded tape stays labeled. Role buttons seek the latest recorded event for that role. Replay has speed, keyboard seek, and a reduced-motion control. Engine Performance shows labeled container timings. This is simulation only. No broker. No orders. Real capital stays off.
+Labs opens on a live Coinbase public ticker feed. Overview links straight to the Terminal. Cash, BTC hold, and discovery paper books follow up to 100 liquid USD pairs, including BTC-USD. The recorded tape stays on the original 8 pairs. Discovery buys only when a mid-price move beats fees and spread; otherwise it holds or records no opportunity. A pending sell waits for the fill instead of stacking another exit. The recorded tape stays labeled. Role buttons seek the latest recorded event for that role. Replay has speed, keyboard seek, and a reduced-motion control. Engine Performance shows labeled container timings. This is simulation only. No broker. No orders. Real capital stays off.
 
 This tree does not talk to brokers, paid model APIs, or v1 ledgers. The working plan is `PLAN.md`. The rebuild handoff is `v2/docs/handoff/`.
 
