@@ -1,10 +1,10 @@
 # QuantShift v2 checkpoint
 
-**Updated:** 2026-12-25  
+**Updated:** 2026-12-26  
 **Branch:** `main`  
 **Worktree:** `/Users/cory/Projects/quantshift`  
 **Mode:** simulation only  
-**LIVE / STANDBY:** LIVE GREEN CT210 is v2.7.0 `2ca7e24`. STANDBY BLUE CT209 is `2ca7e24`.
+**LIVE / STANDBY:** LIVE GREEN CT210 is v2.7.0 `2ca7e24`. STANDBY BLUE CT209 is `32ff7b0`.
 
 | ID | Status | Evidence |
 |---|---|---|

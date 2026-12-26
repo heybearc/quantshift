@@ -1,12 +1,12 @@
 # QuantShift Plan
 
-**Last updated:** 2026-12-25  
+**Last updated:** 2026-12-26  
 **Current phase:** v2.7.0 100-pair live feed is LIVE.  
 **Status:** Pre-production. Simulation only. No live capital. v2.7.0 is LIVE.
 
 This plan is the QuantShift v2 rebuild handoff. It supersedes the v1 production roadmap, the old paper-window gate, and every earlier planned item that assumed v1 continuity. The archived v1 roadmap is `docs/archive/PLAN-v1-production-roadmap-2026-12-24.md`. Full handoff text lives in `v2/docs/handoff/`.
 
-**LIVE:** GREEN CT210, v2.7.0 `2ca7e24`. **STANDBY:** BLUE CT209, `2ca7e24`. `/ship` and `/sync` release v2 Labs from `main` (D-QS-046). Parked v1 stays recoverable. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto CT209/CT210.
+**LIVE:** GREEN CT210, v2.7.0 `2ca7e24`. **STANDBY:** BLUE CT209, `32ff7b0`. `/ship` and `/sync` release v2 Labs from `main` (D-QS-046). Parked v1 stays recoverable. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto CT209/CT210.
 
 ---
 
@@ -34,7 +34,7 @@ Handoff package: `v2/docs/handoff/00-START-HERE.md` through `06-CURSOR-PROMPTS.m
 
 ### Active Work
 
-**Current focus:** v2.7.0 is LIVE on GREEN CT210 `2ca7e24`. STANDBY BLUE CT209 matches. Stay simulation-only. QS-09 stays out of scope.
+**Current focus:** v2.7.0 is LIVE on GREEN CT210 `2ca7e24`. STANDBY BLUE CT209 is `32ff7b0`. Stay simulation-only. QS-09 stays out of scope.
 
 - [x] Security boundaries: separate runtime identities, fail-closed mandates, no live order path (T22, T26 negative proof)
 - [x] Restore drills: replay after restart, snapshot restore, ledger rebuild from events (T06, T24)
@@ -55,8 +55,9 @@ Handoff package: `v2/docs/handoff/00-START-HERE.md` through `06-CURSOR-PROMPTS.m
 - [x] `/ship` and `/sync` released v2.5.0. LIVE GREEN CT210. STANDBY BLUE CT209.
 - [x] **QS-04B discovery screen** — Deterministic live and recorded discovery books. Shipped in v2.6.0. LIVE BLUE CT209. STANDBY GREEN CT210.
 - [x] `/ship` and `/sync` released v2.6.0. LIVE BLUE CT209. STANDBY GREEN CT210.
-- [x] **QS-04B scale toward 100** — Live Coinbase public feed polls up to 100 liquid USD pairs. On STANDBY GREEN CT210 `d040a66`. Switch LIVE only on explicit `/ship`.
-- [x] **QS-04B live payload and discovery accounting** — Live API buffer, decision trim, pending-buy hold, and sub-cent entries. On STANDBY GREEN CT210 `d6a3b06`. Switch LIVE only on explicit `/ship`.
+- [x] **QS-04B scale toward 100** — Live Coinbase public feed polls up to 100 liquid USD pairs. Shipped in v2.7.0.
+- [x] **QS-04B live payload and discovery accounting** — Live API buffer, decision trim, pending-buy hold, and sub-cent entries. Shipped in v2.7.0.
+- [x] `/ship` and `/sync` released v2.7.0. LIVE GREEN CT210. STANDBY BLUE CT209.
 
 ### Completed This Phase
 
@@ -162,7 +163,7 @@ Full text: `v2/docs/handoff/05-ACCEPTANCE.md`. Fixtures: `v2/docs/handoff/04-EXA
 ## Known Issues
 
 - TypeScript stays on 6.0.3 because `eslint-config-next` 16.5.3 peers `typescript <6.1.0`.
-- v2.7.0 is LIVE on GREEN CT210 `2ca7e24`. STANDBY is BLUE CT209 `2ca7e24`. LIVE `/api/labs/live` returns 200 with 100 pairs.
+- v2.7.0 is LIVE on GREEN CT210 `2ca7e24`. STANDBY is BLUE CT209 `32ff7b0`. LIVE `/api/labs/live` returns 200 with 100 pairs.
 - Live paper books advance on Labs or `/api/labs/live` requests. They pause if nothing is polling.
 - Recorded Coinbase tape remains available as offline replay.
 - v1 containers are powered off, not deleted.
