@@ -28,12 +28,15 @@ type LabsSessionValue = {
   cursor: number;
   maxSeq: number;
   playing: boolean;
+  following: boolean;
+  disconnected: boolean;
+  follow: () => void;
   speed: number;
   reduceMotion: boolean;
   ledger: LedgerSnapshot | null;
   setRunKey: (key: string) => void;
   setCursor: (value: number) => void;
-  setPlaying: (value: boolean | ((current: boolean) => boolean)) => void;
+  togglePlayback: () => void;
   setSpeed: (value: number) => void;
   setReduceMotion: (value: boolean | ((current: boolean) => boolean)) => void;
   reset: () => void;
@@ -58,8 +61,10 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
 
   const requestedRun = searchParams.get("run") || DEFAULT_RUN;
   const requestedCursor = searchParams.get("cursor");
-  const runKey = runs[requestedRun] ? requestedRun : DEFAULT_RUN;
+  const runKey = LABS_RUNS.some(([key]) => key === requestedRun) ? requestedRun : DEFAULT_RUN;
   const run = runs[runKey];
+  const following = !!run?.live_feed && requestedCursor === null && !playing;
+  const disconnected = !!refreshError && LIVE_RUNS.has(runKey);
   const maxSeq = run?.events.at(-1)?.sequence ?? 0;
   const cursor =
     requestedCursor === null ? maxSeq : Math.min(Math.max(Number(requestedCursor) || 0, 0), maxSeq);
@@ -67,14 +72,14 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
   useEffect(() => {
     let cancelled = false;
     Promise.all([
-      fetch("/api/labs/live", { cache: "no-store" }).then(async (response) => ({
+      fetch("/api/labs/live", { cache: "no-store", signal: AbortSignal.timeout(9500) }).then(async (response) => ({
         ok: response.ok,
         payload: (await response.json()) as LivePayload,
-      })),
-      fetch("/api/labs/recorded", { cache: "no-store" }).then(async (response) => ({
+      })).catch(() => ({ ok: false, payload: { error: "Live feed unavailable" } as LivePayload })),
+      fetch("/api/labs/recorded", { cache: "no-store", signal: AbortSignal.timeout(30000) }).then(async (response) => ({
         ok: response.ok,
         payload: (await response.json()) as { runs?: Record<string, LabRun>; error?: string },
-      })),
+      })).catch(() => ({ ok: false, payload: { error: "Recording unavailable" } as LivePayload })),
     ])
       .then(([live, recorded]) => {
         if (cancelled) return;
@@ -101,28 +106,35 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
 
   useEffect(() => {
     if (!ready || !LIVE_RUNS.has(runKey)) return;
+    let busy = false;
+    let cancelled = false;
     const timer = window.setInterval(() => {
-      fetch("/api/labs/live", { cache: "no-store" })
+      if (busy) return;
+      busy = true;
+      fetch("/api/labs/live", { cache: "no-store", signal: AbortSignal.timeout(9500) })
         .then(async (response) => {
           const payload = await response.json();
-          if (!response.ok || !payload.runs) {
+          if (cancelled) return;
+          if (!response.ok || !payload.runs?.[runKey]) {
             setRefreshError(payload.error || "live refresh failed");
             return;
           }
           setRefreshError(null);
           setRuns((current) => ({ ...current, ...payload.runs }));
         })
-        .catch(() => setRefreshError("live refresh failed"));
+        .catch(() => { if (!cancelled) setRefreshError("live refresh failed"); })
+        .finally(() => { busy = false; });
     }, 10000);
-    return () => window.clearInterval(timer);
+    return () => { cancelled = true; window.clearInterval(timer); };
   }, [ready, runKey]);
 
   const syncUrl = useCallback(
-    (nextRun: string, nextCursor: number) => {
+    (nextRun: string, nextCursor: number | null) => {
       if (!CURSOR_PATHS.has(pathname)) return;
       const params = new URLSearchParams(searchParams.toString());
       params.set("run", nextRun);
-      params.set("cursor", String(nextCursor));
+      if (nextCursor === null) params.delete("cursor");
+      else params.set("cursor", String(nextCursor));
       router.replace(`${pathname}?${params.toString()}`, { scroll: false });
     },
     [pathname, router, searchParams],
@@ -145,7 +157,7 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
       const nextRun = runs[key];
       const max = nextRun?.events.at(-1)?.sequence ?? 0;
       setPlaying(false);
-      syncUrl(key, max);
+      syncUrl(key, LIVE_RUNS.has(key) ? null : max);
     },
     [runs, syncUrl],
   );
@@ -158,6 +170,11 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
     },
     [maxSeq, runKey, syncUrl],
   );
+
+  const follow = useCallback(() => {
+    setPlaying(false);
+    syncUrl(runKey, null);
+  }, [runKey, syncUrl]);
 
   const reset = useCallback(() => {
     setPlaying(false);
@@ -176,14 +193,20 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
     document.documentElement.dataset.reduceMotion = reduceMotion ? "true" : "false";
   }, [reduceMotion]);
 
+  const togglePlayback = useCallback(() => {
+    if (!playing && cursor >= maxSeq) syncUrl(runKey, 0);
+    setPlaying(!playing);
+  }, [playing, cursor, maxSeq, syncUrl, runKey]);
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
-      if (target && target.tagName === "INPUT" && (target as HTMLInputElement).type !== "range") return;
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || target?.isContentEditable) return;
+      if (target?.tagName === "INPUT" || (event.key === " " && target?.closest("button, a, summary"))) return;
       if (target && ["SELECT", "TEXTAREA"].includes(target.tagName)) return;
       if (event.key === " " || event.key === "k") {
         event.preventDefault();
-        setPlaying((value) => !value);
+        togglePlayback();
       } else if (event.key === "ArrowRight") {
         event.preventDefault();
         setCursor(cursor + 1);
@@ -194,11 +217,11 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [cursor, setCursor]);
+  }, [cursor, setCursor, togglePlayback]);
 
   const hrefFor = useCallback(
-    (path: string) => `${path}?run=${encodeURIComponent(runKey)}&cursor=${cursor}`,
-    [runKey, cursor],
+    (path: string) => `${path}?run=${encodeURIComponent(runKey)}${following ? "" : "&cursor=" + cursor}`,
+    [runKey, cursor, following],
   );
 
   const bundle = useMemo<DemoBundle | null>(() => {
@@ -216,34 +239,35 @@ export function LabsSessionProvider({ children }: { children: React.ReactNode })
       run,
       cursor,
       maxSeq,
+      following, disconnected, follow,
       playing,
       speed,
       reduceMotion,
       ledger,
       setRunKey,
       setCursor,
-      setPlaying,
+      togglePlayback,
       setSpeed,
       setReduceMotion,
       reset,
       hrefFor,
     }),
-    [bundle, error, runKey, run, cursor, maxSeq, playing, speed, reduceMotion, ledger, setRunKey, setCursor, reset, hrefFor],
+    [togglePlayback, following, disconnected, follow, bundle, error, runKey, run, cursor, maxSeq, playing, speed, reduceMotion, ledger, setRunKey, setCursor, reset, hrefFor],
   );
 
-  if (error) return <p className="p-6 text-loss">Labs data failed to load: {error}</p>;
+  if (error) return <p className="p-6 text-loss">Labs data failed to load: {error} <a href="/labs" className="text-gold">Retry live</a> · <a href="/labs?run=paper" className="text-gold">Recorded tape</a></p>;
   if (!ready) return <p className="p-6 text-mute">Loading Labs records…</p>;
-  if (!run) {
+  if (!run?.events.length) {
     return (
       <p className="p-6 text-mute">
-        No saved Labs run is available. {refreshError ? `Last refresh failed: ${refreshError}.` : "Start the worker to publish a live snapshot."}
+        No saved Labs run is available. <a className="text-gold" href="/labs">Return to live feed</a> · <a className="text-gold" href="/labs?run=paper">Recorded tape</a>  {refreshError ? `Last refresh failed: ${refreshError}.` : "Start the worker to publish a live snapshot."}
       </p>
     );
   }
 
   return (
     <LabsSessionContext.Provider value={value}>
-      {refreshError ? <p className="px-6 pt-4 text-sm text-gold">Refresh failed: {refreshError}. Last known amounts stay labeled.</p> : null}
+      {disconnected ? <p className="px-6 pt-4 text-sm text-gold">Refresh failed: {refreshError}. Last known amounts stay labeled.</p> : null}
       {children}
     </LabsSessionContext.Provider>
   );

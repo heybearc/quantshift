@@ -3,12 +3,14 @@
 import { useLabsSession } from "./labs-session";
 
 export function LabsReplayBar() {
-  const { cursor, maxSeq, playing, speed, reduceMotion, setPlaying, setCursor, setSpeed, setReduceMotion, reset, ledger } =
+  const { run, following, follow, disconnected, cursor, maxSeq, playing, speed, reduceMotion, togglePlayback, setCursor, setSpeed, setReduceMotion, reset, ledger } =
     useLabsSession();
 
   return (
     <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3">
-      <button className="rounded-md bg-gold px-3 py-1 text-sm text-[#1c1506]" onClick={() => setPlaying((value) => !value)}>
+      {run?.live_feed && <button className="rounded-md border border-gold/40 px-2 py-1 text-sm text-gold"
+        onClick={() => following ? setCursor(cursor) : follow()}>{following ? "Pin event" : "Follow feed"}</button>}
+      <button className="rounded-md bg-gold px-3 py-1 text-sm text-[#1c1506]" onClick={togglePlayback}>
         {playing ? "Pause" : "Replay"}
       </button>
       <button className="rounded-md border border-line px-3 py-1 text-sm" onClick={reset}>
@@ -21,7 +23,7 @@ export function LabsReplayBar() {
         Next
       </button>
       <input
-        className="w-56"
+        className="w-56 max-w-full accent-gold"
         type="range"
         min={0}
         max={maxSeq}
@@ -52,7 +54,7 @@ export function LabsReplayBar() {
       <span className="font-mono text-xs text-mute" data-testid="replay-event">
         event {cursor}/{maxSeq}
       </span>
-      <span className="font-mono text-xs text-gold">{playing ? "Playing" : "Paused"}</span>
+      <span className="font-mono text-xs text-gold">{disconnected ? "Disconnected" : playing ? "Playing · replay" : following ? "Following" : "Paused"}</span>
       <span className="ml-auto font-mono text-xs text-mute">{ledger?.clock || "—"} UTC</span>
     </div>
   );

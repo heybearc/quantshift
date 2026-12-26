@@ -14,7 +14,7 @@ export function LabsShell({
   children: React.ReactNode;
   observation?: boolean;
 }) {
-  const { run, runKey, setRunKey, cursor, maxSeq, playing, ledger } = useLabsSession();
+  const { run, runKey, setRunKey, cursor, maxSeq, playing, following, disconnected, hrefFor, ledger } = useLabsSession();
   const symbol = ledger?.positions[0]?.symbol || ledger?.lastObservation?.symbol || run?.symbols?.[0] || "—";
   const pairCount = run?.symbols?.length || 0;
   const sourceLabel = run?.live_feed
@@ -39,7 +39,7 @@ export function LabsShell({
           <label>
             Run
             <select
-              className="ml-2 rounded-md border border-line bg-panel px-2 py-1 text-sm text-[#F3F3F4]"
+              className="ml-2 max-w-[65vw] rounded-md border border-line bg-panel px-2 py-1 text-sm text-[#F3F3F4]"
               value={runKey}
               onChange={(event) => setRunKey(event.target.value)}
             >
@@ -55,7 +55,7 @@ export function LabsShell({
           <span>
             Event {String(cursor).padStart(2, "0")} / {String(maxSeq).padStart(2, "0")}
           </span>
-          <span className="text-gold">{playing ? "Playing" : "Paused"}</span>
+          <span className="text-gold">{disconnected ? "Disconnected" : playing ? "Playing · replay" : following ? "Following" : "Paused"}</span>
           <span>Equity {formatUsd(ledger?.equity)}</span>
           <span>Cash {formatUsd(ledger?.cash)}</span>
         </div>
@@ -65,7 +65,7 @@ export function LabsShell({
           <p className="text-mute">
             Freshness {ledger?.freshness || "unavailable"} · Health {ledger?.health || "unknown"} · {sourceLabel} · No broker
           </p>
-          <Link className="text-gold" href={`/labs?run=${runKey}&cursor=${cursor}`}>
+          <Link className="text-gold" href={hrefFor("/labs")}>
             Exit to Terminal
           </Link>
         </div>
@@ -73,8 +73,8 @@ export function LabsShell({
         <LabsNav current={current} />
       )}
       <p className="sr-only">{run?.label}</p>
-      <p className="mb-3 text-sm text-mute" data-testid="run-source">
-        {run?.label || "Simulation"} · {sourceLabel} · No broker
+      <p className="my-3 text-xs text-mute break-words" data-testid="run-source">
+        {run?.label || "Simulation"} · {sourceLabel} · No broker · {ledger?.freshness}
       </p>
       {children}
     </main>

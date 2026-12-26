@@ -6,6 +6,7 @@ import { ModeBanner } from "./mode-banner";
 
 const PRIMARY = [
   ["/", "Overview"],
+  ["/labs", "Terminal"],
   ["/labs/research", "Labs"],
   ["/governance", "Governance"],
   ["/command", "Command Paper"],
@@ -28,7 +29,7 @@ export function AppShell({
       <div className="mb-6 flex flex-col gap-4 border-b border-line pb-4 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-4">
           <div className="h-28 w-28 shrink-0">
-            <LabsAtom active={false} compact />
+            <LabsAtom compact />
           </div>
           <div>
             <p className="font-mono text-xs text-gold">QuantShift</p>
@@ -39,7 +40,7 @@ export function AppShell({
       </div>
       <nav className="mb-6 flex flex-wrap gap-5 text-sm" aria-label="Application">
         {PRIMARY.map(([href, label]) => {
-          const active = href === "/" ? current === "/" : current === href || current.startsWith(`${href}/`) || (href === "/labs/research" && current.startsWith("/labs"));
+          const active = href === "/labs" ? current === href : href === "/" ? current === "/" : current === href || current.startsWith(`${href}/`) || (href === "/labs/research" && current.startsWith("/labs/"));
           return (
             <Link
               key={href}

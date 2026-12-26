@@ -1,5 +1,6 @@
 "use client";
 
+import { useTerminalSignal } from "./use-terminal-signal";
 import { LabsAtom } from "./labs-atom";
 import { LabsReplayBar } from "./labs-replay-bar";
 import { LabsShell } from "./labs-shell";
@@ -16,18 +17,16 @@ function currentEventLabel(kind: string | undefined, event: { side?: string; qua
 }
 
 export function LabsObservation() {
-  const { ledger, playing, cursor, reduceMotion } = useLabsSession();
+  const signal = useTerminalSignal();
+  const { ledger } = useLabsSession();
   if (!ledger) return <p className="p-6 text-mute">Loading simulation…</p>;
   const position = ledger.positions[0];
-  const motionOn =
-    playing && !reduceMotion && ledger.equityStatus !== "stale" && ledger.equityStatus !== "unavailable";
-
   return (
     <LabsShell current="/labs/observe" observation>
-      <section className="mt-6 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <section ref={signal} className="mt-6 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
         <div>
           <p className="text-xs uppercase tracking-[0.18em] text-mute">Equity</p>
-          <p className="mt-2 text-6xl font-semibold tabular-nums md:text-7xl" data-testid="observe-equity">
+          <p className="mt-2 text-4xl break-words font-semibold tabular-nums md:text-7xl" data-testid="observe-equity">
             {formatUsd(ledger.equity)}
           </p>
           <p className="mt-4 text-xs uppercase tracking-[0.18em] text-mute">Net</p>
@@ -36,7 +35,7 @@ export function LabsObservation() {
           </p>
         </div>
         <div className="text-center">
-          <LabsAtom active={motionOn} pulseKey={cursor} />
+          <LabsAtom />
           <p className="mt-4 text-xs uppercase tracking-[0.18em] text-mute">Current event</p>
           <p className="mt-2 text-lg">{currentEventLabel(ledger.lastEvent?.kind, ledger.lastEvent)}</p>
         </div>

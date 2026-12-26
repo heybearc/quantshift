@@ -62,6 +62,7 @@ export function OverviewBoard() {
           Saved experiments {data.counts.experiments}. Versions {data.counts.versions}. Mandates {data.counts.mandates}.
         </p>
         <div className="mt-4 flex flex-wrap gap-3 text-sm">
+          <Link className="text-gold" href="/labs">Open Terminal</Link>
           <Link className="text-gold" href="/labs/research">
             Open Labs research
           </Link>

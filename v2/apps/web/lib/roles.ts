@@ -1,4 +1,4 @@
-import { LabEvent } from "./types";
+import type { LabEvent } from "./types";
 
 export const LABS_ROLES = [
   "Market scanner",
@@ -16,7 +16,7 @@ export function roleForEvent(event: LabEvent | null | undefined): LabsRole | nul
   if (event.kind === "observation" || event.kind === "book_opened") return "Market scanner";
   if (event.kind === "decision") return event.outcome === "rejected" ? "Risk monitor" : "Portfolio manager";
   if (event.kind === "fill" || event.kind === "order_expired") return "Journal";
-  return "Journal";
+  return null;
 }
 
 export function latestSequenceForRole(events: LabEvent[], cursor: number, role: LabsRole): number | null {
@@ -37,4 +37,18 @@ export function roleStatus(role: LabsRole, event: LabEvent | null | undefined, d
   if (role === "Risk monitor") return decisionOutcome === "rejected" ? "Rejected intent" : "Watching recorded limits";
   if (role === "Journal") return active === "Journal" ? `Event logged · ${event.kind}` : "Waiting on next record";
   return "Idle";
+}
+
+export function stageFor(event?: LabEvent | null) {
+  switch (roleForEvent(event)) {
+    case "Market scanner": return "Scan";
+    case "Portfolio manager": return "Decide";
+    case "Risk monitor": return "Validate";
+    case "Journal": return "Record";
+    default: return null;
+  }
+}
+
+export function blocked(event?: LabEvent | null) {
+  return event?.outcome === "rejected" || event?.kind === "order_expired";
 }
