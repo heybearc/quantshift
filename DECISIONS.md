@@ -6,6 +6,12 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-065: v2.8.0 ships the R2 operating workspace with gates still off
+- **Decision:** `/ship` and `/sync` released v2.8.0. LIVE is BLUE CT209. Overview, Journal, Onboarding, Labs, Governance, Command Paper, and Operations read tenant operating records. Broker connect, paper orders, unattended pilot, paid services, customer access, and real capital stay off. QS-09 stays out of scope.
+- **Why:** The Labs gate passed on STANDBY and Cory asked to deploy R2, then `/ship` and `/sync`.
+- **When:** 2026-12-26
+- **Do not:** Treat this ship as broker proof, paper-order authority, customer access, or live capital. Do not start paid Arena. Do not start QS-09.
+
 ## D-QS-064: R2 full application and broker paper readiness build is authorized locally
 - **Decision:** Cory Allen authorized building QuantShift Full Application and Broker Paper Readiness R2 on 26 December 2026. This overrides the planning-only and no-build language in QuantShift-Handoff-R2.md. Scope covers stages 0, 1A, 1B, 2, 3 and 4, including later feature expansion and beta-readiness engineering. Package SHA256 `9f03e3d4bcaad9cd470030550b05790d38f3f2646fa2ac3296cb8323d0f433bc` supersedes QuantShift-Paper.zip. Baseline is `main` `ac8fee1`. Labs stays broker-free (D-QS-054, D-QS-055, D-QS-063). Command Paper uses a separate paper-only adapter. External activation stays gated off: no deploy, ship/sync, broker account connection, credential use for trading, paper orders, unattended pilot, paid services, customer access, real-money trading or QS-09. Changes stay local.
 - **Why:** Owner build authorization dated 26 December 2026. The R2 document itself remained review-only until this separate approval.
