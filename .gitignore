@@ -40,6 +40,9 @@ logs/
 # Live paper journals stay on the host
 v2/data/live/
 
+# R2 operating store stays on the host
+v2/data/operating/
+
 # Ignore generated test artifacts
 /test-results/
 /playwright-report/

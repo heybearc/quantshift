@@ -1,5 +1,5 @@
-import { MoonshotBoard } from "@/components/moonshot-board";
+import { OperatingLabsBoard } from "@/components/operating-labs-board";
 
 export default function Page() {
-  return <MoonshotBoard />;
+  return <OperatingLabsBoard title="Moonshot" path="/labs/moonshot" focus="moonshot" />;
 }

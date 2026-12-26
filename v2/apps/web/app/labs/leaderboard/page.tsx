@@ -1,5 +1,5 @@
-import { LeaderboardBoard } from "@/components/leaderboard-board";
+import { OperatingLabsBoard } from "@/components/operating-labs-board";
 
 export default function Page() {
-  return <LeaderboardBoard />;
+  return <OperatingLabsBoard title="Leaderboard" path="/labs/leaderboard" focus="leaderboard" />;
 }

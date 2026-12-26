@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { OverviewBoard } from "@/components/overview-board";
 
 export default function HomePage() {
-  redirect("/labs");
+  return <OverviewBoard />;
 }

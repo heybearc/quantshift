@@ -16,9 +16,9 @@ class FeedError(RuntimeError):
     """Public Coinbase live poll failed. No invented quotes are substituted."""
 
 
-def _stamp(value: str | None, fallback: datetime) -> str:
+def _stamp(value: str | None) -> str | None:
     if not value:
-        return iso(fallback)
+        return None
     text = value
     if text.endswith("Z") and "." in text:
         text = text.split(".", 1)[0] + "Z"
@@ -26,21 +26,42 @@ def _stamp(value: str | None, fallback: datetime) -> str:
 
 
 def _ticker_row(symbol: str, ticker: dict[str, Any], polled_at: datetime) -> tuple[dict[str, Any], dict[str, Any]]:
-    event_time = _stamp(str(ticker.get("time") or ""), polled_at)
+    event_time = _stamp(str(ticker.get("time") or "") or None)
     receipt_time = iso(polled_at)
-    age = (polled_at - parse_time(event_time)).total_seconds()
-    stale = age > MAX_QUOTE_AGE_SECONDS
+    bid = str(ticker["bid"])
+    ask = str(ticker["ask"])
+    stale = True
+    freshness = "missing_event_time"
+    age = None
+    if event_time:
+        event_dt = parse_time(event_time)
+        age = (polled_at - event_dt).total_seconds()
+        if event_dt > polled_at:
+            freshness = "future_event_time"
+            stale = True
+        elif float(bid) > float(ask):
+            freshness = "crossed_book"
+            stale = True
+        elif age > MAX_QUOTE_AGE_SECONDS:
+            freshness = "stale"
+            stale = True
+        else:
+            freshness = "fresh"
+            stale = False
     row = {
         "symbol": symbol,
         "event_time": event_time,
         "receipt_time": receipt_time,
-        "bid": str(ticker["bid"]),
-        "ask": str(ticker["ask"]),
+        "bid": bid,
+        "ask": ask,
         "last": str(ticker.get("price") or ticker["bid"]),
         "kind": "ticker",
         "price_kind": "bid_ask",
         "spread": "observed",
         "stale": stale,
+        "freshness": freshness,
+        "age_seconds": age,
+        "timestamp_provenance": "provider" if event_time else "missing",
     }
     book = {
         "bid": row["bid"],
@@ -49,6 +70,7 @@ def _ticker_row(symbol: str, ticker: dict[str, Any], polled_at: datetime) -> tup
         "time": event_time,
         "volume": str(ticker.get("volume") or ""),
         "stale": stale,
+        "freshness": freshness,
     }
     return row, book
 

@@ -6,12 +6,12 @@ const PAGES: Array<[string, string]> = [
   ['/labs/moonshot', 'Moonshot'],
   ['/labs/arena', 'Arena'],
   ['/labs/leaderboard', 'Leaderboard'],
-  ['/labs/candidates/184', 'Candidate 184'],
+  ['/labs/candidates/184', 'Candidate'],
   ['/labs/validation', 'Validation'],
   ['/governance', 'Governance'],
   ['/strategies/registry', 'Strategy registry'],
   ['/promotions', 'Promotions'],
-  ['/command', 'Command'],
+  ['/command', 'Command Paper'],
   ['/command/portfolio', 'Command portfolio'],
   ['/command/agents', 'Command agents'],
   ['/command/strategies', 'Command strategies'],
@@ -32,6 +32,6 @@ for (const [path, heading] of PAGES) {
   test(`${path} renders ${heading}`, async ({ page }) => {
     await page.goto(path);
     await expect(page.getByRole('heading', { name: heading, level: 1 })).toBeVisible();
-    await expect(page.getByText('QuantShift v2')).toBeVisible();
+    await expect(page.getByText('QuantShift')).toBeVisible();
   });
 }

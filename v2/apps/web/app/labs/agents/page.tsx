@@ -1,8 +1,5 @@
-import { ShellPage } from "@/components/shell-page";
-import { SHELL_ROUTES } from "@/lib/routes";
+import { OperatingLabsBoard } from "@/components/operating-labs-board";
 
 export default function Page() {
-  const route = SHELL_ROUTES.find((item) => item.path === "/labs/agents");
-  if (!route) return null;
-  return <ShellPage path={route.path} title={route.title} body={route.body} />;
+  return <OperatingLabsBoard title="Research roles" path="/labs/agents" focus="agents" />;
 }

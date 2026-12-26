@@ -1,5 +1,5 @@
-import { OpsBoard } from "@/components/ops-board";
+import { OperatingOpsBoard } from "@/components/operating-ops-board";
 
 export default function Page() {
-  return <OpsBoard view="rollout" />;
+  return <OperatingOpsBoard title="Rollout targets" path="/ops/rollout" />;
 }

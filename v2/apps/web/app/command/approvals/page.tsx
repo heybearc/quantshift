@@ -1,5 +1,5 @@
-import { CommandBoard } from "@/components/command-board";
+import { OperatingCommandBoard } from "@/components/operating-command-board";
 
 export default function Page() {
-  return <CommandBoard view="approvals" />;
+  return <OperatingCommandBoard title="Command approvals" path="/command/approvals" />;
 }

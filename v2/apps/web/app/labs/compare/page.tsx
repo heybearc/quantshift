@@ -1,5 +1,5 @@
-import { ResearchCompare } from "@/components/research-compare";
+import { OperatingLabsBoard } from "@/components/operating-labs-board";
 
 export default function Page() {
-  return <ResearchCompare />;
+  return <OperatingLabsBoard title="Compare portfolios" path="/labs/compare" focus="compare" />;
 }

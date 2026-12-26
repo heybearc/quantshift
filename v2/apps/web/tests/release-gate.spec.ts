@@ -19,6 +19,7 @@ test('version endpoint reports the Labs build', async ({ request }) => {
 
 test('command stays simulation-only', async ({ page }) => {
   await page.goto('/command');
-  await expect(page.getByRole('heading', { name: 'Command', level: 1 })).toBeVisible();
-  await expect(page.getByText('Command cannot allocate to an unvalidated candidate. Simulation only.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Command Paper', level: 1 })).toBeVisible();
+  await expect(page.getByText('Paper account disconnected')).toBeVisible();
+  await expect(page.getByText('Real capital stays off.')).toBeVisible();
 });

@@ -1,5 +1,5 @@
-import { GovernanceBoard } from "@/components/governance-board";
+import { OperatingGovernanceBoard } from "@/components/operating-governance-board";
 
 export default function Page() {
-  return <GovernanceBoard view="candidate" />;
+  return <OperatingGovernanceBoard title="Candidate" path="/labs/candidates/184" versionId="184" />;
 }

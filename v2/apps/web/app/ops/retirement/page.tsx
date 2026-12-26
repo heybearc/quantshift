@@ -1,5 +1,5 @@
-import { OpsBoard } from "@/components/ops-board";
+import { OperatingOpsBoard } from "@/components/operating-ops-board";
 
 export default function Page() {
-  return <OpsBoard view="retirement" />;
+  return <OperatingOpsBoard title="Retirement rehearsal" path="/ops/retirement" />;
 }

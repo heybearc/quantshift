@@ -55,6 +55,8 @@ def _engine(book_id: str, store_path: Path, budget_calls: int = 100) -> Engine:
 
 
 def _already_quoted(engine: Engine, row: dict[str, Any]) -> bool:
+    if not row.get("event_time"):
+        return True
     stamp = parse_time(row["event_time"])
     for quote in reversed(engine.quotes):
         if quote.symbol != row["symbol"]:
@@ -224,6 +226,8 @@ def _maybe_buy_btc(engine: Engine, stamp: datetime) -> None:
 
 def _ingest_poll(engine: Engine, quotes: list[dict[str, Any]]) -> None:
     for row in quotes:
+        if not row.get("event_time") or row.get("freshness") in {"missing_event_time", "future_event_time", "crossed_book"}:
+            continue
         if _already_quoted(engine, row):
             continue
         stamp = row["receipt_time"]
@@ -254,6 +258,21 @@ def _load_cached(root: Path) -> dict[str, Any] | None:
     if not path.exists():
         return None
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def read_live_snapshot(root: Path | None = None) -> dict[str, Any] | None:
+    """Read the last worker snapshot. Never polls or advances books."""
+    refuse_broker_orders()
+    cached = _load_cached(live_root(root))
+    if not cached:
+        return None
+    payload = dict(cached)
+    payload["read_only"] = True
+    payload["advanced"] = False
+    payload["broker"] = False
+    payload["realCapital"] = False
+    payload["orders"] = False
+    return payload
 
 
 def _write_snapshot(root: Path, payload: dict[str, Any]) -> None:
@@ -394,7 +413,23 @@ def advance_live_paper(
 
 
 def main() -> None:
-    print(json.dumps(advance_live_paper(), default=str))
+    snapshot = read_live_snapshot()
+    if snapshot is None:
+        print(
+            json.dumps(
+                {
+                    "error": "live snapshot unavailable",
+                    "live_feed": True,
+                    "read_only": True,
+                    "advanced": False,
+                    "broker": False,
+                    "realCapital": False,
+                    "orders": False,
+                }
+            )
+        )
+        return
+    print(json.dumps(snapshot, default=str))
 
 
 if __name__ == "__main__":

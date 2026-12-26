@@ -1,5 +1,5 @@
-import { ExperimentsBoard } from "@/components/experiments-board";
+import { OperatingLabsBoard } from "@/components/operating-labs-board";
 
 export default function Page() {
-  return <ExperimentsBoard />;
+  return <OperatingLabsBoard title="Experiments" path="/labs/experiments" focus="experiments" />;
 }

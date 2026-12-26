@@ -1,5 +1,5 @@
-import { GovernanceBoard } from "@/components/governance-board";
+import { OperatingGovernanceBoard } from "@/components/operating-governance-board";
 
 export default function Page() {
-  return <GovernanceBoard view="compare" />;
+  return <OperatingGovernanceBoard title="Registry compare" path="/strategies/registry/184/compare" versionId="184" />;
 }

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "QuantShift Labs",
-  description: "Simulation-only QuantShift v2 terminal",
+  title: "QuantShift",
+  description: "Signed-in QuantShift workspace. Labs research, Governance, and gated Command Paper.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

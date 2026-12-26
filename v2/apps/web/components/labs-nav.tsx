@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useOptionalLabsSession } from "./labs-session";
 
 const PRIMARY = [
+  ["/", "Overview"],
   ["/labs", "Terminal"],
   ["/labs/compare", "Compare"],
   ["/labs/research", "Research"],
-  ["/labs/journal", "Journal"],
+  ["/journal", "Journal"],
   ["/labs/moonshot", "Moonshot"],
 ] as const;
 

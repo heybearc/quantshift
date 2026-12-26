@@ -161,8 +161,7 @@ export function LabsTerminal() {
       <section className="mt-4 rounded-xl border border-line bg-panel p-4">
         <h2 className="mb-2 text-sm font-semibold">Evidence</h2>
         <p className="text-sm text-mute">
-          Candidate {bundle.candidate.id} remains {bundle.candidate.status}. Command eligible: {String(bundle.candidate.eligibleForCommand)}.
-          Ranking does not confer authority.
+          No sample candidate is shown on this operating path. Ranking does not confer authority.
         </p>
         {cursor === (run.events.at(-1)?.sequence ?? 0) ? (
           <p className="mt-2 font-mono text-xs text-mute">

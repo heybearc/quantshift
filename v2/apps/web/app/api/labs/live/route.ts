@@ -26,7 +26,10 @@ export async function GET() {
     if (payload.broker || payload.realCapital || payload.orders) {
       return NextResponse.json({ error: "live paper refused a broker path" }, { status: 500 });
     }
-    return NextResponse.json(payload);
+    if (payload.error) {
+      return NextResponse.json({ ...payload, advanced: false, read_only: true }, { status: 503 });
+    }
+    return NextResponse.json({ ...payload, advanced: false, read_only: true });
   } catch (error) {
     const message = error instanceof Error ? error.message : "live feed unavailable";
     return NextResponse.json(

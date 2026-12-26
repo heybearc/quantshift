@@ -1,5 +1,5 @@
-import { ResearchCosts } from "@/components/research-costs";
+import { OperatingLabsBoard } from "@/components/operating-labs-board";
 
 export default function Page() {
-  return <ResearchCosts />;
+  return <OperatingLabsBoard title="Costs" path="/labs/costs" focus="costs" />;
 }

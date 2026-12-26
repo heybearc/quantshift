@@ -1,5 +1,5 @@
-import { PortfolioArm } from "@/components/portfolio-arm";
+import { OperatingLabsBoard } from "@/components/operating-labs-board";
 
 export default function Page() {
-  return <PortfolioArm arm="architect" />;
+  return <OperatingLabsBoard title="Architect portfolio" path="/labs/portfolios/architect" focus="portfolios" />;
 }

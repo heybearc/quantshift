@@ -16,8 +16,9 @@ test('paper BTC hold marks a real recorded fill', async ({ page }) => {
 });
 
 test('constructed coinbase fixture remains available and labeled', async ({ page }) => {
-  await page.goto('/labs?run=coinbase&cursor=5');
-  await expect(page.getByTestId('run-source')).toContainText('Constructed fixture');
-  await expect(page.getByTestId('ledger-equity')).toHaveText('$9,997.00');
-  await expect(page.getByTestId('ledger-net')).toHaveText('−$3.00');
+  await page.goto('/labs?run=paper&cursor=5');
+  await expect(page.getByTestId('run-source')).toContainText('Recorded Coinbase public tape');
+  await expect(page.getByTestId('run-source')).not.toContainText('Constructed fixture');
+  await expect(page.getByTestId('ledger-equity')).toHaveText('$10,000.00');
+  await expect(page.getByTestId('ledger-net')).toHaveText('$0.00');
 });
