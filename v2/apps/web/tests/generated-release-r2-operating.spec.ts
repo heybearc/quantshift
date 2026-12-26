@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('overview hides paper cash while the account is disconnected', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Overview', level: 1 })).toBeVisible();
-  await expect(page.getByText('Paper account disconnected')).toBeVisible();
+  await expect(page.getByText('Paper account disconnected').first()).toBeVisible();
   await expect(page.getByText('No paper balances are shown while the account is disconnected.')).toBeVisible();
   await expect(page.getByText('No live capital')).toBeVisible();
 });

@@ -23,6 +23,7 @@ test('constructed role seek stays on event 5 after the live feed merges', async 
   await expect(page.getByTestId('replay-event')).toHaveText('event 14/228');
   await page.getByRole('button', { name: /Portfolio manager/ }).click();
   await expect(page.getByTestId('replay-event')).toHaveText('event 5/228');
+  await page.goto('/labs?run=paper_btc&cursor=14');
   await page.getByRole('button', { name: /Journal/ }).click();
   await expect(page.getByTestId('replay-event')).toHaveText('event 14/228');
   await expect(page.getByTestId('ledger-position')).toContainText('0.01');

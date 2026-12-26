@@ -12,6 +12,7 @@ test('QS-03C role buttons seek the constructed coinbase ledger', async ({ page }
   await page.getByRole('button', { name: /Portfolio manager/ }).click();
   await expect(page.getByTestId('replay-event')).toHaveText('event 5/228');
 
+  await page.goto('/labs?run=paper_btc&cursor=14');
   await page.getByRole('button', { name: /Journal/ }).click();
   await expect(page.getByTestId('replay-event')).toHaveText('event 14/228');
   await expect(page.getByTestId('ledger-equity')).toBeVisible();

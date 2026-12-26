@@ -31,16 +31,24 @@ export async function runOperating(
   if (options.id) {
     args.push("--id", options.id);
   }
-  const { stdout } = await execFileAsync("python3", args, {
-    cwd: v2Root,
-    timeout: 30000,
-    maxBuffer: 8 * 1024 * 1024,
-    env: {
-      ...process.env,
-      PYTHONPATH: pythonPath,
-    },
-  });
-  return JSON.parse(stdout);
+  try {
+    const { stdout } = await execFileAsync("python3", args, {
+      cwd: v2Root,
+      timeout: 30000,
+      maxBuffer: 8 * 1024 * 1024,
+      env: {
+        ...process.env,
+        PYTHONPATH: pythonPath,
+      },
+    });
+    return JSON.parse(stdout);
+  } catch (error) {
+    const stdout = typeof error === "object" && error && "stdout" in error ? String((error as { stdout?: string }).stdout || "") : "";
+    if (stdout.trim()) {
+      return JSON.parse(stdout);
+    }
+    throw error;
+  }
 }
 
 export function identityFrom(request: Request) {
