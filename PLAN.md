@@ -6,7 +6,7 @@
 
 This plan is the QuantShift v2 rebuild handoff. It supersedes the v1 production roadmap, the old paper-window gate, and every earlier planned item that assumed v1 continuity. The archived v1 roadmap is `docs/archive/PLAN-v1-production-roadmap-2026-12-24.md`. Full handoff text lives in `v2/docs/handoff/`.
 
-**LIVE:** BLUE CT209, v2.8.0 `d5ff496`. **STANDBY:** GREEN CT210, `d5ff496`. `/ship` and `/sync` release v2 Labs from `main` (D-QS-046). Parked v1 stays recoverable. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto CT209/CT210.
+**LIVE:** BLUE CT209, v2.8.0 `d5ff496`. **STANDBY:** GREEN CT210, `1dff082`. `/ship` and `/sync` release v2 Labs from `main` (D-QS-046). Parked v1 stays recoverable. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto CT209/CT210.
 
 ---
 
@@ -34,7 +34,7 @@ Handoff package: `v2/docs/handoff/00-START-HERE.md` through `06-CURSOR-PROMPTS.m
 
 ### Active Work
 
-**Current focus:** R2 local implementation from QuantShift-Handoff-R2.md. LIVE stays v2.7.0. No deploy, broker connection, paper orders or QS-09.
+**Current focus:** R2 operating workspace is LIVE as v2.8.0. Broker connection, paper orders, 24-hour pilot, customer beta, and QS-09 stay gated.
 
 - [x] Stage 0 route register, lint/cursor, back navigation
 - [x] Stage 1A tenant event store, worker, Labs/Governance records

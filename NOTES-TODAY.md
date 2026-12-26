@@ -16,6 +16,10 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - 2026-12-26: `/ship` and `/sync` released v2.8.0. qa-01 Labs gate 76/76 plus 33 generated tests. Apex `/api/version` is 2.8.0. LIVE BLUE CT209.
 - 2026-12-25: `/ship` and `/sync` released v2.7.0. qa-01 Labs gate 68/68 plus 8 generated tests. Apex `/api/labs/live` is 200 with 100 pairs.
 - Live BTC generated test waits for the live fill and pair count before asserting the ledger.
+- 2026-12-26: `/checkpoint` recorded LIVE BLUE CT209 `d5ff496` v2.8.0 and STANDBY GREEN CT210 `1dff082`. Both `/api/version` endpoints report 2.8.0 simulation.
+- 2026-12-26: First STANDBY health check after R2 failed because the Labs worker started with Next. Start now waits for `/api/version` before the worker.
+- 2026-12-26: Operating isolation returned 503 until access-denial stdout was parsed. Missing workspace now returns 403.
+- 2026-12-26: GREEN sync health check failed once, then passed on retry. Worker is running on both colors.
 
 ### Decisions to Promote
 - Promoted: D-QS-065. v2.8.0 ships the R2 operating workspace with gates still off.
@@ -33,7 +37,7 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - Do not run the Level B archive script; it archives the whole GitHub repo.
 
 ### Links / Commands
-- LIVE: `https://quantshift.io/labs` (GREEN CT210, v2.7.0 `2ca7e24`)
-- STANDBY: `https://blue.quantshift.io/labs?run=live` (BLUE CT209, `84672de`)
-- Release: `https://github.com/heybearc/quantshift/releases/tag/v2.7.0`
+- LIVE: `https://quantshift.io/` (BLUE CT209, v2.8.0 `d5ff496`)
+- STANDBY: `https://green.quantshift.io/` (GREEN CT210, `1dff082`)
+- Release: `https://github.com/heybearc/quantshift/releases/tag/v2.8.0`
 - Private motion prototype: `/Users/cory/Documents/ChatGPT/Chief Architect/QuantShift-Motion.html`

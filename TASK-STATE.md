@@ -7,7 +7,7 @@
 ---
 
 ## Current Task
-**v2.8.0 is LIVE.** `/ship` and `/sync` released the R2 operating workspace. LIVE is BLUE CT209 `d5ff496`. STANDBY is GREEN CT210 `d5ff496`. Broker connect, paper orders, unattended pilot, paid services, customer access, real capital, and QS-09 stay off.
+**v2.8.0 is LIVE.** `/ship` and `/sync` released the R2 operating workspace. LIVE is BLUE CT209 `d5ff496`. STANDBY is GREEN CT210 `1dff082`. Broker connect, paper orders, unattended pilot, paid services, customer access, real capital, and QS-09 stay off.
 
 ### What I'm doing right now
 R2 site is on LIVE and STANDBY. Remaining work is hosted visual acceptance, broker paper proof, 24-hour pilot, and customer beta after separate approval.
