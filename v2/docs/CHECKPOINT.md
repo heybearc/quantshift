@@ -4,7 +4,7 @@
 **Branch:** `main`  
 **Worktree:** `/Users/cory/Projects/quantshift`  
 **Mode:** simulation only  
-**LIVE / STANDBY:** LIVE BLUE CT209 is v2.8.0 `d5ff496`. STANDBY GREEN CT210 is `d5ff496`.
+**LIVE / STANDBY:** LIVE GREEN CT210 is v2.9.0 `b086826`. STANDBY BLUE CT209 is v2.9.0 `b086826`.
 
 | ID | Status | Evidence |
 |---|---|---|
@@ -33,4 +33,4 @@
 
 ## Next
 
-v2.8.0 is LIVE on BLUE CT209. Stay simulation-only. External gates stay off. QS-09 stays out of scope. Do not start live capital.
+v2.9.0 is LIVE on GREEN CT210. Stay simulation-only. External gates stay off. QS-09 stays out of scope. Do not start live capital. Broker, paper orders, the unattended pilot, paid services, and customer activation stay gated.
