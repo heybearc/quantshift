@@ -4,7 +4,7 @@
 **Branch:** `main`  
 **Worktree:** `/Users/cory/Projects/quantshift`  
 **Mode:** simulation only  
-**LIVE / STANDBY:** LIVE GREEN CT210 is v2.7.0 `2ca7e24`. STANDBY BLUE CT209 is `b456963`.
+**LIVE / STANDBY:** LIVE GREEN CT210 is v2.7.0 `2ca7e24`. STANDBY BLUE CT209 is `84672de`.
 
 | ID | Status | Evidence |
 |---|---|---|
