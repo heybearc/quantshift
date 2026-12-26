@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -22,8 +23,33 @@ function startWorker() {
   return worker;
 }
 
+function waitForNext(timeoutMs = 30000) {
+  const started = Date.now();
+  return new Promise((resolve, reject) => {
+    const attempt = () => {
+      const req = http.get("http://127.0.0.1:3001/api/version", (res) => {
+        res.resume();
+        if (res.statusCode && res.statusCode < 500) {
+          resolve();
+          return;
+        }
+        retry();
+      });
+      req.on("error", retry);
+    };
+    const retry = () => {
+      if (Date.now() - started > timeoutMs) {
+        reject(new Error("next did not become healthy"));
+        return;
+      }
+      setTimeout(attempt, 250);
+    };
+    attempt();
+  });
+}
+
 let shuttingDown = false;
-let workerProcess = startWorker();
+let workerProcess = null;
 
 const next = spawn("npx", ["next", "start", "-p", "3001"], {
   cwd: webRoot,
@@ -33,7 +59,7 @@ const next = spawn("npx", ["next", "start", "-p", "3001"], {
 
 function shutdown(signal) {
   shuttingDown = true;
-  workerProcess.kill(signal);
+  if (workerProcess) workerProcess.kill(signal);
   next.kill(signal);
 }
 
@@ -42,6 +68,16 @@ process.on("SIGINT", () => shutdown("SIGINT"));
 
 next.on("exit", (code) => {
   shuttingDown = true;
-  workerProcess.kill("SIGTERM");
+  if (workerProcess) workerProcess.kill("SIGTERM");
   process.exit(code ?? 1);
 });
+
+waitForNext()
+  .then(() => {
+    workerProcess = startWorker();
+  })
+  .catch((error) => {
+    console.error(error);
+    shutdown("SIGTERM");
+    process.exit(1);
+  });
