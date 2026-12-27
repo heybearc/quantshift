@@ -113,14 +113,24 @@ class OperatingApp:
         event = self.store.append_event(workspace_id, "membership_revoked", {"target": target}, actor_id=requester)
         return {"revoked": True, "event": event}
 
+    def _paper_view(self, workspace_id: str, actor_id: str) -> dict[str, Any]:
+        from .paper_sync import read_view
+
+        ctx = self.require(workspace_id, actor_id)
+        if "operate" in ctx["roles"]:
+            snapshot = read_view(self.store, workspace_id)
+            if snapshot:
+                return snapshot
+        return PaperAdapter().connection()
+
     def overview(self, workspace_id: str, actor_id: str) -> dict[str, Any]:
         ctx = self.require(workspace_id, actor_id)
-        paper = self.adapter.connection()
+        paper = self._paper_view(workspace_id, actor_id)
         lease = self.store.one("SELECT * FROM leases WHERE workspace_id=?", (workspace_id,))
         versions = self.store.list_records(workspace_id, "version")
         experiments = self.store.list_records(workspace_id, "experiment")
         mandates = self.store.list_records(workspace_id, "mandate")
-        next_action = "Connect a paper account after a later approval."
+        next_action = "Review the read-only paper snapshot." if paper.get("connected") else "Connect a paper account after a later approval."
         if not experiments:
             next_action = "Save a Labs hypothesis from an observed opportunity."
         elif not any(item.get("status") == "approved" for item in versions):
@@ -138,7 +148,7 @@ class OperatingApp:
             "deployment_color": "local",
             "data_age": None,
             "worker_heartbeat": None if not lease else lease["heartbeat_at"],
-            "reconciliation": "unknown" if not paper.get("connected") else "pending",
+            "reconciliation": paper.get("reconciliation", "unknown"),
             "open_exposure": None,
             "next_action": next_action,
             "paper": paper,
@@ -482,7 +492,7 @@ class OperatingApp:
     def command(self, workspace_id: str, actor_id: str) -> dict[str, Any]:
         self.require(workspace_id, actor_id)
         return {
-            "paper": self.adapter.connection(),
+            "paper": self._paper_view(workspace_id, actor_id),
             "mandates": self.store.list_records(workspace_id, "mandate"),
             "intents": self.store.list_records(workspace_id, "intent"),
             "gates": gate_status(),
@@ -501,7 +511,7 @@ class OperatingApp:
         self.require(workspace_id, actor_id, "ops")
         lease = self.store.one("SELECT * FROM leases WHERE workspace_id=?", (workspace_id,))
         return {
-            "paper": self.adapter.connection(),
+            "paper": self._paper_view(workspace_id, actor_id),
             "lease": lease,
             "gates": gate_status(),
             "events": self.store.list_events(workspace_id)[-20:],

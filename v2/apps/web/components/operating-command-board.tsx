@@ -8,8 +8,11 @@ type CommandPayload = {
     connected: boolean;
     reason: string | null;
     cash: string | null;
-    positions: unknown[];
-    open_orders: unknown[];
+    last_sync?: string;
+    reconciliation?: string;
+    differences?: string[];
+    positions: Array<{ symbol: string; quantity: string }>;
+    open_orders: Array<{ client_id: string; symbol: string; side: string; status: string }>;
     environment: string;
     account_alias: string | null;
   };
@@ -39,7 +42,7 @@ export function OperatingCommandBoard({ title, path }: { title: string; path: st
   }
 
   return (
-    <AppShell current={path} title={title} mode="Command Paper / disconnected">
+    <AppShell current={path} title={title} mode={data.paper.connected ? "Command Paper / read-only" : "Command Paper / disconnected"}>
       <section className="rounded-xl border border-line bg-panel p-5">
         <p className="text-sm text-gold">{data.paper.connected ? "Paper account connected" : "Paper account disconnected"}</p>
         <p className="mt-2 text-sm">
@@ -47,12 +50,19 @@ export function OperatingCommandBoard({ title, path }: { title: string; path: st
           {data.gates.gates.paper_orders ? "enabled" : "disabled"}. Real capital stays off.
         </p>
         {data.paper.connected ? (
-          <p className="mt-2 text-sm">
-            Cash {data.paper.cash}. Positions {data.paper.positions.length}. Open orders {data.paper.open_orders.length}.
-          </p>
+          <div className="mt-3 space-y-2 text-sm">
+            <p>Cash {data.paper.cash} USD · Positions {data.paper.positions.length} · Open orders {data.paper.open_orders.length}</p>
+            <p className="text-mute">Read-only snapshot · {data.paper.last_sync}</p>
+            <p className={data.paper.reconciliation === "matched" ? "text-gain" : "text-gold"}>
+              Reconciliation {data.paper.reconciliation} {data.paper.differences?.join(", ")}
+            </p>
+            {data.paper.positions.map(p => <p key={p.symbol}>{p.symbol} · {p.quantity} units</p>)}
+            {data.paper.open_orders.map(o => <p key={o.client_id}>{o.symbol} · {o.side} · {o.status}</p>)}
+          </div>
         ) : (
           <p className="mt-2 text-sm text-mute">Setup stays gated. No example balances or manufactured fills are shown.</p>
         )}
+        <button className="mt-3 text-sm text-gold" onClick={reload}>Refresh saved snapshot</button>
       </section>
       <section className="rounded-xl border border-line bg-panel p-5">
         <h2 className="text-sm font-semibold">Mandates</h2>

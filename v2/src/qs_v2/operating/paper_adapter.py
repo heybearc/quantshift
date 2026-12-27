@@ -1,13 +1,11 @@
 from __future__ import annotations
 
 from typing import Any, Protocol
-from urllib.parse import urlparse
 
 from .gates import gate_status, require_gate
 
 
 PAPER_BASE = "https://paper-api.alpaca.markets"
-LIVE_HOSTS = {"api.alpaca.markets", "api.alpaca.markets."}
 
 
 class PaperTransport(Protocol):
@@ -65,8 +63,7 @@ class RecordingTransport:
 
 
 def assert_paper_url(url: str) -> None:
-    host = urlparse(url).hostname or ""
-    if host in LIVE_HOSTS or "paper-api.alpaca.markets" not in host:
+    if url != PAPER_BASE:
         raise RuntimeError("live_or_unknown_endpoint_refused")
 
 

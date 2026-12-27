@@ -1,16 +1,16 @@
 # QuantShift Task State
 
 **Last updated:** 2026-12-26
-**Current branch:** main
-**Working on:** v2.8.0 LIVE. R2 operating workspace shipped with external gates off.
+**Candidate branch:** codex/r3-paper-read
+**Working on:** R3.1 read-only paper integration, local candidate only. External gates off.
 
 ---
 
 ## Current Task
-**v2.8.0 is LIVE.** `/ship` and `/sync` released the R2 operating workspace. LIVE is BLUE CT209 `d5ff496`. STANDBY is GREEN CT210 `1dff082`. Broker connect, paper orders, unattended pilot, paid services, customer access, real capital, and QS-09 stay off.
+Per v2/docs/CHECKPOINT.md at 3ceae40, v2.9.0 b086826 is LIVE on GREEN CT210 and on STANDBY BLUE CT209. Recheck actual routing before release. Broker connect, paper orders, unattended pilot, paid services, customer access, real capital, and QS-09 stay off.
 
 ### What I'm doing right now
-R2 site is on LIVE and STANDBY. Remaining work is hosted visual acceptance, broker paper proof, 24-hour pilot, and customer beta after separate approval.
+See v2/docs/R3-PAPER-READ.md for the local read-only candidate. Hosted acceptance, authentication integration and broker proof are pending.
 
 ### Recent completions
 - ✅ 2026-12-26: `/ship` and `/sync` released v2.8.0. qa-01 Labs gate 76/76 plus 33 generated tests.
@@ -35,7 +35,7 @@ curl -sS https://quantshift.io/api/version
 ```
 
 ## Rollback
-Switch traffic back to GREEN only with an explicit `/release` after GREEN is confirmed on the prior LIVE build. Parked v1 stays untouched.
+No traffic change for local work. Verify the actual previous healthy revision and routing before any separately authorized rollback. Parked v1 stays untouched.
 
 ## Feedback
 - Feedback items resolved: 0

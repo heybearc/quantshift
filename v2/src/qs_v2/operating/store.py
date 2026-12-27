@@ -50,6 +50,13 @@ CREATE TABLE IF NOT EXISTS leases (
   heartbeat_at TEXT NOT NULL,
   color TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS paper_views (
+  workspace_id TEXT NOT NULL,
+  provider TEXT NOT NULL,
+  account_id TEXT NOT NULL,
+  payload TEXT NOT NULL,
+  PRIMARY KEY (workspace_id, provider, account_id)
+);
 CREATE TABLE IF NOT EXISTS meta (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL

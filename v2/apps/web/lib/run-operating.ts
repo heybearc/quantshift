@@ -31,15 +31,14 @@ export async function runOperating(
   if (options.id) {
     args.push("--id", options.id);
   }
+  const env = { ...process.env, PYTHONPATH: pythonPath };
+  for (const key of ["QS_PAPER_KEY", "QS_PAPER_SECRET", "QS_SESSION_SHA256"]) Reflect.deleteProperty(env, key);
   try {
     const { stdout } = await execFileAsync("python3", args, {
       cwd: v2Root,
       timeout: 30000,
       maxBuffer: 8 * 1024 * 1024,
-      env: {
-        ...process.env,
-        PYTHONPATH: pythonPath,
-      },
+      env,
     });
     return JSON.parse(stdout);
   } catch (error) {
@@ -49,12 +48,4 @@ export async function runOperating(
     }
     throw error;
   }
-}
-
-export function identityFrom(request: Request) {
-  const url = new URL(request.url);
-  return {
-    workspace: request.headers.get("x-qs-workspace") || url.searchParams.get("workspace") || "ws-owner",
-    actor: request.headers.get("x-qs-actor") || url.searchParams.get("actor") || "owner",
-  };
 }

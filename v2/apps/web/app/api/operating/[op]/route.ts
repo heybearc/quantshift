@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { identityFrom, runOperating } from "@/lib/run-operating";
+import { identityFrom } from "@/lib/operating-identity";
+import { runOperating } from "@/lib/run-operating";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -25,6 +26,7 @@ export async function GET(request: Request, context: { params: Promise<{ op: str
     return NextResponse.json({ error: "read_only_route" }, { status: 405 });
   }
   const identity = identityFrom(request);
+  if (!identity) return NextResponse.json({ error: "session_required" }, { status: 403 });
   const url = new URL(request.url);
   try {
     const payload = await runOperating(op, {
@@ -38,9 +40,9 @@ export async function GET(request: Request, context: { params: Promise<{ op: str
     if (payload?.error && payload?.allowed === false) {
       return NextResponse.json(payload, { status: 403 });
     }
-    return NextResponse.json({ ...payload, advanced: false, read_only: true });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "operating read failed";
+    return NextResponse.json({ ...payload, advanced: false, read_only: true }, { headers: { "Cache-Control": "private, no-store" } });
+  } catch {
+    const message = "operating read failed";
     return NextResponse.json({ error: message }, { status: 503 });
   }
 }
@@ -51,12 +53,13 @@ export async function POST(request: Request, context: { params: Promise<{ op: st
     return NextResponse.json({ error: "reads_do_not_mutate" }, { status: 405 });
   }
   const identity = identityFrom(request);
+  if (!identity) return NextResponse.json({ error: "session_required" }, { status: 403 });
   const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
   try {
     const payload = await runOperating(op, { ...identity, payload: body });
-    return NextResponse.json(payload);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "operating write failed";
+    return NextResponse.json(payload, { status: payload?.allowed === false && payload?.error ? 403 : 200 });
+  } catch {
+    const message = "operating write failed";
     return NextResponse.json({ error: message }, { status: 503 });
   }
 }
