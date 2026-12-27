@@ -1,12 +1,12 @@
 # QuantShift Plan
 
-**Last updated:** 2026-12-26  
-**Current phase:** R3.1 read-only paper candidate. Latest checkpoint records v2.9.0 LIVE. External activation gated.
-**Status:** Pre-production. R2 operating workspace shipped (D-QS-065). External activation gated. No live capital.
+**Last updated:** 2026-12-27  
+**Current phase:** R3.1 read-only paper candidate on STANDBY only. v2.9.0 remains LIVE. External activation gated.
+**Status:** Pre-production. v2.9.0 Terminal shipped (D-QS-066). R3.1 STANDBY authorized (D-QS-067). External activation gated. No live capital.
 
 This plan is the QuantShift v2 rebuild handoff. It supersedes the v1 production roadmap, the old paper-window gate, and every earlier planned item that assumed v1 continuity. The archived v1 roadmap is `docs/archive/PLAN-v1-production-roadmap-2026-12-24.md`. Full handoff text lives in `v2/docs/handoff/`.
 
-**LIVE:** GREEN CT210, v2.9.0 `b086826`. **STANDBY:** BLUE CT209, `b086826` per v2/docs/CHECKPOINT.md. `/ship` and `/sync` release v2 Labs from `main` (D-QS-046). Parked v1 stays recoverable. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto CT209/CT210.
+**LIVE:** GREEN CT210, v2.9.0 `b086826`. **STANDBY:** BLUE CT209, R3.1 candidate `7b9d55e` pending hosted QA close. `/ship` and `/sync` release v2 Labs from `main` (D-QS-046). Parked v1 stays recoverable. Do not start live capital. Do not start CT101. Do not deploy parked v1 onto CT209/CT210.
 
 ---
 
@@ -34,7 +34,7 @@ Handoff package: `v2/docs/handoff/00-START-HERE.md` through `06-CURSOR-PROMPTS.m
 
 ### Active Work
 
-**Current focus:** R3.1 read-only work is local. See v2/docs/R3-PAPER-READ.md. Broker connection, paper orders, 24-hour pilot, customer beta, and QS-09 stay gated.
+**Current focus:** R3.1 read-only paper candidate is on `main` `7b9d55e` and STANDBY BLUE. See v2/docs/R3-PAPER-READ.md. Hosted QA, session issuance, and independent ledger projection remain pending. Broker connection, paper orders, 24-hour pilot, customer beta, and QS-09 stay gated.
 
 - [x] Stage 0 route register, lint/cursor, back navigation
 - [x] Stage 1A tenant event store, worker, Labs/Governance records
@@ -67,6 +67,8 @@ Handoff package: `v2/docs/handoff/00-START-HERE.md` through `06-CURSOR-PROMPTS.m
 - [x] `/ship` and `/sync` released v2.7.0. LIVE GREEN CT210. STANDBY BLUE CT209.
 - [x] **R2 operating workspace** — Overview, Journal, Onboarding, gated Command Paper, snapshot-only live Labs. Shipped in v2.8.0.
 - [x] `/ship` and `/sync` released v2.8.0. LIVE BLUE CT209. STANDBY GREEN CT210.
+- [x] `/ship` and `/sync` released v2.9.0 Labs Terminal and live-feed recovery. LIVE GREEN CT210 `b086826`. STANDBY BLUE CT209.
+- [ ] **R3.1 read-only paper snapshots** — Candidate `7b9d55e` on STANDBY only. Hosted QA pending. No activation.
 
 ### Completed This Phase
 

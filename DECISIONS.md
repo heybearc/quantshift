@@ -6,6 +6,18 @@ For shared architectural decisions that apply to all apps, see `.cloudy-work/_cl
 
 ---
 
+## D-QS-067: R3.1 read-only paper candidate is authorized on STANDBY only
+- **Decision:** Cory authorized integrating QuantShift R3.1 `7b9d55e` onto verified STANDBY only. No `/ship`, `/sync`, traffic change, broker connection, credentials, paper sync, orders, pilot, paid services, customer access, real capital, or QS-09.
+- **Why:** Codex handoff dated 27 December 2026. Session issuance and independent ledger projection remain pending. No activation.
+- **When:** 2026-12-27
+- **Do not:** Switch LIVE, connect a broker, submit orders, or treat hosted QA as activation.
+
+## D-QS-066: v2.9.0 ships the Labs Terminal and live-feed recovery
+- **Decision:** `/ship` and `/sync` released v2.9.0. LIVE is GREEN CT210 `b086826`. Labs opens as a Terminal. Live discovery no longer retries impossible sells. Broker, paper orders, unattended pilot, paid services, customer access, and real capital stay off. QS-09 stays out of scope.
+- **Why:** The Labs gate passed on STANDBY and Cory asked to `/ship` and `/sync`.
+- **When:** 2026-12-26
+- **Do not:** Treat this ship as broker proof, paper-order authority, customer access, or live capital.
+
 ## D-QS-065: v2.8.0 ships the R2 operating workspace with gates still off
 - **Decision:** `/ship` and `/sync` released v2.8.0. LIVE is BLUE CT209. Overview, Journal, Onboarding, Labs, Governance, Command Paper, and Operations read tenant operating records. Broker connect, paper orders, unattended pilot, paid services, customer access, and real capital stay off. QS-09 stays out of scope.
 - **Why:** The Labs gate passed on STANDBY and Cory asked to deploy R2, then `/ship` and `/sync`.
