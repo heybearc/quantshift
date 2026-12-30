@@ -5,6 +5,7 @@
     "@playwright/test": "^1.40.0"
   },
   "scripts": {
-    "test:e2e": "playwright test --workers=1"
+    "test:e2e": "playwright test --workers=1",
+    "test:node": "node --test v2/apps/web/tests/*.test.mjs"
   }
 }

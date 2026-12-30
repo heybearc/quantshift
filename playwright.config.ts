@@ -2,6 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './v2/apps/web/tests',
+  // *.test.mjs files are node:test suites that import TypeScript; run them with `npm run test:node`.
+  testIgnore: '**/*.test.mjs',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
